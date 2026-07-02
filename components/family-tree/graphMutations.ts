@@ -59,9 +59,9 @@ export function individualToFormData(individual: Individual): PersonFormData {
     usedGivenName: individual.usedGivenName,
     familyName: individual.familyName,
     gender: individual.gender,
-    birthYear: birth.year,
+    birthYear: birth.date,
     birthPlace: birth.place,
-    deathYear: death.year,
+    deathYear: death.date,
     deathPlace: death.place,
     biography: individual.biography,
     famc: individual.famc,
@@ -214,9 +214,9 @@ export function addPersonToGraph(
 export type UnionFormData = {
   partner1Id: string;
   partner2Id: string;
-  marriageYear: string;
+  marriageDate: string;
   marriagePlace: string;
-  divorceYear: string;
+  divorceDate: string;
   divorcePlace: string;
   childIds: string[];
   /** Which partner each child's birth line follows when the union splits. */
@@ -230,13 +230,13 @@ export type RemoveUnionFormData = {
 export type AddMarriageFormData = {
   partner1Id: string;
   partner2Id: string;
-  marriageYear: string;
+  marriageDate: string;
   marriagePlace: string;
 };
 
-export function lifeEventToForm(event: LifeEvent | null): { year: string; place: string } {
+export function lifeEventToForm(event: LifeEvent | null): { date: string; place: string } {
   return {
-    year: event?.date ?? event?.year?.toString() ?? "",
+    date: event?.date ?? event?.year?.toString() ?? "",
     place: event?.place ?? "",
   };
 }
@@ -252,9 +252,9 @@ export function unionToFormData(union: Union): UnionFormData {
   return {
     partner1Id: union.partnerIds[0] ?? "",
     partner2Id: union.partnerIds[1] ?? "",
-    marriageYear: marriage.year,
+    marriageDate: marriage.date,
     marriagePlace: marriage.place,
-    divorceYear: divorce.year,
+    divorceDate: divorce.date,
     divorcePlace: divorce.place,
     childIds: [...union.childIds],
     childFollowParent,
@@ -499,8 +499,8 @@ export function updateUnionInGraph(
     linkPartnerToUnion(next, unionId, added);
   }
 
-  union.marriage = buildLifeEvent(data.marriageYear, data.marriagePlace);
-  union.divorce = buildLifeEvent(data.divorceYear, data.divorcePlace);
+  union.marriage = buildLifeEvent(data.marriageDate, data.marriagePlace);
+  union.divorce = buildLifeEvent(data.divorceDate, data.divorcePlace);
   const oldMarriageAct = graph.unions[unionId]?.marriage?.actMediaId;
   const oldDivorceAct = graph.unions[unionId]?.divorce?.actMediaId;
   if (oldMarriageAct) {
@@ -583,7 +583,7 @@ export function addMarriageToGraph(
     id: unionId,
     partnerIds: [partner1Id, partner2Id],
     childIds: [],
-    marriage: buildLifeEvent(data.marriageYear, data.marriagePlace),
+    marriage: buildLifeEvent(data.marriageDate, data.marriagePlace),
     divorce: null,
     generation: 0,
   };

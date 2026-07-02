@@ -191,6 +191,14 @@ export function FamilyGraphProvider({
       serverVersionRef.current = result.version;
       setSaveConflict(false);
       setRemoteUpdateAvailable(false);
+
+      if (adminMode) {
+        const reloadResult = await fetchGedcomForReloadAction();
+        if (reloadResult.ok) {
+          applyReloadedGedcom(reloadResult.content, reloadResult.version);
+        }
+      }
+
       return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : "Échec de l'enregistrement du fichier GEDCOM";
@@ -199,7 +207,7 @@ export function FamilyGraphProvider({
     } finally {
       setSaving(false);
     }
-  }, [gedcomHead]);
+  }, [adminMode, applyReloadedGedcom, gedcomHead]);
 
   const updatePerson = useCallback(
     async (personId: string, data: PersonFormData) => {

@@ -160,23 +160,27 @@ export function UnionForm({ union, onSubmit, onRemove, onCancel, submitLabel }: 
       ) : null}
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Année du mariage">
+        <Field label="Date du mariage">
           <input
-            value={form.marriageYear}
-            onChange={(e) => updateField("marriageYear", e.target.value)}
+            value={form.marriageDate}
+            onChange={(e) => updateField("marriageDate", e.target.value)}
             className={inputClass}
-            placeholder="ex. 1952"
+            placeholder="ex. 05/11/1923 ou 1923"
           />
         </Field>
-        <Field label="Année du divorce">
+        <Field label="Date du divorce">
           <input
-            value={form.divorceYear}
-            onChange={(e) => updateField("divorceYear", e.target.value)}
+            value={form.divorceDate}
+            onChange={(e) => updateField("divorceDate", e.target.value)}
             className={inputClass}
-            placeholder="Laisser vide si non divorcé(e)"
+            placeholder="ex. 1980 ou 15/06/1980"
           />
         </Field>
       </div>
+      <p className="text-xs text-[#8b7d6b]">
+        Format accepté : année (<code className="text-[11px]">1923</code>) ou date complète (
+        <code className="text-[11px]">05/11/1923</code>).
+      </p>
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Lieu du mariage">

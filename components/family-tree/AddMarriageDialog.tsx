@@ -16,7 +16,7 @@ type AddMarriageDialogProps = {
 const emptyForm: AddMarriageFormData = {
   partner1Id: "",
   partner2Id: "",
-  marriageYear: "",
+  marriageDate: "",
   marriagePlace: "",
 };
 
@@ -127,12 +127,12 @@ export function AddMarriageDialog({
           ) : null}
 
           <div className="grid grid-cols-2 gap-3">
-            <Field label="Année du mariage">
+            <Field label="Date du mariage">
               <input
-                value={form.marriageYear}
-                onChange={(e) => updateField("marriageYear", e.target.value)}
+                value={form.marriageDate}
+                onChange={(e) => updateField("marriageDate", e.target.value)}
                 className={inputClass}
-                placeholder="Facultatif"
+                placeholder="ex. 05/11/1923 ou 1923"
               />
             </Field>
             <Field label="Lieu du mariage">
@@ -144,6 +144,10 @@ export function AddMarriageDialog({
               />
             </Field>
           </div>
+          <p className="text-xs text-[#8b7d6b]">
+            Format accepté : année (<code className="text-[11px]">1923</code>) ou date complète (
+            <code className="text-[11px]">05/11/1923</code>).
+          </p>
 
           {error ? <p className="text-sm text-red-700">{error}</p> : null}
 
