@@ -137,7 +137,7 @@ export function ProfilePanel({
         aria-hidden={!open}
       />
       <aside
-        className={`fixed right-0 top-0 z-50 flex h-full w-full max-w-lg flex-col border-l border-[#e8dfd0] bg-[#fffef9] shadow-2xl transition-transform duration-300 ease-out ${
+        className={`fixed right-0 top-0 z-50 flex h-full w-full max-w-xl flex-col border-l border-[#e8dfd0] bg-[#fffef9] shadow-2xl transition-transform duration-300 ease-out ${
           open && profile ? "translate-x-0" : "translate-x-full"
         }`}
         aria-hidden={!open || !profile}
