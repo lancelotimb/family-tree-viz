@@ -14,6 +14,28 @@ export function isDeceased(
   return referenceYear - birthYear > DECEASED_AGE_THRESHOLD_YEARS;
 }
 
+function normalizeSearchText(text: string): string {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+function tokenizeSearchText(text: string): string[] {
+  return normalizeSearchText(text).trim().split(/\s+/).filter(Boolean);
+}
+
+/** Match when every query word appears in at least one name part (case- and accent-insensitive). */
+export function matchesPersonNameSearch(name: string, query: string): boolean {
+  const queryTokens = tokenizeSearchText(query);
+  if (queryTokens.length === 0) return true;
+
+  const nameTokens = tokenizeSearchText(name);
+  return queryTokens.every((queryToken) =>
+    nameTokens.some((nameToken) => nameToken.includes(queryToken)),
+  );
+}
+
 /** Whether someone was already deceased before the given year (for time travel). */
 export function isDeceasedAsOfYear(
   birthYear: number | null,

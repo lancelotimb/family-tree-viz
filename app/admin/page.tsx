@@ -5,7 +5,7 @@ import { hashGedcom } from "@/lib/gedcomVersion";
 export const dynamic = "force-dynamic";
 
 export default async function AdminRoute() {
-  const initialGedcom = await readGedcom();
+  const initialGedcom = await readGedcom({ bypassBlobCache: true });
   const initialGedcomVersion = hashGedcom(initialGedcom);
   return (
     <AdminPage

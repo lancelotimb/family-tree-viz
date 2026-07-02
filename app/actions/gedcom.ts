@@ -41,7 +41,7 @@ export async function fetchGedcomForReloadAction(): Promise<
   }
 
   try {
-    const { content, version } = await readGedcomWithVersion();
+    const { content, version } = await readGedcomWithVersion({ bypassBlobCache: true });
     return { ok: true, content, version };
   } catch (error) {
     const message = error instanceof Error ? error.message : "Échec du chargement du GEDCOM";

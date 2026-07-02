@@ -2,7 +2,7 @@
 
 import { useEffect, type RefObject } from "react";
 
-export const GEDCOM_VERSION_POLL_INTERVAL_ADMIN_MS = 10_000;
+export const GEDCOM_VERSION_POLL_INTERVAL_ADMIN_MS = 5_000;
 export const GEDCOM_VERSION_POLL_INTERVAL_VISITOR_MS = 60_000;
 
 type UseGedcomVersionPollOptions = {

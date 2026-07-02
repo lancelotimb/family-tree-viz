@@ -5,6 +5,7 @@ import { useReactFlow } from "@xyflow/react";
 import { Command, Search } from "lucide-react";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { searchIndex, type SearchEntry } from "./familyGraph";
+import { matchesPersonNameSearch } from "./personUtils";
 import { isBornByYear } from "./timeUtils";
 import { useGraphRevision } from "./useGraphRevision";
 import {
@@ -74,7 +75,7 @@ export function SearchBar({
   const [isMac, setIsMac] = useState(true);
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const visiblePeople = searchIndex.filter(
       (item) =>
         (!visibleFamilyNames || visibleFamilyNames.has(item.familyName)) &&
@@ -83,7 +84,7 @@ export function SearchBar({
     );
     if (!q) return visiblePeople.slice(0, 6);
     return visiblePeople
-      .filter((item) => item.name.toLowerCase().includes(q))
+      .filter((item) => matchesPersonNameSearch(item.name, q))
       .slice(0, 8);
   }, [query, visibleFamilyNames, lineagePersonIds, aliveAtYear, graphRevision]);
 
