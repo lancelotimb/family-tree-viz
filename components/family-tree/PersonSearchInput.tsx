@@ -4,6 +4,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Search, X } from "lucide-react";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { searchIndex, type SearchEntry } from "./familyGraph";
+import { matchesPersonNameSearch } from "./personUtils";
 import { isBornByYear } from "./timeUtils";
 import { useGraphRevision } from "./useGraphRevision";
 
@@ -85,7 +86,7 @@ export function PersonSearchInput({
   );
 
   const results = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = query.trim();
     const visiblePeople = searchIndex.filter(
       (person) =>
         !excluded.has(person.id) &&
@@ -95,7 +96,7 @@ export function PersonSearchInput({
     );
     if (!q) return visiblePeople.slice(0, 6);
     return visiblePeople
-      .filter((person) => person.name.toLowerCase().includes(q))
+      .filter((person) => matchesPersonNameSearch(person.name, q))
       .slice(0, 8);
   }, [query, excluded, visibleFamilyNames, lineagePersonIds, aliveAtYear, graphRevision]);
 

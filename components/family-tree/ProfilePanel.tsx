@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { AvatarCropDialog } from "./AvatarCropDialog";
 import { EventActButton } from "./EventActButton";
+import { ACT_LEGENDS } from "./graphMutations";
 import { ProfileAvatar } from "./ProfileAvatar";
 import type { LifeEvent, MemberGender } from "./types";
 import {
@@ -61,7 +62,7 @@ export function ProfilePanel({
   onAddMarriage,
 }: ProfilePanelProps) {
   const graphRevision = useGraphRevision();
-  const { adminMode, updatePerson, updateAvatar, saving, saveError, setBirthAct, setDeathAct, setMarriageAct, removeEventAct, generateActMediaId } = useFamilyGraphAdmin();
+  const { adminMode, updatePerson, updateAvatar, saving, saveError, setBirthAct, setDeathAct, setMarriageAct, removeEventAct, updateMedia, generateActMediaId } = useFamilyGraphAdmin();
   const [editing, setEditing] = useState(false);
   const [avatarCropOpen, setAvatarCropOpen] = useState(false);
   const [fullscreenImage, setFullscreenImage] = useState<{
@@ -221,11 +222,17 @@ export function ProfilePanel({
                         actMediaId={profile.birth.actMediaId}
                         viewLabel="Voir l'acte de naissance"
                         addLabel="Ajouter l'acte de naissance"
+                        defaultLegend={ACT_LEGENDS.birth}
                         adminMode={adminMode}
                         saving={saving}
                         generateActMediaId={generateActMediaId}
                         onView={(url, legend) => setFullscreenImage({ url, legend })}
-                        onUpload={(mediaId, url) => setBirthAct(profile.id, mediaId, url)}
+                        onUpload={(mediaId, url, legend) => setBirthAct(profile.id, mediaId, url, legend)}
+                        onLegendChange={
+                          profile.birth.actMediaId
+                            ? (legend) => updateMedia(profile.birth.actMediaId!, { legend })
+                            : undefined
+                        }
                         onRemove={() =>
                           profile.birth.actMediaId
                             ? removeEventAct(profile.birth.actMediaId)
@@ -239,11 +246,17 @@ export function ProfilePanel({
                         actMediaId={profile.death?.actMediaId}
                         viewLabel="Voir l'acte de décès"
                         addLabel="Ajouter l'acte de décès"
+                        defaultLegend={ACT_LEGENDS.death}
                         adminMode={adminMode}
                         saving={saving}
                         generateActMediaId={generateActMediaId}
                         onView={(url, legend) => setFullscreenImage({ url, legend })}
-                        onUpload={(mediaId, url) => setDeathAct(profile.id, mediaId, url)}
+                        onUpload={(mediaId, url, legend) => setDeathAct(profile.id, mediaId, url, legend)}
+                        onLegendChange={
+                          profile.death?.actMediaId
+                            ? (legend) => updateMedia(profile.death!.actMediaId!, { legend })
+                            : undefined
+                        }
                         onRemove={() =>
                           profile.death?.actMediaId
                             ? removeEventAct(profile.death.actMediaId)
@@ -385,11 +398,19 @@ export function ProfilePanel({
                                     actMediaId={union.marriage?.actMediaId}
                                     viewLabel="Voir l'acte de mariage"
                                     addLabel="Ajouter l'acte de mariage"
+                                    defaultLegend={ACT_LEGENDS.marriage}
                                     adminMode={adminMode}
                                     saving={saving}
                                     generateActMediaId={generateActMediaId}
                                     onView={(url, legend) => setFullscreenImage({ url, legend })}
-                                    onUpload={(mediaId, url) => setMarriageAct(union.id, mediaId, url)}
+                                    onUpload={(mediaId, url, legend) =>
+                                      setMarriageAct(union.id, mediaId, url, legend)
+                                    }
+                                    onLegendChange={
+                                      union.marriage?.actMediaId
+                                        ? (legend) => updateMedia(union.marriage!.actMediaId!, { legend })
+                                        : undefined
+                                    }
                                     onRemove={() =>
                                       union.marriage?.actMediaId
                                         ? removeEventAct(union.marriage.actMediaId)

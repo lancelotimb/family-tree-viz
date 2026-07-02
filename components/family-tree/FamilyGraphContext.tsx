@@ -62,9 +62,9 @@ type FamilyGraphContextValue = {
   addMedia: (mediaId: string, data: MediaFormData) => Promise<boolean>;
   updateMedia: (mediaId: string, data: Partial<MediaFormData>) => Promise<boolean>;
   removeMedia: (mediaId: string) => Promise<boolean>;
-  setBirthAct: (personId: string, mediaId: string, url: string) => Promise<boolean>;
-  setDeathAct: (personId: string, mediaId: string, url: string) => Promise<boolean>;
-  setMarriageAct: (unionId: string, mediaId: string, url: string) => Promise<boolean>;
+  setBirthAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
+  setDeathAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
+  setMarriageAct: (unionId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
   removeEventAct: (mediaId: string) => Promise<boolean>;
   updateUnion: (unionId: string, data: UnionFormData) => Promise<{ ok: boolean; error?: string }>;
   removeUnion: (unionId: string, data: RemoveUnionFormData) => Promise<{ ok: boolean; error?: string }>;
@@ -257,8 +257,8 @@ export function FamilyGraphProvider({
   );
 
   const setBirthAct = useCallback(
-    async (personId: string, mediaId: string, url: string) => {
-      const next = setBirthActInGraph(getFullGraph(), personId, mediaId, url);
+    async (personId: string, mediaId: string, url: string, legend: string) => {
+      const next = setBirthActInGraph(getFullGraph(), personId, mediaId, url, legend);
       replaceGraph(next);
       return persistGraph();
     },
@@ -266,8 +266,8 @@ export function FamilyGraphProvider({
   );
 
   const setDeathAct = useCallback(
-    async (personId: string, mediaId: string, url: string) => {
-      const next = setDeathActInGraph(getFullGraph(), personId, mediaId, url);
+    async (personId: string, mediaId: string, url: string, legend: string) => {
+      const next = setDeathActInGraph(getFullGraph(), personId, mediaId, url, legend);
       replaceGraph(next);
       return persistGraph();
     },
@@ -275,8 +275,8 @@ export function FamilyGraphProvider({
   );
 
   const setMarriageAct = useCallback(
-    async (unionId: string, mediaId: string, url: string) => {
-      const next = setMarriageActInGraph(getFullGraph(), unionId, mediaId, url);
+    async (unionId: string, mediaId: string, url: string, legend: string) => {
+      const next = setMarriageActInGraph(getFullGraph(), unionId, mediaId, url, legend);
       replaceGraph(next);
       return persistGraph();
     },

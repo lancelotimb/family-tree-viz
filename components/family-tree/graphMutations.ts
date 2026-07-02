@@ -634,7 +634,7 @@ export function generateActMediaId(graph: FamilyGraph): string {
   return id;
 }
 
-const ACT_LEGENDS = {
+export const ACT_LEGENDS = {
   birth: "Acte de naissance",
   death: "Acte de décès",
   marriage: "Acte de mariage",
@@ -731,12 +731,13 @@ export function setBirthActInGraph(
   personId: string,
   mediaId: string,
   url: string,
+  legend: string = ACT_LEGENDS.birth,
 ): FamilyGraph {
   const next = cloneGraph(graph);
   const person = next.individuals[personId];
   if (!person) return graph;
   const previousMediaId = person.birth.actMediaId;
-  replaceActMedia(next, previousMediaId, mediaId, url, ACT_LEGENDS.birth);
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
   person.birth.actMediaId = mediaId;
   return next;
 }
@@ -746,12 +747,13 @@ export function setDeathActInGraph(
   personId: string,
   mediaId: string,
   url: string,
+  legend: string = ACT_LEGENDS.death,
 ): FamilyGraph {
   const next = cloneGraph(graph);
   const person = next.individuals[personId];
   if (!person) return graph;
   const previousMediaId = person.death?.actMediaId;
-  replaceActMedia(next, previousMediaId, mediaId, url, ACT_LEGENDS.death);
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
   person.death = { ...(person.death ?? { year: null }), actMediaId: mediaId };
   return next;
 }
@@ -761,12 +763,13 @@ export function setMarriageActInGraph(
   unionId: string,
   mediaId: string,
   url: string,
+  legend: string = ACT_LEGENDS.marriage,
 ): FamilyGraph {
   const next = cloneGraph(graph);
   const union = next.unions[unionId];
   if (!union) return graph;
   const previousMediaId = union.marriage?.actMediaId;
-  replaceActMedia(next, previousMediaId, mediaId, url, ACT_LEGENDS.marriage);
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
   union.marriage = { ...(union.marriage ?? { year: null }), actMediaId: mediaId };
   return next;
 }
