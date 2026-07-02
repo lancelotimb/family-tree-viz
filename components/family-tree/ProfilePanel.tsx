@@ -1,7 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Heart, MapPin, Pencil, Plus, Users, X, type LucideIcon } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  MapPin,
+  Pencil,
+  Plus,
+  Users,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import { AvatarCropDialog } from "./AvatarCropDialog";
 import { EventActButton } from "./EventActButton";
 import { ProfileAvatar } from "./ProfileAvatar";
@@ -54,14 +64,17 @@ export function ProfilePanel({
   const { adminMode, updatePerson, updateAvatar, saving, saveError, setBirthAct, setDeathAct, setMarriageAct, removeEventAct, generateActMediaId } = useFamilyGraphAdmin();
   const [editing, setEditing] = useState(false);
   const [avatarCropOpen, setAvatarCropOpen] = useState(false);
-  const [fullscreenImage, setFullscreenImage] = useState<{ url: string; legend: string } | null>(
-    null,
-  );
+  const [fullscreenImage, setFullscreenImage] = useState<{
+    url: string;
+    legend: string;
+    galleryIndex?: number;
+  } | null>(null);
   const profile = getIndividual(memberId);
   const parents = profile ? getParents(profile.id) : [];
   const personUnions = profile ? getPersonUnions(profile.id) : [];
   const children = profile ? getChildren(profile.id) : [];
   const gallery = profile ? getPersonGallery(profile.id) : [];
+  const viewableGallery = gallery.filter((item) => item.url);
 
   void graphRevision;
 
@@ -72,16 +85,46 @@ export function ProfilePanel({
     onClose();
   };
 
+  const navigateGallery = useCallback(
+    (direction: -1 | 1) => {
+      setFullscreenImage((current) => {
+        if (current?.galleryIndex == null || viewableGallery.length <= 1) return current;
+
+        const nextIndex =
+          (current.galleryIndex + direction + viewableGallery.length) % viewableGallery.length;
+        const item = viewableGallery[nextIndex];
+        return { url: item.url, legend: item.legend, galleryIndex: nextIndex };
+      });
+    },
+    [viewableGallery],
+  );
+
+  const galleryNavigationEnabled =
+    fullscreenImage?.galleryIndex != null && viewableGallery.length > 1;
+
   useEffect(() => {
     if (!fullscreenImage) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFullscreenImage(null);
+      if (event.key === "Escape") {
+        setFullscreenImage(null);
+        return;
+      }
+
+      if (!galleryNavigationEnabled) return;
+
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        navigateGallery(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        navigateGallery(1);
+      }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [fullscreenImage]);
+  }, [fullscreenImage, galleryNavigationEnabled, navigateGallery]);
 
   return (
     <>
@@ -413,7 +456,13 @@ export function ProfilePanel({
                               <button
                                 type="button"
                                 onClick={() =>
-                                  setFullscreenImage({ url: item.url, legend: item.legend })
+                                  setFullscreenImage({
+                                    url: item.url,
+                                    legend: item.legend,
+                                    galleryIndex: viewableGallery.findIndex(
+                                      (viewableItem) => viewableItem.id === item.id,
+                                    ),
+                                  })
                                 }
                                 className="block w-full cursor-zoom-in text-left"
                                 aria-label={`Ouvrir l'image d'archive de ${profile.name} en plein écran`}
@@ -476,9 +525,29 @@ export function ProfilePanel({
             <X className="h-5 w-5" />
           </button>
           <figure
-            className="flex max-h-full max-w-6xl flex-col items-center gap-3"
+            className="relative flex max-h-full max-w-6xl flex-col items-center gap-3"
             onClick={(event) => event.stopPropagation()}
           >
+            {galleryNavigationEnabled ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => navigateGallery(-1)}
+                  className="absolute left-0 top-1/2 z-10 -translate-x-2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#3d3428] shadow-lg transition-colors hover:bg-white sm:-translate-x-12"
+                  aria-label="Image précédente"
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateGallery(1)}
+                  className="absolute right-0 top-1/2 z-10 translate-x-2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#3d3428] shadow-lg transition-colors hover:bg-white sm:translate-x-12"
+                  aria-label="Image suivante"
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </button>
+              </>
+            ) : null}
             <img
               src={fullscreenImage.url}
               alt=""
