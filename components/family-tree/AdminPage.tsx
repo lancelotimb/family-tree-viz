@@ -19,11 +19,12 @@ import {
 
 type AdminPageProps = {
   initialGedcom: string;
+  initialGedcomVersion: string;
 };
 
 type AuthState = "checking" | "login" | "authed";
 
-export function AdminPage({ initialGedcom }: AdminPageProps) {
+export function AdminPage({ initialGedcom, initialGedcomVersion }: AdminPageProps) {
   const [authState, setAuthState] = useState<AuthState>("checking");
 
   const tryLogin = useCallback(async (key: string, remember: boolean): Promise<boolean> => {
@@ -82,7 +83,11 @@ export function AdminPage({ initialGedcom }: AdminPageProps) {
   }
 
   return (
-    <FamilyGraphProvider initialGedcom={initialGedcom} adminMode>
+    <FamilyGraphProvider
+      initialGedcom={initialGedcom}
+      initialGedcomVersion={initialGedcomVersion}
+      adminMode
+    >
       <AdminTreeView onLogout={handleLogout} />
     </FamilyGraphProvider>
   );

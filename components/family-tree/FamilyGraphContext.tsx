@@ -6,10 +6,12 @@ import {
   useContext,
   useLayoutEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
-import { saveGedcomAction } from "@/app/actions/gedcom";
+import { fetchGedcomForReloadAction, saveGedcomAction } from "@/app/actions/gedcom";
+import { parseGedcomEtag } from "@/lib/gedcomEtag";
 import { extractGedcomHead, serializeGedcom } from "./gedcomSerialize";
 import {
   getFullGraph,
@@ -40,6 +42,8 @@ import {
   updatePersonInGraph,
   updateUnionInGraph,
 } from "./graphMutations";
+import { GedcomSyncBanner } from "./GedcomSyncBanner";
+import { useGedcomVersionPoll } from "./useGedcomVersionPoll";
 import { useGraphRevision } from "./useGraphRevision";
 
 type FamilyGraphContextValue = {
@@ -47,6 +51,10 @@ type FamilyGraphContextValue = {
   graphReady: boolean;
   saving: boolean;
   saveError: string | null;
+  saveConflict: boolean;
+  remoteUpdateAvailable: boolean;
+  reloading: boolean;
+  reloadFromServer: () => Promise<void>;
   saveGedcom: () => Promise<boolean>;
   updatePerson: (personId: string, data: PersonFormData) => Promise<boolean>;
   updateAvatar: (personId: string, avatarUrl: string) => Promise<boolean>;
@@ -70,33 +78,119 @@ const FamilyGraphContext = createContext<FamilyGraphContextValue | null>(null);
 type FamilyGraphProviderProps = {
   children: ReactNode;
   initialGedcom: string;
+  initialGedcomVersion: string;
   adminMode?: boolean;
 };
 
 export function FamilyGraphProvider({
   children,
   initialGedcom,
+  initialGedcomVersion,
   adminMode = false,
 }: FamilyGraphProviderProps) {
   const [graphReady, setGraphReady] = useState(false);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
-  const gedcomHead = useMemo(() => extractGedcomHead(initialGedcom), [initialGedcom]);
+  const [saveConflict, setSaveConflict] = useState(false);
+  const [remoteUpdateAvailable, setRemoteUpdateAvailable] = useState(false);
+  const [reloading, setReloading] = useState(false);
+  const [gedcomHead, setGedcomHead] = useState(() => extractGedcomHead(initialGedcom));
+  const serverVersionRef = useRef(initialGedcomVersion);
+  const autoReloadingRef = useRef(false);
 
   useLayoutEffect(() => {
     initializeGraphFromGedcom(initialGedcom);
+    setGedcomHead(extractGedcomHead(initialGedcom));
+    serverVersionRef.current = initialGedcomVersion;
+    setSaveConflict(false);
+    setRemoteUpdateAvailable(false);
     setGraphReady(true);
-  }, [initialGedcom]);
+  }, [initialGedcom, initialGedcomVersion]);
+
+  const applyReloadedGedcom = useCallback((content: string, version: string) => {
+    initializeGraphFromGedcom(content);
+    setGedcomHead(extractGedcomHead(content));
+    serverVersionRef.current = version;
+    setSaveConflict(false);
+    setRemoteUpdateAvailable(false);
+    setSaveError(null);
+  }, []);
+
+  const reloadFromServer = useCallback(async () => {
+    if (reloading || autoReloadingRef.current) return;
+    setReloading(true);
+    try {
+      if (adminMode) {
+        const result = await fetchGedcomForReloadAction();
+        if (!result.ok) {
+          setSaveError(result.error);
+          return;
+        }
+        applyReloadedGedcom(result.content, result.version);
+        return;
+      }
+
+      const response = await fetch("/api/gedcom", { cache: "no-store" });
+      if (!response.ok) {
+        setSaveError("Échec du chargement de l'arbre généalogique.");
+        return;
+      }
+      const content = await response.text();
+      const version = parseGedcomEtag(response.headers.get("etag"));
+      if (!version) {
+        setSaveError("Version GEDCOM introuvable.");
+        return;
+      }
+      applyReloadedGedcom(content, version);
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Échec du chargement de l'arbre généalogique.";
+      setSaveError(message);
+    } finally {
+      setReloading(false);
+      autoReloadingRef.current = false;
+    }
+  }, [adminMode, applyReloadedGedcom, reloading]);
+
+  const handleRemoteUpdate = useCallback(
+    (_remoteVersion: string) => {
+      if (adminMode) {
+        setRemoteUpdateAvailable(true);
+        return;
+      }
+      if (autoReloadingRef.current) return;
+      autoReloadingRef.current = true;
+      void reloadFromServer();
+    },
+    [adminMode, reloadFromServer],
+  );
+
+  useGedcomVersionPoll({
+    enabled: graphReady,
+    adminMode,
+    saving,
+    serverVersionRef,
+    onRemoteUpdate: handleRemoteUpdate,
+  });
 
   const persistGraph = useCallback(async () => {
     setSaving(true);
     setSaveError(null);
     try {
       const text = serializeGedcom(getFullGraph(), gedcomHead);
-      const result = await saveGedcomAction(text);
+      const result = await saveGedcomAction(text, serverVersionRef.current);
       if (!result.ok) {
+        if (result.conflict) {
+          setSaveConflict(true);
+          if (result.version) {
+            serverVersionRef.current = result.version;
+          }
+        }
         throw new Error(result.error);
       }
+      serverVersionRef.current = result.version;
+      setSaveConflict(false);
+      setRemoteUpdateAvailable(false);
       return true;
     } catch (error) {
       const message = error instanceof Error ? error.message : "Échec de l'enregistrement du fichier GEDCOM";
@@ -248,6 +342,10 @@ export function FamilyGraphProvider({
       graphReady,
       saving,
       saveError,
+      saveConflict,
+      remoteUpdateAvailable,
+      reloading,
+      reloadFromServer,
       saveGedcom: persistGraph,
       updatePerson,
       updateAvatar,
@@ -270,6 +368,10 @@ export function FamilyGraphProvider({
       graphReady,
       saving,
       saveError,
+      saveConflict,
+      remoteUpdateAvailable,
+      reloading,
+      reloadFromServer,
       persistGraph,
       updatePerson,
       updateAvatar,
@@ -290,7 +392,10 @@ export function FamilyGraphProvider({
   );
 
   return (
-    <FamilyGraphContext.Provider value={value}>{children}</FamilyGraphContext.Provider>
+    <FamilyGraphContext.Provider value={value}>
+      <GedcomSyncBanner />
+      {children}
+    </FamilyGraphContext.Provider>
   );
 }
 
@@ -302,6 +407,10 @@ export function useFamilyGraphAdmin(): FamilyGraphContextValue {
       graphReady: false,
       saving: false,
       saveError: null,
+      saveConflict: false,
+      remoteUpdateAvailable: false,
+      reloading: false,
+      reloadFromServer: async () => {},
       saveGedcom: async () => false,
       updatePerson: async () => false,
       updateAvatar: async () => false,

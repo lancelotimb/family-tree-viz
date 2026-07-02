@@ -9,6 +9,7 @@ import { FamilyTreeVisualizer } from "@/components/family-tree/FamilyTreeVisuali
 
 type FamilyTreePageProps = {
   initialGedcom: string;
+  initialGedcomVersion: string;
 };
 
 function FamilyTreePageContent() {
@@ -29,15 +30,19 @@ function FamilyTreePageContent() {
   );
 }
 
-function FamilyTreePageInner({ initialGedcom }: FamilyTreePageProps) {
+function FamilyTreePageInner({ initialGedcom, initialGedcomVersion }: FamilyTreePageProps) {
   return (
-    <FamilyGraphProvider initialGedcom={initialGedcom} adminMode={false}>
+    <FamilyGraphProvider
+      initialGedcom={initialGedcom}
+      initialGedcomVersion={initialGedcomVersion}
+      adminMode={false}
+    >
       <FamilyTreePageContent />
     </FamilyGraphProvider>
   );
 }
 
-export function FamilyTreePage({ initialGedcom }: FamilyTreePageProps) {
+export function FamilyTreePage({ initialGedcom, initialGedcomVersion }: FamilyTreePageProps) {
   return (
     <Suspense
       fallback={
@@ -46,7 +51,10 @@ export function FamilyTreePage({ initialGedcom }: FamilyTreePageProps) {
         </main>
       }
     >
-      <FamilyTreePageInner initialGedcom={initialGedcom} />
+      <FamilyTreePageInner
+        initialGedcom={initialGedcom}
+        initialGedcomVersion={initialGedcomVersion}
+      />
     </Suspense>
   );
 }
