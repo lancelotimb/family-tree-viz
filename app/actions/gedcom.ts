@@ -1,20 +1,50 @@
 "use server";
 
 import { hasAdminSession } from "@/lib/adminAuth";
-import { writeGedcom } from "@/lib/gedcomStore";
+import { readGedcomWithVersion, writeGedcom } from "@/lib/gedcomStore";
+import { GedcomVersionConflictError } from "@/lib/gedcomVersion";
 
 export async function saveGedcomAction(
   text: string,
-): Promise<{ ok: true } | { ok: false; error: string }> {
+  expectedVersion: string,
+): Promise<
+  | { ok: true; version: string }
+  | { ok: false; conflict?: true; version?: string; error: string }
+> {
   if (!(await hasAdminSession())) {
     return { ok: false, error: "Non autorisé" };
   }
 
   try {
-    await writeGedcom(text);
-    return { ok: true };
+    const { version } = await writeGedcom(text, { expectedVersion });
+    return { ok: true, version };
   } catch (error) {
+    if (error instanceof GedcomVersionConflictError) {
+      return {
+        ok: false,
+        conflict: true,
+        version: error.serverVersion,
+        error: error.message,
+      };
+    }
     const message = error instanceof Error ? error.message : "Échec de l'enregistrement du GEDCOM";
+    return { ok: false, error: message };
+  }
+}
+
+export async function fetchGedcomForReloadAction(): Promise<
+  | { ok: true; content: string; version: string }
+  | { ok: false; error: string }
+> {
+  if (!(await hasAdminSession())) {
+    return { ok: false, error: "Non autorisé" };
+  }
+
+  try {
+    const { content, version } = await readGedcomWithVersion();
+    return { ok: true, content, version };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Échec du chargement du GEDCOM";
     return { ok: false, error: message };
   }
 }

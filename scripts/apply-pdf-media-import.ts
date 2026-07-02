@@ -6,7 +6,8 @@ import {
   serializeGedcom,
 } from "../components/family-tree/gedcomSerialize";
 import type { FamilyGraph } from "../components/family-tree/types";
-import { readGedcom, writeGedcom } from "../lib/gedcomStore";
+import { readGedcomWithVersion, writeGedcom } from "../lib/gedcomStore";
+import { GedcomVersionConflictError } from "../lib/gedcomVersion";
 import {
   buildMediaBlobPath,
   extensionForMime,
@@ -114,7 +115,7 @@ async function applyManifest(options: CliOptions): Promise<ApplyResult> {
 
   const manifest = await readManifest(options.manifestPath);
   const manifestDir = path.dirname(options.manifestPath);
-  const gedcomText = await readGedcom();
+  const { content: gedcomText, version: gedcomVersion } = await readGedcomWithVersion();
   const graph = parseGedcom(gedcomText);
   const result: ApplyResult = { uploaded: 0, skipped: 0, errors: [] };
 
@@ -162,7 +163,16 @@ async function applyManifest(options: CliOptions): Promise<ApplyResult> {
 
   if (!options.dryRun && result.uploaded > 0) {
     const nextGedcom = serializeGedcom(graph, extractGedcomHead(gedcomText));
-    await writeGedcom(nextGedcom);
+    try {
+      await writeGedcom(nextGedcom, { expectedVersion: gedcomVersion });
+    } catch (error) {
+      if (error instanceof GedcomVersionConflictError) {
+        throw new Error(
+          "GEDCOM was modified elsewhere during import. Re-run the script after resolving the conflict.",
+        );
+      }
+      throw error;
+    }
   }
 
   return result;

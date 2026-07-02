@@ -4,7 +4,8 @@ import { parseGedcom } from "../components/family-tree/gedcomParser";
 import { extractGedcomHead, serializeGedcom } from "../components/family-tree/gedcomSerialize";
 import type { FamilyGraph } from "../components/family-tree/types";
 import { loadProjectEnv } from "./loadEnv";
-import { readGedcom, writeGedcom } from "../lib/gedcomStore";
+import { readGedcomWithVersion, writeGedcom } from "../lib/gedcomStore";
+import { GedcomVersionConflictError, hashGedcom } from "../lib/gedcomVersion";
 
 loadProjectEnv();
 
@@ -80,12 +81,16 @@ async function main() {
   const gedPath = join(process.cwd(), "data/family-tree.ged");
   let source = "local file";
   let text: string;
+  let expectedVersion: string;
 
   try {
-    text = await readGedcom();
+    const loaded = await readGedcomWithVersion();
+    text = loaded.content;
+    expectedVersion = loaded.version;
     source = "online blob (or local fallback)";
   } catch {
     text = readFileSync(gedPath, "utf8");
+    expectedVersion = hashGedcom(text);
   }
 
   console.log(`Reading GEDCOM from ${source} (${text.split("\n").length} lines)\n`);
@@ -108,9 +113,15 @@ async function main() {
   console.log(`\nWrote ${gedPath}`);
 
   try {
-    await writeGedcom(repaired);
+    await writeGedcom(repaired, { expectedVersion });
     console.log("Uploaded repaired GEDCOM to online blob.");
   } catch (error) {
+    if (error instanceof GedcomVersionConflictError) {
+      console.error(
+        "\nGEDCOM was modified elsewhere since this script started. Re-run after resolving the conflict.",
+      );
+      process.exit(1);
+    }
     console.log("\nCould not upload to blob (local file was still updated):", error);
   }
 }

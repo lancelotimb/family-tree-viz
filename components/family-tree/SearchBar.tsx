@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReactFlow } from "@xyflow/react";
-import { Search } from "lucide-react";
+import { Command, Search } from "lucide-react";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { searchIndex, type SearchEntry } from "./familyGraph";
 import { isBornByYear } from "./timeUtils";
@@ -70,6 +70,8 @@ export function SearchBar({
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [focused, setFocused] = useState(false);
+  const [isMac, setIsMac] = useState(true);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -128,6 +130,10 @@ export function SearchBar({
     },
     [getNode, onSelectPerson, setCenter, setDropdownOpen],
   );
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPod|iPad/.test(navigator.platform));
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -204,7 +210,11 @@ export function SearchBar({
             setActiveIndex(0);
             setDropdownOpen(true);
           }}
-          onFocus={() => setDropdownOpen(true)}
+          onFocus={() => {
+            setFocused(true);
+            setDropdownOpen(true);
+          }}
+          onBlur={() => setFocused(false)}
           onKeyDown={handleKeyDown}
           placeholder="Rechercher des ancêtres..."
           className="min-w-0 flex-1 bg-transparent text-sm text-[#3d3428] outline-none placeholder:text-[#a8957a]/70"
@@ -213,6 +223,24 @@ export function SearchBar({
           aria-controls="search-results"
           role="combobox"
         />
+        {!focused && !query && (
+          <kbd
+            aria-hidden
+            className="hidden shrink-0 items-center gap-0.5 rounded border border-[#e8dfd0] bg-[#faf6ef] px-1.5 py-0.5 text-[10px] font-medium leading-none text-[#8b7d6b] sm:inline-flex"
+          >
+            {isMac ? (
+              <>
+                <Command className="h-3 w-3" />
+                <span>K</span>
+              </>
+            ) : (
+              <>
+                <span>Ctrl</span>
+                <span>K</span>
+              </>
+            )}
+          </kbd>
+        )}
       </div>
 
       {open && results.length > 0 && (
