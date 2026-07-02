@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { ImagePlus, Loader2, Pencil, Trash2, X } from "lucide-react";
 import { PersonTagPicker } from "./PersonTagPicker";
-import { media as mediaRegistry } from "./familyGraph";
+import { media as mediaRegistry, getGalleryMedia } from "./familyGraph";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { useGraphRevision } from "./useGraphRevision";
 import { uploadMediaFile } from "@/lib/uploadMediaClient";
@@ -184,10 +184,7 @@ export function MediaManagerDialog({ open, onClose }: MediaManagerDialogProps) {
 
   void graphRevision;
 
-  const items = useMemo(
-    () => Object.values(mediaRegistry).sort((a, b) => a.id.localeCompare(b.id)),
-    [graphRevision],
-  );
+  const items = useMemo(() => getGalleryMedia(), [graphRevision]);
 
   const editingItem =
     editingId === "new" ? null : editingId ? (mediaRegistry[editingId] ?? null) : null;

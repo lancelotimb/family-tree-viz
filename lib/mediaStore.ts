@@ -122,7 +122,7 @@ export async function readMediaFile(relativePath: string): Promise<Buffer | null
 }
 
 export function buildMediaBlobPath(
-  kind: "avatar" | "gallery",
+  kind: "avatar" | "gallery" | "act",
   id: string,
   extension: string,
 ): string {
@@ -130,6 +130,9 @@ export function buildMediaBlobPath(
   const uuid = crypto.randomUUID();
   if (kind === "avatar") {
     return `media/avatars/${safeId}/${uuid}.${extension}`;
+  }
+  if (kind === "act") {
+    return `media/acts/${safeId}/${uuid}.${extension}`;
   }
   return `media/gallery/${safeId}/${uuid}.${extension}`;
 }

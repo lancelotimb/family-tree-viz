@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Heart, MapPin, Pencil, Plus, Users, X, type LucideIcon } from "lucide-react";
 import { AvatarCropDialog } from "./AvatarCropDialog";
+import { EventActButton } from "./EventActButton";
 import { ProfileAvatar } from "./ProfileAvatar";
 import type { LifeEvent, MemberGender } from "./types";
 import {
@@ -13,6 +14,7 @@ import {
   getPersonUnions,
   getUnionPartners,
 } from "./familyGraph";
+import { allGivenNames } from "./gedcomParser";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { EditPersonForm } from "./PersonForm";
 import { useGraphRevision } from "./useGraphRevision";
@@ -49,7 +51,7 @@ export function ProfilePanel({
   onAddMarriage,
 }: ProfilePanelProps) {
   const graphRevision = useGraphRevision();
-  const { adminMode, updatePerson, updateAvatar, saving, saveError } = useFamilyGraphAdmin();
+  const { adminMode, updatePerson, updateAvatar, saving, saveError, setBirthAct, setDeathAct, setMarriageAct, removeEventAct, generateActMediaId } = useFamilyGraphAdmin();
   const [editing, setEditing] = useState(false);
   const [avatarCropOpen, setAvatarCropOpen] = useState(false);
   const [fullscreenImage, setFullscreenImage] = useState<{ url: string; legend: string } | null>(
@@ -158,19 +160,54 @@ export function ProfilePanel({
                     </div>
                   )}
                   <h2 className="mt-4 text-center font-serif text-2xl font-medium text-[#3d3428]">
-                    <span>
-                      {profile.middleNames.trim()
-                        ? `${profile.firstName} ${profile.middleNames}`
-                        : profile.firstName}
-                    </span>{" "}
+                    <span>{allGivenNames(profile)}</span>{" "}
                     <span className="uppercase tracking-wide">{profile.familyName}</span>
                   </h2>
+                  {profile.usedGivenName.trim() ? (
+                    <p className="mt-1 text-center text-sm text-[#8b7d6b]">
+                      Prénom d&apos;usage&nbsp;: {profile.usedGivenName}
+                    </p>
+                  ) : null}
                   <p className="mt-1 text-center text-sm text-[#8b7d6b]">
                     {formatLifeSpanYearsWithAge(profile.birth, profile.death)}
                   </p>
                   <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
-                    <LifeEventBox label="Naissance" event={profile.birth} />
-                    <LifeEventBox label="Décès" event={profile.death} />
+                    <div className="flex flex-col gap-1.5">
+                      <LifeEventBox label="Naissance" event={profile.birth} />
+                      <EventActButton
+                        actMediaId={profile.birth.actMediaId}
+                        viewLabel="Voir l'acte de naissance"
+                        addLabel="Ajouter l'acte de naissance"
+                        adminMode={adminMode}
+                        saving={saving}
+                        generateActMediaId={generateActMediaId}
+                        onView={(url, legend) => setFullscreenImage({ url, legend })}
+                        onUpload={(mediaId, url) => setBirthAct(profile.id, mediaId, url)}
+                        onRemove={() =>
+                          profile.birth.actMediaId
+                            ? removeEventAct(profile.birth.actMediaId)
+                            : Promise.resolve(false)
+                        }
+                      />
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      <LifeEventBox label="Décès" event={profile.death} />
+                      <EventActButton
+                        actMediaId={profile.death?.actMediaId}
+                        viewLabel="Voir l'acte de décès"
+                        addLabel="Ajouter l'acte de décès"
+                        adminMode={adminMode}
+                        saving={saving}
+                        generateActMediaId={generateActMediaId}
+                        onView={(url, legend) => setFullscreenImage({ url, legend })}
+                        onUpload={(mediaId, url) => setDeathAct(profile.id, mediaId, url)}
+                        onRemove={() =>
+                          profile.death?.actMediaId
+                            ? removeEventAct(profile.death.actMediaId)
+                            : Promise.resolve(false)
+                        }
+                      />
+                    </div>
                   </div>
                   <div className="mt-4 flex justify-center gap-2">
                     <ProfileActionButton
@@ -199,7 +236,9 @@ export function ProfilePanel({
               <div className="flex-1 overflow-y-auto px-6 py-5">
                 <section className="mb-8">
                   <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Biographie</h3>
-                  <p className="text-sm leading-relaxed text-[#5c5244]">{profile.biography}</p>
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-[#5c5244]">
+                    {profile.biography}
+                  </p>
                 </section>
 
                 <section className="mb-8">
@@ -273,28 +312,47 @@ export function ProfilePanel({
                                   ))}
                                 </div>
                               ) : null}
-                              {meta || (adminMode && onEditUnion) ? (
+                              {meta || union.marriage?.actMediaId || adminMode ? (
                                 <div
-                                  className={`flex items-center justify-between gap-2 ${
+                                  className={`flex flex-col gap-2 ${
                                     partners.length > 0
                                       ? "mt-2 border-t border-[#f0e8da] pt-2"
                                       : "px-1 py-1"
                                   }`}
                                 >
-                                  {meta ? (
-                                    <p className="text-[10px] text-[#8b7d6b]">{meta}</p>
-                                  ) : (
-                                    <span />
-                                  )}
-                                  {adminMode && onEditUnion ? (
-                                    <button
-                                      type="button"
-                                      onClick={() => onEditUnion(union.id)}
-                                      className="shrink-0 rounded-lg border border-[#e8dfd0] px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#6b5f4f] transition-colors hover:bg-[#faf6ef]"
-                                    >
-                                      Modifier
-                                    </button>
+                                  {meta || (adminMode && onEditUnion) ? (
+                                    <div className="flex items-center justify-between gap-2">
+                                      {meta ? (
+                                        <p className="text-[10px] text-[#8b7d6b]">{meta}</p>
+                                      ) : (
+                                        <span />
+                                      )}
+                                      {adminMode && onEditUnion ? (
+                                        <button
+                                          type="button"
+                                          onClick={() => onEditUnion(union.id)}
+                                          className="shrink-0 rounded-lg border border-[#e8dfd0] px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#6b5f4f] transition-colors hover:bg-[#faf6ef]"
+                                        >
+                                          Modifier
+                                        </button>
+                                      ) : null}
+                                    </div>
                                   ) : null}
+                                  <EventActButton
+                                    actMediaId={union.marriage?.actMediaId}
+                                    viewLabel="Voir l'acte de mariage"
+                                    addLabel="Ajouter l'acte de mariage"
+                                    adminMode={adminMode}
+                                    saving={saving}
+                                    generateActMediaId={generateActMediaId}
+                                    onView={(url, legend) => setFullscreenImage({ url, legend })}
+                                    onUpload={(mediaId, url) => setMarriageAct(union.id, mediaId, url)}
+                                    onRemove={() =>
+                                      union.marriage?.actMediaId
+                                        ? removeEventAct(union.marriage.actMediaId)
+                                        : Promise.resolve(false)
+                                    }
+                                  />
                                 </div>
                               ) : null}
                             </div>
@@ -406,7 +464,7 @@ export function ProfilePanel({
           className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1f1a14]/90 p-4"
           role="dialog"
           aria-modal="true"
-          aria-label="Image d'archive en plein écran"
+          aria-label="Image en plein écran"
           onClick={() => setFullscreenImage(null)}
         >
           <button

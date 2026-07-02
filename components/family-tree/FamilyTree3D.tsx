@@ -36,6 +36,11 @@ const SCENE_BG = "#f4efe5";
 // Keep the DOM person cards strictly below the overlay UI (parameters sidebar,
 // search, controls) which sits at Tailwind `z-10`, so they never paint over it.
 const CARD_Z_RANGE: [number, number] = [9, 0];
+const ORBIT_MOUSE_BUTTONS = {
+  LEFT: THREE.MOUSE.PAN,
+  MIDDLE: THREE.MOUSE.DOLLY,
+  RIGHT: THREE.MOUSE.ROTATE,
+};
 
 export type FamilyTree3DControls = {
   resetView: () => void;
@@ -64,12 +69,20 @@ type FamilyTree3DProps = {
 
 type Vec3 = [number, number, number];
 
-function cameraPositionFor(bounds: Layout3DResult["bounds"]): Vec3 {
+function fitCameraDistance(bounds: Layout3DResult["bounds"]): number {
   const radius = Math.max(bounds.radius, 40);
   const heightSpan = Math.max(bounds.maxY - bounds.minY, 40);
   const fitRadius = Math.max(radius, heightSpan / 2);
-  const dist =
-    (fitRadius / Math.tan(((CAMERA_FOV * Math.PI) / 180) / 2)) * 1.2 + 40;
+  return (fitRadius / Math.tan(((CAMERA_FOV * Math.PI) / 180) / 2)) * 1.2 + 40;
+}
+
+/** How far OrbitControls can dolly out while keeping the tree in frame. */
+function maxCameraDistance(bounds: Layout3DResult["bounds"]): number {
+  return Math.max(fitCameraDistance(bounds) * 10, 4000);
+}
+
+function cameraPositionFor(bounds: Layout3DResult["bounds"]): Vec3 {
+  const dist = fitCameraDistance(bounds);
   const dir = new THREE.Vector3(0.45, 0.5, 1).normalize();
   return [dir.x * dist, dir.y * dist, dir.z * dist];
 }
@@ -97,6 +110,11 @@ function CameraRig({
 
   useLayoutEffect(() => {
     const target = new THREE.Vector3(0, 0, 0);
+
+    if (camera instanceof THREE.PerspectiveCamera) {
+      camera.far = maxDistance * 3;
+      camera.updateProjectionMatrix();
+    }
 
     const apply = () => {
       const [x, y, z] = cameraPositionFor(bounds);
@@ -272,7 +290,7 @@ function PersonCard({
   const lifespan = person.death?.year
     ? `${person.birth.year ?? "?"} – ${person.death.year}`
     : `${person.birth.year ?? "?"} –`;
-  const cardLabel = treeCardName(person.firstName, person.familyName);
+  const cardLabel = treeCardName(person.displayName, person.familyName);
 
   const shouldGrey = greyed && !selected && !emphasized;
   const wrapperOpacity = dimmed ? 0.26 : shouldGrey ? 0.5 : 1;
@@ -556,7 +574,7 @@ function UnionAnchor({
         <Html
           position={[0, 0, 0.1]}
           center
-          distanceFactor={active ? 42 : 48}
+          distanceFactor={active ? 34 : 38}
           zIndexRange={CARD_Z_RANGE}
           style={{ pointerEvents: "none" }}
         >
@@ -567,7 +585,7 @@ function UnionAnchor({
               alignItems: "center",
               justifyContent: "center",
               fontFamily: "var(--font-inter), system-ui, sans-serif",
-              fontSize: 10,
+              fontSize: 13,
               fontWeight: 600,
               fontVariantNumeric: "tabular-nums",
               lineHeight: 1,
@@ -621,7 +639,7 @@ function SceneContent({
   const markCameraReady = useCallback(() => setCameraReady(true), []);
   useCursor(hoveredUnionId !== null, "pointer", "auto");
   const minDistance = 20;
-  const maxDistance = Math.max(layout.bounds.radius, 200) * 6;
+  const maxDistance = maxCameraDistance(layout.bounds);
 
   const positions = useMemo(() => {
     const map = new Map<string, Vec3>();
@@ -864,6 +882,7 @@ function SceneContent({
         makeDefault
         enableDamping
         dampingFactor={0.12}
+        mouseButtons={ORBIT_MOUSE_BUTTONS}
         rotateSpeed={0.6}
         zoomSpeed={0.8}
         panSpeed={0.7}
@@ -897,10 +916,15 @@ export function FamilyTree3D({
       }),
     [lineagePersonIds],
   );
-  const initialCamera = useMemo(
-    () => ({ position: cameraPositionFor(layout.bounds), fov: CAMERA_FOV }),
-    [layout.bounds],
-  );
+  const initialCamera = useMemo(() => {
+    const maxDistance = maxCameraDistance(layout.bounds);
+    return {
+      position: cameraPositionFor(layout.bounds),
+      fov: CAMERA_FOV,
+      near: 1,
+      far: maxDistance * 3,
+    };
+  }, [layout.bounds]);
 
   return (
     <div className="h-full w-full cursor-grab active:cursor-grabbing">

@@ -155,6 +155,7 @@ async function applyManifest(options: CliOptions): Promise<ApplyResult> {
       url,
       legend: image.legend.trim() || image.captionText.trim(),
       taggedPersonIds: [...new Set(image.taggedPersonIds)],
+      kind: "gallery",
     };
     result.uploaded++;
   }

@@ -151,12 +151,12 @@ export function ControlSidebarContent({
         {focusPersonId ? (
           <p className="mt-2 text-xs text-[#6b7d5a]">
             Affichage de cette personne, de ses ascendants, de ses descendants et
-            du conjoint de chaque descendant lorsqu&apos;ils ont des enfants ensemble.
+            des unions et conjoints de chaque descendant.
           </p>
         ) : focusUnionId ? (
           <p className="mt-2 text-xs text-[#6b7d5a]">
             Affichage des deux partenaires, de leurs ascendants, de leurs descendants
-            et du conjoint de chaque descendant lorsqu&apos;ils ont des enfants ensemble.
+            et des unions et conjoints de chaque descendant.
           </p>
         ) : (
           <p className="mt-2 text-xs text-[#8b7d6b]">

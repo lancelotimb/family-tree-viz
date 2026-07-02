@@ -109,7 +109,7 @@ export function FamilyMemberNode({ id, data, selected }: NodeProps) {
       : "#fffef9";
 
   const lifespan = formatLifespan(member.birthYear, member.deathYear);
-  const cardLabel = treeCardName(member.firstName, member.familyName);
+  const cardLabel = treeCardName(member.displayName, member.familyName);
   const tooltip = showNamesOnly
     ? `${member.name} (${member.familyName}) · ${lifespan}`
     : `${member.name} (${member.familyName})`;

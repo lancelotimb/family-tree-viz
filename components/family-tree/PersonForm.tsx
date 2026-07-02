@@ -16,8 +16,8 @@ type PersonFormProps = {
 };
 
 const emptyForm: PersonFormData = {
-  firstName: "",
-  middleNames: "",
+  givenNames: "",
+  usedGivenName: "",
   familyName: "",
   gender: "male",
   birthYear: "",
@@ -59,8 +59,8 @@ function PersonForm({
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!form.firstName.trim() || !form.familyName.trim()) {
-      setError("Le prénom et le nom de famille sont obligatoires.");
+    if (!form.givenNames.trim() || !form.familyName.trim()) {
+      setError("Les prénoms et le nom de famille sont obligatoires.");
       return;
     }
     setSaving(true);
@@ -75,11 +75,12 @@ function PersonForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-2 gap-3">
-        <Field label="Prénom">
+        <Field label="Prénoms">
           <input
-            value={form.firstName}
-            onChange={(e) => updateField("firstName", e.target.value)}
+            value={form.givenNames}
+            onChange={(e) => updateField("givenNames", e.target.value)}
             className={inputClass}
+            placeholder="ex. Marie Pierre Hippolyte"
             required
           />
         </Field>
@@ -93,11 +94,12 @@ function PersonForm({
         </Field>
       </div>
 
-      <Field label="Autres prénoms">
+      <Field label="Prénom d'usage">
         <input
-          value={form.middleNames}
-          onChange={(e) => updateField("middleNames", e.target.value)}
+          value={form.usedGivenName}
+          onChange={(e) => updateField("usedGivenName", e.target.value)}
           className={inputClass}
+          placeholder="Laisser vide pour utiliser le premier prénom"
         />
       </Field>
 

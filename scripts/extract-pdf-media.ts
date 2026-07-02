@@ -146,8 +146,9 @@ function pageSnippet(text: string): string {
 function personTerms(person: Individual): string[] {
   return [
     person.name,
-    `${person.firstName} ${person.familyName}`,
-    person.firstName,
+    `${person.displayName} ${person.familyName}`,
+    person.displayName,
+    person.usedGivenName,
     person.familyName,
     person.middleNames,
     person.birth.year?.toString() ?? "",
@@ -169,7 +170,7 @@ function suggestPeople(
       const matchedTerms = new Set<string>();
       let score = 0;
       const fullName = normalizeText(person.name);
-      const cardName = normalizeText(`${person.firstName} ${person.familyName}`);
+      const cardName = normalizeText(`${person.displayName} ${person.familyName}`);
 
       if (fullName && haystack.includes(fullName)) {
         score += 80;
@@ -177,14 +178,14 @@ function suggestPeople(
       }
       if (cardName && cardName !== fullName && haystack.includes(cardName)) {
         score += 70;
-        matchedTerms.add(`${person.firstName} ${person.familyName}`);
+        matchedTerms.add(`${person.displayName} ${person.familyName}`);
       }
 
-      const first = normalizeText(person.firstName);
+      const first = normalizeText(person.displayName);
       const family = normalizeText(person.familyName);
       if (first && haystack.includes(first)) {
         score += 15;
-        matchedTerms.add(person.firstName);
+        matchedTerms.add(person.displayName);
       }
       if (family && haystack.includes(family)) {
         score += 15;

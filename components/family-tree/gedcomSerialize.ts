@@ -1,4 +1,5 @@
 import type { FamilyGraph, Individual, LifeEvent, MediaItem, Union } from "./types";
+import { allGivenNames } from "./gedcomParser";
 import { writeMultilineText } from "./gedcomText";
 
 const DEFAULT_HEAD = `0 HEAD
@@ -21,10 +22,7 @@ function pointer(id: string): string {
 }
 
 function formatGedcomName(individual: Individual): string {
-  const given = individual.middleNames
-    ? `${individual.firstName} ${individual.middleNames}`
-    : individual.firstName;
-  return `${given} /${individual.familyName}/`;
+  return `${allGivenNames(individual)} /${individual.familyName}/`;
 }
 
 function writeLifeEvent(lines: string[], level: number, tag: string, event: LifeEvent | null) {
@@ -32,11 +30,13 @@ function writeLifeEvent(lines: string[], level: number, tag: string, event: Life
   const dateValue =
     event.date?.trim() || (event.year !== null ? String(event.year) : "");
   const hasPlace = Boolean(event.place?.trim());
-  if (!dateValue && !hasPlace) return;
+  const actMediaId = event.actMediaId?.trim();
+  if (!dateValue && !hasPlace && !actMediaId) return;
 
   lines.push(`${level} ${tag}`);
   if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
   if (hasPlace) lines.push(`${level + 1} PLAC ${event.place!.trim()}`);
+  if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);
 }
 
 function writeIndividual(
@@ -46,6 +46,12 @@ function writeIndividual(
 ) {
   lines.push(`0 ${pointer(individual.id)} INDI`);
   lines.push(`1 NAME ${formatGedcomName(individual)}`);
+  const given = allGivenNames(individual);
+  lines.push(`2 GIVN ${given}`);
+  if (individual.usedGivenName.trim()) {
+    lines.push(`2 _RUFNAME ${individual.usedGivenName.trim()}`);
+  }
+  lines.push(`2 SURN ${individual.familyName}`);
   lines.push(`1 SEX ${individual.gender === "female" ? "F" : "M"}`);
   writeLifeEvent(lines, 1, "BIRT", individual.birth);
   writeLifeEvent(lines, 1, "DEAT", individual.death);
@@ -54,6 +60,7 @@ function writeIndividual(
     lines.push(`1 _AVATAR ${individual.avatarUrl.trim()}`);
   }
   for (const item of Object.values(media)) {
+    if (item.kind === "act") continue;
     if (item.taggedPersonIds.includes(individual.id)) {
       lines.push(`1 OBJE ${pointer(item.id)}`);
     }
@@ -97,6 +104,9 @@ function writeMedia(lines: string[], item: MediaItem) {
   lines.push(`1 FILE ${item.url.trim()}`);
   lines.push(`2 FORM ${imageFormatFromUrl(item.url)}`);
   writeMultilineText(lines, 1, "NOTE", item.legend);
+  if (item.kind === "act") {
+    lines.push(`1 _MEDIA_KIND ACTE`);
+  }
   for (const personId of item.taggedPersonIds) {
     lines.push(`1 _TAG ${pointer(personId)}`);
   }

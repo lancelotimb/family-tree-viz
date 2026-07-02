@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   if (!(file instanceof File)) {
     return Response.json({ error: "Fichier manquant" }, { status: 400 });
   }
-  if (kind !== "avatar" && kind !== "gallery") {
+  if (kind !== "avatar" && kind !== "gallery" && kind !== "act") {
     return Response.json({ error: "Type invalide" }, { status: 400 });
   }
   if (kind === "avatar" && !personId) {
@@ -39,7 +39,8 @@ export async function POST(request: Request) {
 
   const buffer = Buffer.from(await file.arrayBuffer());
   const extension = extensionForMime(contentType);
-  const targetId = kind === "avatar" ? personId : mediaId || randomUUID();
+  const targetId =
+    kind === "avatar" ? personId : mediaId || randomUUID();
   const blobPath = buildMediaBlobPath(kind, targetId, extension);
   const url = await storeMediaFile(buffer, blobPath, contentType);
 

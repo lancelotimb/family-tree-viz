@@ -164,8 +164,22 @@ export function getUnion(id: string | null): Union | null {
 /** Gallery images tagged on a person (derived from tree-wide media registry). */
 export function getPersonGallery(personId: string): MediaItem[] {
   return Object.values(media)
-    .filter((item) => item.taggedPersonIds.includes(personId))
+    .filter((item) => item.kind !== "act" && item.taggedPersonIds.includes(personId))
     .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+/** All archive gallery items (excludes event-linked civil acts). */
+export function getGalleryMedia(): MediaItem[] {
+  return Object.values(media)
+    .filter((item) => item.kind !== "act")
+    .sort((a, b) => a.id.localeCompare(b.id));
+}
+
+export function getActMedia(actMediaId: string | null | undefined): MediaItem | null {
+  if (!actMediaId) return null;
+  const item = media[actMediaId];
+  if (!item || item.kind !== "act") return null;
+  return item;
 }
 
 export function getMediaItem(id: string | null): MediaItem | null {
@@ -636,7 +650,7 @@ function personData(individual: Individual): PersonNodeData {
   return {
     kind: "person",
     name: individual.name,
-    firstName: individual.firstName,
+    displayName: individual.displayName,
     familyName: individual.familyName,
     branchColor,
     birthYear: individual.birth.year,
@@ -831,7 +845,7 @@ export function getLineagePersonIds(personId: string): Set<string> {
     if (!person) return;
     for (const unionId of person.fams) {
       const union = unions[unionId];
-      if (!union || union.childIds.length === 0) continue;
+      if (!union) continue;
 
       for (const partnerId of union.partnerIds) {
         result.add(partnerId);

@@ -56,6 +56,34 @@
 1 BIRT
 2 DATE 1953
 1 FAMS @F_Pat_Odile@
+0 @D_A_Annick@ INDI
+1 NAME Annick /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_A1@
+0 @D_A_Bernadette@ INDI
+1 NAME Bernadette /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_A1@
+0 @D_A_Bernard@ INDI
+1 NAME Bernard /DARODES/
+1 SEX M
+1 FAMC @F_Darodes_A1@
+0 @D_A_Francoise@ INDI
+1 NAME Françoise /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_A1@
+0 @D_A_Michele@ INDI
+1 NAME Michèle /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_A1@
+0 @D_A_Nicole@ INDI
+1 NAME Nicole /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_A1@
+0 @D_A_Noelle@ INDI
+1 NAME Noëlle /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_A1@
 0 @D_A1@ INDI
 1 NAME André /DARODES/
 1 SEX M
@@ -63,6 +91,7 @@
 2 DATE 1895
 1 DEAT
 2 DATE 1989
+1 _AVATAR /api/media/serve/media/avatars/D_A1/ea782ec4-5c59-4f93-a216-d608ba4e9abc.webp
 1 OBJE @M_pdf_8d9a8e3a762554_23@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
@@ -76,6 +105,8 @@
 2 DATE 1902
 1 DEAT
 2 DATE 1990
+1 NOTE En 1962, Jacques DARODES, le dernier de la famille, rachète les parts de La Tour à ses frères et sœurs. Berthe et Alice, comme la plupart de leurs frères et sœurs, tous très attachés à ce lieu, désirent acheter une maison dans la région toute proche. C'est ainsi qu'elles font l'acquisition de Morlot, à Saint Pierre-Laval en 1970.
+1 _AVATAR /api/media/serve/media/avatars/D_A2/c57cde6d-7f9d-4194-b02a-820c76bfc46c.webp
 1 OBJE @M_pdf_8d9a8e3a762554_23@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_97f869358088af_58@
@@ -100,15 +131,17 @@
 2 DATE 1891
 1 DEAT
 2 DATE 1947
+1 _AVATAR /api/media/serve/media/avatars/D_AimeeD/487cd48f-f03f-4e30-94c0-e8c7115dfad4.webp
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 FAMS @F_Darodes_P1@
 0 @D_AThomas@ INDI
-1 NAME Aimée /THOMAS/
+1 NAME Aimé /THOMAS/
 1 SEX M
 1 BIRT
 2 DATE 1897
 1 DEAT
 2 DATE 1986
+1 _AVATAR /api/media/serve/media/avatars/D_AThomas/8c328ea2-f0c4-432b-bd47-8f3ecf61ac19.webp
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 FAMS @F_Darodes_M1@
 0 @D_CMusotte@ INDI
@@ -144,9 +177,10 @@
 1 DEAT
 2 DATE 25/06/1951
 2 PLAC Lyon
+1 NOTE La mort de Georges DARODES à La Tour en 1918 est un bon argument pour que la maison soit attribuée à sa femme Emmanuelle lors du partage de juin 1923. Dès lors La Tour fera le plein en juillet et août avec souvent des tablées de 20 à 30 personnes avec les enfants, petits-enfants et arrières petits-enfants d'Emmanuelle.
+1 _AVATAR /api/media/serve/media/avatars/D_EMillion/d31dbeca-bfd4-4f56-aa30-f927250765f9.webp
 1 OBJE @M_pdf_09e520aa0c5254_16@
 1 OBJE @M_pdf_1b9e65314aaffc_17@
-1 OBJE @M_pdf_29a92ec65f7ed5_21@
 1 OBJE @M_pdf_39d3d723530412_18@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
@@ -184,6 +218,7 @@
 1 DEAT
 2 DATE 06/12/1879
 2 PLAC Paris
+1 _AVATAR /api/media/serve/media/avatars/D_FESommeson/a50e05f9-b8bc-4b1a-8df2-a80486e4bb32.webp
 1 OBJE @M_pdf_e5a31903f235ed_11@
 1 FAMS @F_Darodes_4@
 0 @D_G1@ INDI
@@ -194,16 +229,56 @@
 2 PLAC Paris
 1 DEAT
 2 DATE 06/10/1918
-2 PLAC La Tour
+2 PLAC Saint Pierre-Laval (Allier)
+1 NOTE Georges DARODES est polytechnicien de la promotion 1873. Il va faire carrière à la Compagnie des Mines de La Grand Combe, d'abord comme ingénieur exploitant des mines de Trets (Bouches du Rhône). Sa famille va habiter vers Gardanne.
+2 CONT 
+2 CONT Puis il est nommé directeur de la Compagnie en 1898 et ils déménagent à La Grande Combe. Il prend prématurément sa retraite fin 1907, atteint de la maladie de Parkinson.
+2 CONT 
+2 CONT Toute la famille, avec le petit dernier-né Jacques qui a 6 mois, part à Lyon et s'installe au 29 quai des Brotteaux (qui deviendra, en 1929, 9 cours de la Liberté) dans l'immeuble qu'a fait construire Henri MILLION, le grand-père d'Emmanuelle.
+2 CONT 
+2 CONT Georges DARODES meurt à La Tour (Saint Pierre-Laval) en 1918 et ce sera un bon argument pour que La Tour soit attribuée à sa femme Emmanuelle lors du partage de juin 1923. Dès lors La Tour fera le plein en juillet et août avec souvent des tablées de 20 à 30 personnes avec les enfants, petits-enfants et arrières petits-enfants d'Emmanuelle.
+1 _AVATAR /api/media/serve/media/avatars/D_G1/2a966223-01c7-4ff5-9dd4-672ba6726db4.webp
 1 OBJE @M_pdf_1e35ccb8d7677c_12@
-1 OBJE @M_pdf_29a92ec65f7ed5_21@
 1 OBJE @M_pdf_5dccc5601ea660_13@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
+1 OBJE @M_pdf_962711cc01a514_15@
 1 OBJE @M_pdf_c1041007a020dd_20@
 1 OBJE @M_pdf_eb684924f4ed1e_25@
 1 OBJE @M_pdf_ff167944ca9355_19@
 1 FAMS @F_Darodes_5@
 1 FAMC @F_Darodes_4@
+0 @D_Givois_Bernadette@ INDI
+1 NAME Bernadette /GIVOIS/
+1 SEX F
+1 FAMC @F_Darodes_MA@
+0 @D_Givois_Colette@ INDI
+1 NAME Colette /GIVOIS/
+1 SEX F
+1 FAMC @F_Darodes_MA@
+0 @D_Givois_Georges@ INDI
+1 NAME Georges /GIVOIS/
+1 SEX M
+1 FAMC @F_Darodes_MA@
+0 @D_H_Chantal@ INDI
+1 NAME Chantal /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_H1@
+0 @D_H_Georges@ INDI
+1 NAME Georges /DARODES/
+1 SEX M
+1 FAMC @F_Darodes_H1@
+0 @D_H_Jacqueline@ INDI
+1 NAME Jacqueline /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_H1@
+0 @D_H_Marie@ INDI
+1 NAME Marie /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_H1@
+0 @D_H_Therese@ INDI
+1 NAME Thérèse /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_H1@
 0 @D_H1@ INDI
 1 NAME Henri /DARODES/
 1 SEX M
@@ -211,12 +286,156 @@
 2 DATE 1892
 1 DEAT
 2 DATE 1987
+1 _AVATAR /api/media/serve/media/avatars/D_H1/7cacbeed-3b58-49a8-8fcf-92cd95986362.webp
 1 OBJE @M_pdf_8d9a8e3a762554_23@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 FAMS @F_Darodes_H1@
 1 FAMC @F_Darodes_5@
+0 @D_J_Amelie@ INDI
+1 NAME Amélie /DARODES/
+1 SEX F
+1 FAMC @F_J_Xavier_Pascale@
+0 @D_J_Benoit@ INDI
+1 NAME Benoît /?/
+1 SEX M
+1 FAMC @F_J_Genevieve_Thierry@
+0 @D_J_Berangere@ INDI
+1 NAME Bérangère /?/
+1 SEX F
+1 FAMC @F_J_Genevieve_Thierry@
+0 @D_J_Brice@ INDI
+1 NAME Brice /?/
+1 SEX M
+1 FAMC @F_J_Genevieve_Thierry@
+0 @D_J_Christelle@ INDI
+1 NAME Christelle /?/
+1 SEX F
+1 FAMC @F_J_MNoelle_Yves@
+0 @D_J_Evelyne@ INDI
+1 NAME Evelyne /?/
+1 SEX F
+1 FAMC @F_J_MNoelle_Yves@
+0 @D_J_Florence@ INDI
+1 NAME Florence /DARODES/
+1 SEX F
+1 FAMC @F_J_Xavier_Pascale@
+0 @D_J_Francois@ INDI
+1 NAME François /?/
+1 SEX M
+1 BIRT
+2 DATE 1950
+1 FAMS @F_J_Vianneytte_Francois@
+0 @D_J_Genevieve@ INDI
+1 NAME Geneviève /DARODES/
+1 SEX F
+1 BIRT
+2 DATE 1948
+1 FAMS @F_J_Genevieve_Thierry@
+1 FAMC @F_Darodes_J2@
+0 @D_J_Jean@ INDI
+1 NAME Jean /DARODES/
+1 SEX M
+1 BIRT
+2 DATE 1945
+1 DEAT
+2 DATE 1945
+1 FAMC @F_Darodes_J2@
+0 @D_J_JeanLuc@ INDI
+1 NAME Jean-Luc /DARODES/
+1 SEX M
+1 BIRT
+2 DATE 1946
+1 FAMC @F_Darodes_J2@
+0 @D_J_Magali@ INDI
+1 NAME Magali /?/
+1 SEX F
+1 BIRT
+2 DATE 1959
+1 FAMS @F_J_Pascal_Magali@
+0 @D_J_Marie@ INDI
+1 NAME Marie /DARODES/
+1 SEX F
+1 FAMC @F_J_Pascal_Magali@
+0 @D_J_Martin@ INDI
+1 NAME Martin /?/
+1 SEX M
+1 FAMC @F_J_Genevieve_Thierry@
+0 @D_J_Matthieu@ INDI
+1 NAME Matthieu /DARODES/
+1 SEX M
+1 FAMC @F_J_Xavier_Pascale@
+0 @D_J_MNoelle@ INDI
+1 NAME Marie-Noëlle /DARODES/
+1 SEX F
+1 BIRT
+2 DATE 1944
+1 FAMS @F_J_MNoelle_Yves@
+1 FAMC @F_Darodes_J2@
+0 @D_J_Pascal@ INDI
+1 NAME Pascal /DARODES/
+1 SEX M
+1 BIRT
+2 DATE 1956
+1 FAMS @F_J_Pascal_Magali@
+1 FAMC @F_Darodes_J2@
+0 @D_J_Pascale@ INDI
+1 NAME Pascale /?/
+1 SEX F
+1 BIRT
+2 DATE 1951
+1 FAMS @F_J_Xavier_Pascale@
+0 @D_J_Paul@ INDI
+1 NAME Paul /?/
+1 SEX M
+1 FAMC @F_J_Vianneytte_Francois@
+0 @D_J_Peggy@ INDI
+1 NAME Peggy /?/
+1 SEX F
+1 FAMC @F_J_Genevieve_Thierry@
+0 @D_J_Pierre@ INDI
+1 NAME Pierre /?/
+1 SEX M
+1 FAMC @F_J_Vianneytte_Francois@
+0 @D_J_Raphaelle@ INDI
+1 NAME Raphaëlle /DARODES/
+1 SEX F
+1 FAMC @F_J_Xavier_Pascale@
+0 @D_J_Remi@ INDI
+1 NAME Rémi /DARODES/
+1 SEX M
+1 FAMC @F_J_Pascal_Magali@
+0 @D_J_Thierry@ INDI
+1 NAME Thierry /?/
+1 SEX M
+1 BIRT
+2 DATE 1949
+1 FAMS @F_J_Genevieve_Thierry@
+0 @D_J_Vianneytte@ INDI
+1 NAME Vianneytte /DARODES/
+1 SEX F
+1 BIRT
+2 DATE 1952
+1 FAMS @F_J_Vianneytte_Francois@
+1 FAMC @F_Darodes_J2@
+0 @D_J_Violaine@ INDI
+1 NAME Violaine /?/
+1 SEX F
+1 FAMC @F_J_Vianneytte_Francois@
+0 @D_J_Xavier@ INDI
+1 NAME Xavier /DARODES/
+1 SEX M
+1 BIRT
+2 DATE 1950
+1 FAMS @F_J_Xavier_Pascale@
+1 FAMC @F_Darodes_J2@
+0 @D_J_Yves@ INDI
+1 NAME Yves /?/
+1 SEX M
+1 BIRT
+2 DATE 1935
+1 FAMS @F_J_MNoelle_Yves@
 0 @D_J1@ INDI
 1 NAME Jean /DARODES/
 1 SEX M
@@ -235,6 +454,8 @@
 2 DATE 1907
 1 DEAT
 2 DATE 1988
+1 NOTE En 1962, Jacques DARODES, le dernier de la famille, rachète les parts de La Tour à ses frères et sœurs.
+1 _AVATAR /api/media/serve/media/avatars/D_J2/16e86694-2198-47a3-95b5-0293dd3c93c5.webp
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
@@ -259,9 +480,42 @@
 1 DEAT
 2 DATE 04/12/1879
 2 PLAC Paris
+1 _AVATAR /api/media/serve/media/avatars/D_L1/cc277eea-399c-4b12-8b97-17acd747cd0b.webp
 1 OBJE @M_pdf_c29341c8d92106_10@
 1 FAMS @F_Darodes_4@
 1 FAMC @F_Darodes_3@
+0 @D_M_Andre@ INDI
+1 NAME André /THOMAS/
+1 SEX M
+1 FAMC @F_Darodes_M1@
+0 @D_M_Anne@ INDI
+1 NAME Anne /THOMAS/
+1 SEX F
+1 FAMC @F_Darodes_M1@
+0 @D_M_Charlotte@ INDI
+1 NAME Charlotte /THOMAS/
+1 SEX F
+1 FAMC @F_Darodes_M1@
+0 @D_M_Clement@ INDI
+1 NAME Clément /THOMAS/
+1 SEX M
+1 FAMC @F_Darodes_M1@
+0 @D_M_Emmanuel@ INDI
+1 NAME Emmanuel /THOMAS/
+1 SEX M
+1 FAMC @F_Darodes_M1@
+0 @D_M_Francois@ INDI
+1 NAME François /THOMAS/
+1 SEX M
+1 FAMC @F_Darodes_M1@
+0 @D_M_Madeleine@ INDI
+1 NAME Madeleine /THOMAS/
+1 SEX F
+1 FAMC @F_Darodes_M1@
+0 @D_M_Michel@ INDI
+1 NAME Michel /THOMAS/
+1 SEX M
+1 FAMC @F_Darodes_M1@
 0 @D_M1@ INDI
 1 NAME Marguerite /DARODES/
 1 SEX F
@@ -269,6 +523,7 @@
 2 DATE 1900
 1 DEAT
 2 DATE 1991
+1 _AVATAR /api/media/serve/media/avatars/D_M1/0ece648a-ec59-4c85-aebf-57020fb71cf6.webp
 1 OBJE @M_pdf_8d9a8e3a762554_23@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
@@ -282,6 +537,7 @@
 2 DATE 1894
 1 DEAT
 2 DATE 1977
+1 _AVATAR /api/media/serve/media/avatars/D_MA/c0b3814d-1cb2-4bd8-9c2c-37c57080b049.webp
 1 OBJE @M_pdf_8d9a8e3a762554_23@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
@@ -294,6 +550,7 @@
 2 DATE 1889
 1 DEAT
 2 DATE 1982
+1 _AVATAR /api/media/serve/media/avatars/D_MMChazot/28163b62-8f1f-4a9f-8113-508ae9f07185.webp
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 FAMS @F_Darodes_H1@
 0 @D_MSeves@ INDI
@@ -311,6 +568,18 @@
 2 DATE 2008
 1 OBJE @M_pdf_b226d933e4c960_59@
 1 FAMS @F_Darodes_J2@
+0 @D_P_France@ INDI
+1 NAME France /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_P1@
+0 @D_P_Georgette@ INDI
+1 NAME Georgette /DARODES/
+1 SEX F
+1 FAMC @F_Darodes_P1@
+0 @D_P_Guy@ INDI
+1 NAME Guy /DARODES/
+1 SEX M
+1 FAMC @F_Darodes_P1@
 0 @D_P1@ INDI
 1 NAME Pierre /DARODES/
 1 SEX M
@@ -318,6 +587,7 @@
 2 DATE 1890
 1 DEAT
 2 DATE 1966
+1 _AVATAR /api/media/serve/media/avatars/D_P1/3ed98100-e38c-4613-b3e1-e5d18530a34c.webp
 1 OBJE @M_pdf_8d9a8e3a762554_23@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
@@ -421,7 +691,7 @@
 1 FAMS @F_Dom_Chris@
 1 FAMC @F_Monique_Joseph@
 0 @G_FX@ INDI
-1 NAME Fr.-Xavier /GAYDON/
+1 NAME François-Xavier /GAYDON/
 1 SEX M
 1 BIRT
 2 DATE 1960
@@ -462,7 +732,7 @@
 2 DATE 1994
 1 FAMC @F_FX_Arm@
 0 @G_MA@ INDI
-1 NAME M.-Angèle /GODOT/
+1 NAME Marie-Angèle /GODOT/
 1 SEX F
 1 BIRT
 2 DATE 1966
@@ -524,6 +794,12 @@
 1 DEAT
 2 DATE 05/10/1996
 2 PLAC Lyon
+1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907, et il faut croire qu'ils ont entretenu cette relation puisque Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923.
+2 CONT 
+2 CONT Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE (un parent de sa belle-mère) un négoce d'huiles et de savons.
+2 CONT 
+2 CONT En 1962, Jacques DARODES, dernier petit frère de Berthe, rachète les parts de La Tour à ses frères et sœurs. Berthe et Alice, comme la plupart de leurs frères et sœurs, tous très attachés à ce lieu, désirent acheter une maison dans la région toute proche. C'est ainsi qu'elles font l'acquisition de Morlot, à Saint Pierre-Laval en 1970.
+1 _AVATAR /api/media/serve/media/avatars/I_BGEDarodes/3ab5897e-2891-494e-885f-e43b927bed0f.webp
 1 OBJE @M_pdf_19ed509412e4dc_43@
 1 OBJE @M_pdf_3f23a4780782f5_49@
 1 OBJE @M_pdf_58b1200488307d_36@
@@ -600,7 +876,7 @@
 1 OBJE @M_pdf_97f869358088af_58@
 1 FAMC @F_Jacq_Claud@
 0 @I_G1@ INDI
-1 NAME Garçon mort-né /IMBERTON/
+1 NAME Garçon-mort-né /IMBERTON/
 1 SEX M
 1 BIRT
 2 DATE 05/03/1898
@@ -608,7 +884,7 @@
 2 DATE 05/03/1898
 1 FAMC @F_Imb_5@
 0 @I_G2@ INDI
-1 NAME Garçon mort-né /IMBERTON/
+1 NAME Garçon-mort-né /IMBERTON/
 1 SEX M
 1 BIRT
 2 DATE 08/06/1901
@@ -647,6 +923,8 @@
 1 DEAT
 2 DATE 07/12/1945
 2 PLAC Pont Saint-Esprit
+1 NOTE Joséphine Antoinette IMBERTON née VARENNE, fille de Dominique Alexis VARENNE et de Claudine Lise Pierrette Joséphine ROLLET
+1 _AVATAR /api/media/serve/media/avatars/I_JAVarenne/65907c0b-3fb5-4bd0-a31d-05d81e021e48.webp
 1 OBJE @M_pdf_006aa657990734_40@
 1 OBJE @M_pdf_2033c9938faf24_9@
 1 OBJE @M_pdf_3081f29987ebbe_7@
@@ -816,7 +1094,7 @@
 2 DATE 1988
 1 FAMC @F_Emm_MH@
 0 @I_MC@ INDI
-1 NAME M.-Christine /IMBERTON/
+1 NAME Marie-Christine /IMBERTON/
 1 SEX F
 1 BIRT
 2 DATE 1950
@@ -868,6 +1146,9 @@
 1 DEAT
 2 DATE 09/03/1932
 2 PLAC Marseille
+1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907, et il faut croire qu'ils ont entretenu cette relation puisque Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923.
+2 CONT 
+2 CONT Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE (un parent de sa belle-mère) un négoce d'huiles et de savons.
 1 _AVATAR /api/media/serve/media/avatars/I_MNPaul/e871eb49-c12c-4c29-9bb4-3dcc1c0ef85e.webp
 1 OBJE @M_pdf_20fef8f06e7930_5@
 1 OBJE @M_pdf_389f42079e102f_3@
@@ -1177,7 +1458,7 @@
 1 NAME Adeline /BOURGEOIS/
 1 SEX F
 1 BIRT
-2 DATE 1792
+2 DATE 06/08/1791
 1 DEAT
 2 DATE 1857
 1 FAMS @F_Million_Vincent@
@@ -1188,13 +1469,23 @@
 2 DATE 1817
 1 DEAT
 2 DATE 1896
+1 _AVATAR /api/media/serve/media/avatars/M_Aim/1dfc1d8c-48d5-4da4-b732-0b1a3b37073b.webp
 1 OBJE @M_pdf_09e520aa0c5254_16@
+1 OBJE @M_pdf_962711cc01a514_15@
 1 OBJE @M_pdf_ff167944ca9355_19@
 1 FAMS @F_Million_Base@
 1 FAMC @F_Million_Vincent@
+0 @M_AlexisM@ INDI
+1 NAME Alexis /MILLION/
+1 SEX M
+1 BIRT
+2 DATE 1825
+1 DEAT
+2 DATE 1825
+1 FAMC @F_Million_Vincent@
 0 @M_E1@ INDI
 1 NAME Emmanuelle /MILLION/
-1 SEX M
+1 SEX F
 1 BIRT
 2 DATE 1861
 1 DEAT
@@ -1208,6 +1499,15 @@
 1 DEAT
 2 DATE 1911
 1 FAMS @F_Million_1@
+0 @M_Elisb@ INDI
+1 NAME Elisabeth /MILLION/
+1 SEX F
+1 BIRT
+2 DATE 1858
+1 DEAT
+2 DATE 1931
+1 FAMS @F_Million_5@
+1 FAMC @F_Million_Base@
 0 @M_G1@ INDI
 1 NAME Georges /MILLION/
 1 SEX M
@@ -1224,6 +1524,15 @@
 1 DEAT
 2 DATE 1928
 1 FAMS @F_Million_3@
+0 @M_GFDubreul@ INDI
+1 NAME Georges /FREYDIER DUBREUL/
+1 SEX M
+1 BIRT
+2 DATE 1857
+1 DEAT
+2 DATE 1943
+1 OBJE @M_pdf_962711cc01a514_15@
+1 FAMS @F_Million_5@
 0 @M_Gilles@ INDI
 1 NAME Gilles /MARTIN/
 1 SEX M
@@ -1237,7 +1546,16 @@
 2 DATE 1865
 1 DEAT
 2 DATE 1942
+1 OBJE @M_pdf_962711cc01a514_15@
 1 FAMS @F_Million_4@
+0 @M_GV@ INDI
+1 NAME Georges /MILLION/
+1 SEX M
+1 BIRT
+2 DATE 1829
+1 DEAT
+2 DATE 1829
+1 FAMC @F_Million_Vincent@
 0 @M_H1@ INDI
 1 NAME Henri /MILLION/
 1 SEX M
@@ -1253,6 +1571,14 @@
 1 DEAT
 2 DATE 1900
 1 FAMS @F_Million_2@
+0 @M_JBM@ INDI
+1 NAME Jean-Baptiste /MILLION/
+1 SEX M
+1 BIRT
+2 DATE 1827
+1 DEAT
+2 DATE 1828
+1 FAMC @F_Million_Vincent@
 0 @M_JDumollard@ INDI
 1 NAME Joséphine /DUMOLLARD/
 1 SEX F
@@ -1260,9 +1586,19 @@
 2 DATE 1826
 1 DEAT
 2 DATE 1905
+1 _AVATAR /api/media/serve/media/avatars/M_JDumollard/e95971ce-103e-4cb9-b410-6ff930764df8.webp
 1 OBJE @M_pdf_09e520aa0c5254_16@
+1 OBJE @M_pdf_962711cc01a514_15@
 1 OBJE @M_pdf_ff167944ca9355_19@
 1 FAMS @F_Million_Base@
+0 @M_Jules@ INDI
+1 NAME Jules /MILLION/
+1 SEX M
+1 BIRT
+2 DATE ABT 1836
+1 DEAT
+2 DATE 1856
+1 FAMC @F_Million_Vincent@
 0 @M_Lea@ INDI
 1 NAME Léa /MARTIN/
 1 SEX M
@@ -1287,6 +1623,19 @@
 2 DATE 1950
 1 FAMS @F_Million_4@
 1 FAMC @F_Million_Base@
+0 @M_Pierre2@ INDI
+1 NAME Pierre /MILLION/
+1 SEX M
+1 BIRT
+2 DATE 1820
+1 DEAT
+2 DATE 1825
+1 FAMC @F_Million_Vincent@
+0 @M_Prosper@ INDI
+1 NAME Prosper /MILLION/
+1 SEX M
+1 NOTE Décédé en bas-âge
+1 FAMC @F_Million_Vincent@
 0 @M_Vincent@ INDI
 1 NAME Vincent /MILLION/
 1 SEX M
@@ -1294,6 +1643,9 @@
 2 DATE 1788
 1 DEAT
 2 DATE 1870
+1 NOTE Vincent MILLION achète la Tour en 1848 dans l'idée de mettre sa famille à l'abri si une révolution recommence. Cette propriété deviendra un lieu de vacances adoré par les générations
+2 CONT suivantes.
+2 CONT Vincent restera 22 ans à la tête de La Tour puis ce seront Aimé et Joséphine, jusqu'à la mort de cette dernière en 1905.
 1 OBJE @M_pdf_962711cc01a514_15@
 1 FAMS @F_Million_Vincent@
 0 @O_Armelle@ INDI
@@ -1599,21 +1951,54 @@
 0 @F_Darodes_A1@ FAM
 1 HUSB @D_A1@
 1 WIFE @D_PDonnet@
+1 CHIL @D_A_Nicole@
+1 CHIL @D_A_Francoise@
+1 CHIL @D_A_Noelle@
+1 CHIL @D_A_Michele@
+1 CHIL @D_A_Bernard@
+1 CHIL @D_A_Annick@
+1 CHIL @D_A_Bernadette@
 0 @F_Darodes_H1@ FAM
 1 HUSB @D_H1@
 1 WIFE @D_MMChazot@
+1 CHIL @D_H_Jacqueline@
+1 CHIL @D_H_Marie@
+1 CHIL @D_H_Georges@
+1 CHIL @D_H_Therese@
+1 CHIL @D_H_Chantal@
 0 @F_Darodes_J2@ FAM
 1 HUSB @D_J2@
 1 WIFE @D_OMichal@
+1 CHIL @D_J_MNoelle@
+1 CHIL @D_J_Jean@
+1 CHIL @D_J_JeanLuc@
+1 CHIL @D_J_Genevieve@
+1 CHIL @D_J_Xavier@
+1 CHIL @D_J_Vianneytte@
+1 CHIL @D_J_Pascal@
 0 @F_Darodes_M1@ FAM
 1 HUSB @D_AThomas@
 1 WIFE @D_M1@
+1 CHIL @D_M_Charlotte@
+1 CHIL @D_M_Emmanuel@
+1 CHIL @D_M_Clement@
+1 CHIL @D_M_Madeleine@
+1 CHIL @D_M_Francois@
+1 CHIL @D_M_Andre@
+1 CHIL @D_M_Michel@
+1 CHIL @D_M_Anne@
 0 @F_Darodes_MA@ FAM
 1 HUSB @D_EGivois@
 1 WIFE @D_MA@
+1 CHIL @D_Givois_Georges@
+1 CHIL @D_Givois_Colette@
+1 CHIL @D_Givois_Bernadette@
 0 @F_Darodes_P1@ FAM
 1 HUSB @D_P1@
 1 WIFE @D_AimeeD@
+1 CHIL @D_P_Georgette@
+1 CHIL @D_P_Guy@
+1 CHIL @D_P_France@
 0 @F_Dom_Chris@ FAM
 1 HUSB @L_Christian@
 1 WIFE @G_Dom@
@@ -1706,6 +2091,37 @@
 1 CHIL @A_Caroline@
 1 MARR
 2 DATE 1980
+0 @F_J_Genevieve_Thierry@ FAM
+1 HUSB @D_J_Thierry@
+1 WIFE @D_J_Genevieve@
+1 CHIL @D_J_Benoit@
+1 CHIL @D_J_Brice@
+1 CHIL @D_J_Martin@
+1 CHIL @D_J_Berangere@
+1 CHIL @D_J_Peggy@
+0 @F_J_MNoelle_Yves@ FAM
+1 HUSB @D_J_Yves@
+1 WIFE @D_J_MNoelle@
+1 CHIL @D_J_Christelle@
+1 CHIL @D_J_Evelyne@
+0 @F_J_Pascal_Magali@ FAM
+1 HUSB @D_J_Pascal@
+1 WIFE @D_J_Magali@
+1 CHIL @D_J_Marie@
+1 CHIL @D_J_Remi@
+0 @F_J_Vianneytte_Francois@ FAM
+1 HUSB @D_J_Francois@
+1 WIFE @D_J_Vianneytte@
+1 CHIL @D_J_Violaine@
+1 CHIL @D_J_Pierre@
+1 CHIL @D_J_Paul@
+0 @F_J_Xavier_Pascale@ FAM
+1 HUSB @D_J_Xavier@
+1 WIFE @D_J_Pascale@
+1 CHIL @D_J_Amelie@
+1 CHIL @D_J_Raphaelle@
+1 CHIL @D_J_Matthieu@
+1 CHIL @D_J_Florence@
 0 @F_Jacq_Claud@ FAM
 1 HUSB @I_JGA@
 1 WIFE @L_Claudette@
@@ -1788,6 +2204,11 @@
 1 WIFE @M_M2@
 1 MARR
 2 DATE 1896
+0 @F_Million_5@ FAM
+1 HUSB @M_GFDubreul@
+1 WIFE @M_Elisb@
+1 MARR
+2 DATE 1885
 0 @F_Million_Base@ FAM
 1 HUSB @M_Aim@
 1 WIFE @M_JDumollard@
@@ -1795,6 +2216,7 @@
 1 CHIL @M_G1@
 1 CHIL @M_H1@
 1 CHIL @M_A2@
+1 CHIL @M_Elisb@
 1 CHIL @M_E1@
 1 CHIL @D_EMillion@
 1 CHIL @M_M2@
@@ -1803,7 +2225,15 @@
 0 @F_Million_Vincent@ FAM
 1 HUSB @M_Vincent@
 1 WIFE @M_Adeline@
+1 CHIL @M_Prosper@
 1 CHIL @M_Aim@
+1 CHIL @M_Pierre2@
+1 CHIL @M_AlexisM@
+1 CHIL @M_JBM@
+1 CHIL @M_GV@
+1 CHIL @M_Jules@
+1 MARR
+2 DATE 1813
 0 @F_Monique_Joseph@ FAM
 1 HUSB @G_Joseph@
 1 WIFE @I_MAPierrette@
@@ -1924,7 +2354,7 @@
 0 @M_pdf_09e520aa0c5254_16@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_09e520aa0c5254_16/def3eb6e-0bd3-4b33-b512-16b60a63c6a4.jpg
 2 FORM jpeg
-1 NOTE En septembre 1888 : Aimé MILLION et sa femme Joséphine DUMOLLARD avec trois de leurs filles dont Emmanuelle ( troisième à partir de la droite, debout) 8
+1 NOTE En septembre 1888 : Aimé MILLION et sa femme Joséphine DUMOLLARD avec trois de leurs filles dont Emmanuelle (troisième à partir de la droite, debout).
 1 _TAG @M_Aim@
 1 _TAG @M_JDumollard@
 1 _TAG @D_EMillion@
@@ -1952,29 +2382,23 @@
 0 @M_pdf_1b9e65314aaffc_17@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_1b9e65314aaffc_17/582a421b-e1bc-4503-8c06-5e4d4d12a469.jpg
 2 FORM jpeg
-1 NOTE Emmanuelle MILLION née le 08/01/1866 à Lyon, décédée le 25/06/1951 à Lyon, mariée le 06/11/1889 avec Georges DARODES à Lyon. 9
+1 NOTE Emmanuelle MILLION
 1 _TAG @D_EMillion@
 0 @M_pdf_1e35ccb8d7677c_12@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_1e35ccb8d7677c_12/1140d697-6793-405d-9d5e-488013d379cb.jpg
 2 FORM jpeg
-1 NOTE Georges Adolphe DARODES, fils de Louis Auguste DARODES et Fanny Émilie SOMMESSON, né le 13/01/1853 à Paris décédé le 06/10/1918 à La Tour, Saint Pierre-Laval ( Allier). marié le 06/11/1889 avec Emmanuelle MILLION à Lyon. 5
+1 NOTE Georges Adolphe DARODES
 1 _TAG @D_G1@
 0 @M_pdf_2033c9938faf24_9@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_2033c9938faf24_9/8ecccf49-7f3c-48d8-8565-798ac723a6fd.jpg
 2 FORM jpeg
-1 NOTE Joséphine Antoinette IMBERTON née VARENNE, fille de Dominique Alexis VARENNE et de Claudine Lise Pierrette Joséphine ROLLET, née le 14/04/1865 à Joux ( Rhône), décédée le 07/12/1945 à Pont Saint-Esprit ( Gard), mariée le 16/07/1900 avec Marie Pierre Hippolyte IMBERTON, 3B
+1 NOTE Joséphine Antoinette VARENNE
 1 _TAG @I_JAVarenne@
 0 @M_pdf_20fef8f06e7930_5@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_20fef8f06e7930_5/3afaf2e0-0417-4e7e-9c99-b454a9ad5543.jpg
 2 FORM jpeg
 1 NOTE Marie Noël Paul IMBERTON
 1 _TAG @I_MNPaul@
-0 @M_pdf_29a92ec65f7ed5_21@ OBJE
-1 FILE /api/media/serve/media/gallery/M_pdf_29a92ec65f7ed5_21/02b8b994-711c-44c7-a117-99beffd98733.jpg
-2 FORM jpeg
-1 NOTE Descendance d'Emmanuelle Million et de Georges Darodes. 12
-1 _TAG @D_EMillion@
-1 _TAG @D_G1@
 0 @M_pdf_2c4bbd5f98c000_42@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_2c4bbd5f98c000_42/15c335cf-fe7d-45c5-8791-6f03d7be0322.jpg
 2 FORM jpeg
@@ -1985,7 +2409,7 @@
 0 @M_pdf_3081f29987ebbe_7@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_3081f29987ebbe_7/13329f28-7237-477d-9748-e5bf3ef69eb9.jpg
 2 FORM jpeg
-1 NOTE Joséphine Antoinette IMBERTON née VARENNE, fille de Dominique Alexis VARENNE et de Claudine Lise Pierrette Joséphine ROLLET, née le 14/04/1865 à Joux ( Rhône), décédée le 07/12/1945 à Pont Saint-Esprit ( Gard), mariée le 16/07/1900 avec Marie Pierre Hippolyte IMBERTON, 3B
+1 NOTE Joséphine Antoinette VARENNE
 1 _TAG @I_JAVarenne@
 0 @M_pdf_37b4176212fae7_38@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_37b4176212fae7_38/aaaf1084-f36d-40e1-aafe-e4ab9a438283.jpg
@@ -2003,7 +2427,7 @@
 0 @M_pdf_39d3d723530412_18@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_39d3d723530412_18/fb795a68-876a-4682-853c-7d49b81d2751.jpg
 2 FORM jpeg
-1 NOTE Emmanuelle MILLION née le 08/01/1866 à Lyon, décédée le 25/06/1951 à Lyon, mariée le 06/11/1889 avec Georges DARODES à Lyon. 9
+1 NOTE Emmanuelle MILLION
 1 _TAG @D_EMillion@
 0 @M_pdf_3f23a4780782f5_49@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_3f23a4780782f5_49/532cf7f0-47f1-429b-928a-b05ceb7b5728.jpg
@@ -2066,7 +2490,7 @@
 0 @M_pdf_5dccc5601ea660_13@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_5dccc5601ea660_13/dca60a2b-495b-4c08-a240-63ca38d8c494.jpg
 2 FORM jpeg
-1 NOTE Georges Adolphe DARODES, fils de Louis Auguste DARODES et Fanny Émilie SOMMESSON, né le 13/01/1853 à Paris décédé le 06/10/1918 à La Tour, Saint Pierre-Laval ( Allier). marié le 06/11/1889 avec Emmanuelle MILLION à Lyon. 5
+1 NOTE Georges Adolphe DARODES
 1 _TAG @D_G1@
 0 @M_pdf_6972d876f6f9e7_55@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_6972d876f6f9e7_55/8d7f6d50-8e84-40c4-bda6-22f99f063daf.jpg
@@ -2097,7 +2521,7 @@
 0 @M_pdf_8d9a8e3a762554_23@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_8d9a8e3a762554_23/69604f2f-1954-4844-b065-65aa518fa6d6.jpg
 2 FORM jpeg
-1 NOTE Sept des huit enfants d'Emmanuelle et Georges en 1904. Debout de gauche à droite : Henri ( 1892-1987), Berthe ( 1898-1996), Pierre ( 1890-1966). Assis de gauche à droite : Marguerite ( 1900-1991), André ( 1895-1989), Alice ( 1902-1990), Marie-Aimée ( 1894-1977). Georges et Emmanuelle MILLION et leurs huit enfants, dont le dernier, Jacques ( 1907-1988), à La Grand Combe en 1907, quelques mois avant leur départ pour Lyon. 12A
+1 NOTE Sept des huit enfants d'Emmanuelle et Georges en 1904. Debout de gauche à droite : Henri, Berthe, Pierre. Assis de gauche à droite : Marguerite, André, Alice, Marie-Aimée.
 1 _TAG @D_H1@
 1 _TAG @I_BGEDarodes@
 1 _TAG @D_P1@
@@ -2108,7 +2532,7 @@
 0 @M_pdf_8dc0b75ddd2b5d_22@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_8dc0b75ddd2b5d_22/da040c6e-e641-473c-8a12-f859e4af6c29.jpg
 2 FORM jpeg
-1 NOTE Sept des huit enfants d'Emmanuelle et Georges en 1904. Debout de gauche à droite : Henri ( 1892-1987), Berthe ( 1898-1996), Pierre ( 1890-1966). Assis de gauche à droite : Marguerite ( 1900-1991), André ( 1895-1989), Alice ( 1902-1990), Marie-Aimée ( 1894-1977). Georges et Emmanuelle MILLION et leurs huit enfants, dont le dernier, Jacques ( 1907-1988), à La Grand Combe en 1907, quelques mois avant leur départ pour Lyon. 12A
+1 NOTE Georges et Emmanuelle MILLION et leurs huit enfants, dont le dernier, Jacques, à La Grand Combe en 1907, quelques mois avant leur départ pour Lyon.
 1 _TAG @D_G1@
 1 _TAG @D_EMillion@
 1 _TAG @D_P1@
@@ -2122,8 +2546,13 @@
 0 @M_pdf_962711cc01a514_15@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_962711cc01a514_15/c37e35df-de9b-47fd-9e82-cae7a5b84742.jpg
 2 FORM jpeg
-1 NOTE Vincent MILLION achète la Tour en 1848 dans l'idée de mettre sa famille à l'abri si une révolution recommence. Cette propriété deviendra un lieu de vacances adoré par les générations suivantes. Vincent restera 22 ans à la tête de La Tour puis ce seront Aimé et Joséphine jusqu'à la mort de cette dernière en 1905. A cette époque, ce sont surtout les FREYDIER-DUBREUIL, les DARODES et les MORTAMET qui fréquentent la Tour. 7
+1 NOTE Vincent MILLION achète la Tour en 1848 dans l'idée de mettre sa famille à l'abri si une révolution recommence. Cette propriété deviendra un lieu de vacances adoré par les générations suivantes. Vincent restera 22 ans à la tête de La Tour puis ce seront Aimé et Joséphine jusqu'à la mort de cette dernière en 1905. A cette époque, ce sont surtout les FREYDIER-DUBREUIL, les DARODES et les MORTAMET qui fréquentent la Tour.
 1 _TAG @M_Vincent@
+1 _TAG @M_Aim@
+1 _TAG @M_JDumollard@
+1 _TAG @M_GFDubreul@
+1 _TAG @M_GMortamet@
+1 _TAG @D_G1@
 0 @M_pdf_97f869358088af_58@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_97f869358088af_58/5a0b2668-019d-4650-95d3-e7643c1f1ffa.jpg
 2 FORM jpeg
@@ -2158,7 +2587,7 @@
 0 @M_pdf_a07b87e80cb603_24@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_a07b87e80cb603_24/ba6a217d-0868-4e84-aabd-6341815910c0.jpg
 2 FORM jpeg
-1 NOTE Berthe ( à gauche) et Alice dans leur jeunesse. 13
+1 NOTE Berthe (à gauche) et Alice dans leur jeunesse.
 1 _TAG @I_BGEDarodes@
 1 _TAG @D_A2@
 0 @M_pdf_a4afda144a58d1_57@ OBJE
@@ -2217,13 +2646,13 @@
 0 @M_pdf_c1041007a020dd_20@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_c1041007a020dd_20/379c7e89-b803-4ae9-a30b-4f649b0512c4.jpg
 2 FORM jpeg
-1 NOTE 10
+1 NOTE Lettre d'invitation au mariage de Georges DARODES et Emmanuelle MILLION
 1 _TAG @D_G1@
 1 _TAG @D_EMillion@
 0 @M_pdf_c29341c8d92106_10@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_c29341c8d92106_10/82e4f393-18cb-44a9-bc52-599db74498cf.jpg
 2 FORM jpeg
-1 NOTE Louis Auguste DARODES né le 13/12/1809 à Paris, décédé le 04/12/1879 à Paris. marié le 28/07/1851 avec Fanny Émilie SOMMESSON Autoportrait à 16 ans. Fanny Émilie SOMMESSON née le 25/03/1828 à Paris, décédée le 06/12/1879 à Paris Portrait par Louis Auguste DARODES 4A
+1 NOTE Louis Auguste DARODES, Autoportrait à 16 ans.
 1 _TAG @D_L1@
 0 @M_pdf_c2de95526024bb_32@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_c2de95526024bb_32/7e6024a5-7e82-41e2-adcb-f6babb0bbe56.jpg
@@ -2315,7 +2744,7 @@
 0 @M_pdf_dfbb19a5d1c398_26@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_dfbb19a5d1c398_26/dafe768d-3522-435e-ba00-d135a524f894.jpg
 2 FORM jpeg
-1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907 et il faut croire qu'ils ont entretenu cette relation puisque : Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923. On aperçoit, derrière les mariés, Antoinette IMBERTON ( deuxième femme d’Hippolyte) donnant le bras à Pierre DARODES et Emmanuelle DARODES donnant le bras à Hippolyte IMBERTON. Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE ( un parent de sa belle-mère) un négoce d'huiles et de savons. 15
+1 NOTE Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923. On aperçoit, derrière les mariés, Antoinette IMBERTON (deuxième femme d’Hippolyte) donnant le bras à Pierre DARODES et Emmanuelle DARODES donnant le bras à Hippolyte IMBERTON.
 1 _TAG @I_MNPaul@
 1 _TAG @I_BGEDarodes@
 1 _TAG @I_JAVarenne@
@@ -2325,7 +2754,7 @@
 0 @M_pdf_e169b1b4fe2ce0_8@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_e169b1b4fe2ce0_8/b7871baa-be12-4583-8a75-d87de0bc6103.jpg
 2 FORM jpeg
-1 NOTE Joséphine Antoinette IMBERTON née VARENNE, fille de Dominique Alexis VARENNE et de Claudine Lise Pierrette Joséphine ROLLET, née le 14/04/1865 à Joux ( Rhône), décédée le 07/12/1945 à Pont Saint-Esprit ( Gard), mariée le 16/07/1900 avec Marie Pierre Hippolyte IMBERTON, 3B
+1 NOTE Joséphine Antoinette VARENNE
 1 _TAG @I_JAVarenne@
 0 @M_pdf_e3a01b40813f55_37@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_e3a01b40813f55_37/e7fbc8b8-2ab9-4ba5-84da-d84a54222ba6.jpg
@@ -2335,12 +2764,12 @@
 0 @M_pdf_e5a31903f235ed_11@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_e5a31903f235ed_11/551657e6-7001-403f-a454-8bddb5660d10.jpg
 2 FORM jpeg
-1 NOTE Louis Auguste DARODES né le 13/12/1809 à Paris, décédé le 04/12/1879 à Paris. marié le 28/07/1851 avec Fanny Émilie SOMMESSON Autoportrait à 16 ans. Fanny Émilie SOMMESSON née le 25/03/1828 à Paris, décédée le 06/12/1879 à Paris Portrait par Louis Auguste DARODES 4A
+1 NOTE Fanny Émilie SOMMESSON, Portrait par Louis Auguste DARODES
 1 _TAG @D_FESommeson@
 0 @M_pdf_eb684924f4ed1e_25@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_eb684924f4ed1e_25/706a7342-6958-42f2-aa3d-db2e0d1c6163.jpg
 2 FORM jpeg
-1 NOTE Georges DARODES y meurt en 1918 et ce sera un bon argument pour que La Tour soit attribuée à sa femme Emmanuelle lors du partage de juin 1923. Dès lors La Tour fera le plein en juillet et août avec souvent des tablées de 20 à 30 personnes avec les enfants, petits-enfants et arrières petits-enfants d'Emmanuelle. Ceci jusqu'en 1962 où Jacques DARODES, le dernier de la famille, rachète les parts de ses frères et sœurs. Berthe et Alice, comme la plupart de leurs frères et sœurs, tous très attachés à ce lieu, désirent acheter une maison dans la région toute proche. C'est ainsi qu'elles font l'acquisition de Morlot, à Saint Pierre-Laval en 1970. 14
+1 NOTE La maison de La Tour. Georges DARODES y meurt en 1918 et ce sera un bon argument pour que La Tour soit attribuée à sa femme Emmanuelle lors du partage de juin 1923. Dès lors La Tour fera le plein en juillet et août avec souvent des tablées de 20 à 30 personnes avec les enfants, petits-enfants et arrières petits-enfants d'Emmanuelle. Ceci jusqu'en 1962 où Jacques DARODES, le dernier de la famille, rachète les parts de ses frères et sœurs. Berthe et Alice, comme la plupart de leurs frères et sœurs, tous très attachés à ce lieu, désirent acheter une maison dans la région toute proche. C'est ainsi qu'elles font l'acquisition de Morlot, à Saint Pierre-Laval en 1970.
 1 _TAG @D_G1@
 1 _TAG @D_EMillion@
 0 @M_pdf_f223ab745858d0_6@ OBJE
@@ -2351,7 +2780,7 @@
 0 @M_pdf_ff167944ca9355_19@ OBJE
 1 FILE /api/media/serve/media/gallery/M_pdf_ff167944ca9355_19/8ae93e7b-1c1d-4cbd-a26b-8d8674e516fb.jpg
 2 FORM jpeg
-1 NOTE 10
+1 NOTE Lettre d'invitation au mariage de Georges DARODES et Emmanuelle MILLION (par ses parents Aimé et Joséphine)
 1 _TAG @M_Aim@
 1 _TAG @M_JDumollard@
 1 _TAG @D_EMillion@

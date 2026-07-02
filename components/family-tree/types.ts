@@ -9,6 +9,8 @@ export type LifeEvent = {
   /** Parsed four-digit year, or null when the GEDCOM date is absent/unparseable. */
   year: number | null;
   place?: string;
+  /** Civil-registry act image (`OBJE` nested under the event in GEDCOM). */
+  actMediaId?: string;
 };
 
 /**
@@ -18,11 +20,13 @@ export type LifeEvent = {
  */
 export type Individual = {
   id: string;
-  /** Full given name(s) as spoken, without the surname. */
+  /** Full display name (all given names + surname). */
   name: string;
-  /** First given name only (middle names excluded). */
-  firstName: string;
-  /** Remaining given names after {@link Individual.firstName}, space-joined. */
+  /** Explicit daily-use given name from GEDCOM `_RUFNAME`; empty when not recorded. */
+  usedGivenName: string;
+  /** Given name shown on tree cards (`usedGivenName`, or first legal given name). */
+  displayName: string;
+  /** Remaining legal given names after the first, space-joined. */
   middleNames: string;
   familyName: string;
   gender: MemberGender;
@@ -54,12 +58,14 @@ export type Union = {
   generation: number;
 };
 
-/** GEDCOM `OBJE` record — a tree-wide gallery image with legend and person tags. */
+/** GEDCOM `OBJE` record — gallery image or event-linked civil act. */
 export type MediaItem = {
   id: string;
   url: string;
   legend: string;
   taggedPersonIds: string[];
+  /** `gallery` for archive photos; `act` for birth/death/marriage certificates. */
+  kind: "gallery" | "act";
 };
 
 export type FamilyGraph = {
@@ -72,8 +78,8 @@ export type PersonNodeData = {
   kind: "person";
   /** Full given name(s) for search, tooltips, and profile UI. */
   name: string;
-  /** Parsed first given name (used with {@link PersonNodeData.familyName} on tree cards). */
-  firstName: string;
+  /** Given name for tree card labels (with {@link PersonNodeData.familyName}). */
+  displayName: string;
   familyName: string;
   branchColor: BranchColor;
   birthYear: number | null;

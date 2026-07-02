@@ -84,10 +84,15 @@ function parseYear(node: GedcomNode | undefined): number | null {
 function parseEvent(node: GedcomNode | undefined): LifeEvent | null {
   if (!node) return null;
   const date = child(node, "DATE")?.value?.trim();
+  const actObje = child(node, "OBJE");
+  const actMediaId = actObje?.value ? stripPointer(actObje.value) : undefined;
+  const hasPlace = Boolean(child(node, "PLAC")?.value?.trim());
+  if (!date && !hasPlace && !actMediaId) return null;
   return {
     date: date || undefined,
     year: parseYear(node),
     place: child(node, "PLAC")?.value,
+    actMediaId,
   };
 }
 
@@ -116,14 +121,41 @@ export function splitGivenName(given: string): {
   };
 }
 
-/** First name + surname for tree card labels (middle names omitted). */
-export function treeCardName(firstName: string, familyName: string): string {
-  return `${firstName} ${familyName}`;
+/** Given name + surname for tree card labels. */
+export function treeCardName(displayName: string, familyName: string): string {
+  return `${displayName} ${familyName}`;
+}
+
+type NameFields = Pick<Individual, "name" | "familyName" | "middleNames">;
+
+/** First legal given name (before {@link Individual.middleNames}). */
+export function legalFirstGivenName(individual: NameFields): string {
+  const givenPart = individual.name
+    .replace(new RegExp(`\\s+${individual.familyName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i"), "")
+    .trim();
+  const { firstName } = splitGivenName(givenPart);
+  return firstName || givenPart.split(/\s+/).filter(Boolean)[0] || "Unknown";
+}
+
+/** All legal given names, without the surname. */
+export function allGivenNames(individual: NameFields): string {
+  const legalFirst = legalFirstGivenName(individual);
+  return individual.middleNames.trim()
+    ? `${legalFirst} ${individual.middleNames}`.trim()
+    : legalFirst;
+}
+
+/** Tree-card given name: explicit `_RUFNAME`, or first legal given name. */
+export function resolveDisplayName(
+  individual: NameFields & Pick<Individual, "usedGivenName">,
+): string {
+  return individual.usedGivenName.trim() || legalFirstGivenName(individual);
 }
 
 function parseName(node: GedcomNode): {
   name: string;
-  firstName: string;
+  usedGivenName: string;
+  displayName: string;
   middleNames: string;
   familyName: string;
 } {
@@ -135,16 +167,18 @@ function parseName(node: GedcomNode): {
   const givn = nameNode ? child(nameNode, "GIVN")?.value?.trim() : undefined;
   if (givn) givenPart = givn;
 
-  const { firstName: parsedFirst, middleNames } = splitGivenName(givenPart);
-  const firstName =
-    parsedFirst || name.split(/\s+/).filter(Boolean)[0] || "Unknown";
-
+  const { firstName: legalFirst, middleNames } = splitGivenName(givenPart);
+  const usedGivenName = nameNode ? child(nameNode, "_RUFNAME")?.value?.trim() ?? "" : "";
   const familyName = raw.match(/\/([^/]+)\//)?.[1]?.trim().toUpperCase();
+  const resolvedFamilyName = familyName || fallbackFamilyName(name);
+  const displayName = usedGivenName || legalFirst || name.split(/\s+/).filter(Boolean)[0] || "Unknown";
+
   return {
     name,
-    firstName,
+    usedGivenName,
+    displayName,
     middleNames,
-    familyName: familyName || fallbackFamilyName(name),
+    familyName: resolvedFamilyName,
   };
 }
 
@@ -155,12 +189,13 @@ function parseGender(node: GedcomNode): MemberGender {
 function parseIndividual(node: GedcomNode): Individual {
   const birthNode = child(node, "BIRT");
   const deathNode = child(node, "DEAT");
-  const { name, firstName, middleNames, familyName } = parseName(node);
+  const { name, usedGivenName, displayName, middleNames, familyName } = parseName(node);
 
   return {
     id: node.xref!,
     name,
-    firstName,
+    usedGivenName,
+    displayName,
     middleNames,
     familyName,
     gender: parseGender(node),
@@ -197,6 +232,7 @@ function parseUnion(node: GedcomNode): Union {
 
 function parseMedia(node: GedcomNode): MediaItem {
   const fileNode = child(node, "FILE");
+  const mediaKind = child(node, "_MEDIA_KIND")?.value?.trim().toUpperCase();
   return {
     id: node.xref!,
     url: fileNode?.value?.trim() ?? "",
@@ -204,6 +240,7 @@ function parseMedia(node: GedcomNode): MediaItem {
     taggedPersonIds: childrenWith(node, "_TAG").map((tag) =>
       stripPointer(tag.value ?? ""),
     ),
+    kind: mediaKind === "ACTE" ? "act" : "gallery",
   };
 }
 
@@ -222,6 +259,7 @@ function migrateLegacyPhotos(
         url: "",
         legend: photo.value ?? "",
         taggedPersonIds: [personId],
+        kind: "gallery",
       };
     });
   }
