@@ -1,6 +1,6 @@
 export async function uploadMediaFile(
   file: Blob,
-  kind: "avatar" | "gallery",
+  kind: "avatar" | "gallery" | "act",
   options?: { personId?: string; mediaId?: string; filename?: string },
 ): Promise<string> {
   const form = new FormData();

@@ -22,7 +22,12 @@ import {
   addMarriageToGraph,
   addMediaToGraph,
   cloneGraph,
+  generateActMediaId,
   generateMediaId,
+  removeEventActFromGraph,
+  setBirthActInGraph,
+  setDeathActInGraph,
+  setMarriageActInGraph,
   type AddMarriageFormData,
   type MediaFormData,
   type PersonFormData,
@@ -49,10 +54,15 @@ type FamilyGraphContextValue = {
   addMedia: (mediaId: string, data: MediaFormData) => Promise<boolean>;
   updateMedia: (mediaId: string, data: Partial<MediaFormData>) => Promise<boolean>;
   removeMedia: (mediaId: string) => Promise<boolean>;
+  setBirthAct: (personId: string, mediaId: string, url: string) => Promise<boolean>;
+  setDeathAct: (personId: string, mediaId: string, url: string) => Promise<boolean>;
+  setMarriageAct: (unionId: string, mediaId: string, url: string) => Promise<boolean>;
+  removeEventAct: (mediaId: string) => Promise<boolean>;
   updateUnion: (unionId: string, data: UnionFormData) => Promise<{ ok: boolean; error?: string }>;
   removeUnion: (unionId: string, data: RemoveUnionFormData) => Promise<{ ok: boolean; error?: string }>;
   addMarriage: (data: AddMarriageFormData) => Promise<{ ok: boolean; unionId?: string; error?: string }>;
   generateMediaId: () => string;
+  generateActMediaId: () => string;
 };
 
 const FamilyGraphContext = createContext<FamilyGraphContextValue | null>(null);
@@ -152,6 +162,42 @@ export function FamilyGraphProvider({
     [persistGraph],
   );
 
+  const setBirthAct = useCallback(
+    async (personId: string, mediaId: string, url: string) => {
+      const next = setBirthActInGraph(getFullGraph(), personId, mediaId, url);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const setDeathAct = useCallback(
+    async (personId: string, mediaId: string, url: string) => {
+      const next = setDeathActInGraph(getFullGraph(), personId, mediaId, url);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const setMarriageAct = useCallback(
+    async (unionId: string, mediaId: string, url: string) => {
+      const next = setMarriageActInGraph(getFullGraph(), unionId, mediaId, url);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const removeEventAct = useCallback(
+    async (mediaId: string) => {
+      const next = removeEventActFromGraph(getFullGraph(), mediaId);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
   const updateUnion = useCallback(
     async (unionId: string, data: UnionFormData) => {
       const result = updateUnionInGraph(getFullGraph(), unionId, data);
@@ -194,6 +240,7 @@ export function FamilyGraphProvider({
   );
 
   const nextMediaId = useCallback(() => generateMediaId(getFullGraph()), []);
+  const nextActMediaId = useCallback(() => generateActMediaId(getFullGraph()), []);
 
   const value = useMemo<FamilyGraphContextValue>(
     () => ({
@@ -208,10 +255,15 @@ export function FamilyGraphProvider({
       addMedia,
       updateMedia,
       removeMedia,
+      setBirthAct,
+      setDeathAct,
+      setMarriageAct,
+      removeEventAct,
       updateUnion,
       removeUnion,
       addMarriage,
       generateMediaId: nextMediaId,
+      generateActMediaId: nextActMediaId,
     }),
     [
       adminMode,
@@ -225,10 +277,15 @@ export function FamilyGraphProvider({
       addMedia,
       updateMedia,
       removeMedia,
+      setBirthAct,
+      setDeathAct,
+      setMarriageAct,
+      removeEventAct,
       updateUnion,
       removeUnion,
       addMarriage,
       nextMediaId,
+      nextActMediaId,
     ],
   );
 
@@ -252,10 +309,15 @@ export function useFamilyGraphAdmin(): FamilyGraphContextValue {
       addMedia: async () => false,
       updateMedia: async () => false,
       removeMedia: async () => false,
+      setBirthAct: async () => false,
+      setDeathAct: async () => false,
+      setMarriageAct: async () => false,
+      removeEventAct: async () => false,
       updateUnion: async () => ({ ok: false }),
       removeUnion: async () => ({ ok: false }),
       addMarriage: async () => ({ ok: false }),
       generateMediaId: () => "M_photo_1",
+      generateActMediaId: () => "M_act_1",
     };
   }
   return context;

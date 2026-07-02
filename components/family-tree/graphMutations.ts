@@ -1,9 +1,11 @@
-import { splitGivenName } from "./gedcomParser";
+import { allGivenNames, resolveDisplayName, splitGivenName } from "./gedcomParser";
 import type { FamilyGraph, Individual, LifeEvent, MediaItem, MemberGender, Union } from "./types";
 
 export type PersonFormData = {
-  firstName: string;
-  middleNames: string;
+  /** All legal given names (civil registry order), space-separated. */
+  givenNames: string;
+  /** Daily-use given name (`_RUFNAME`). */
+  usedGivenName: string;
   familyName: string;
   gender: MemberGender;
   birthYear: string;
@@ -33,17 +35,28 @@ function buildLifeEvent(yearStr: string, placeStr: string): LifeEvent | null {
   };
 }
 
-function buildName(firstName: string, middleNames: string, familyName: string): string {
-  const given = middleNames.trim() ? `${firstName.trim()} ${middleNames.trim()}` : firstName.trim();
-  return `${given} ${familyName.trim()}`.replace(/\s+/g, " ").trim();
+function buildName(givenNames: string, familyName: string): string {
+  return `${givenNames.trim()} ${familyName.trim()}`.replace(/\s+/g, " ").trim();
+}
+
+function splitFormGivenNames(givenNames: string): {
+  primaryGivenName: string;
+  middleNames: string;
+} {
+  const normalized = givenNames.replace(/\s+/g, " ").trim();
+  const { firstName, middleNames } = splitGivenName(normalized);
+  return {
+    primaryGivenName: firstName || normalized || "Unknown",
+    middleNames,
+  };
 }
 
 export function individualToFormData(individual: Individual): PersonFormData {
   const birth = lifeEventToForm(individual.birth);
   const death = lifeEventToForm(individual.death);
   return {
-    firstName: individual.firstName,
-    middleNames: individual.middleNames,
+    givenNames: allGivenNames(individual),
+    usedGivenName: individual.usedGivenName,
     familyName: individual.familyName,
     gender: individual.gender,
     birthYear: birth.year,
@@ -56,16 +69,16 @@ export function individualToFormData(individual: Individual): PersonFormData {
 }
 
 export function formDataToIndividual(id: string, data: PersonFormData): Individual {
-  const firstName = data.firstName.trim() || "Unknown";
+  const { primaryGivenName, middleNames } = splitFormGivenNames(data.givenNames);
   const familyName = data.familyName.trim().toUpperCase() || "UNKNOWN";
-  const middleNames = data.middleNames.trim();
+  const usedGivenName = data.usedGivenName.trim();
   const birth = buildLifeEvent(data.birthYear, data.birthPlace) ?? { year: null };
   const death = buildLifeEvent(data.deathYear, data.deathPlace);
 
-  return {
+  const individual = {
     id,
-    name: buildName(firstName, middleNames, familyName),
-    firstName,
+    name: buildName(data.givenNames.trim() || primaryGivenName, familyName),
+    usedGivenName,
     middleNames,
     familyName,
     gender: data.gender,
@@ -73,9 +86,14 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     death,
     biography: data.biography.trim(),
     avatarUrl: "",
-    fams: [],
+    fams: [] as string[],
     famc: data.famc,
     generation: 0,
+  };
+
+  return {
+    ...individual,
+    displayName: resolveDisplayName(individual),
   };
 }
 
@@ -85,10 +103,10 @@ function slugify(value: string): string {
 
 export function generatePersonId(
   graph: FamilyGraph,
-  firstName: string,
+  displayName: string,
   familyName: string,
 ): string {
-  const base = `P_${slugify(firstName)}_${slugify(familyName)}`;
+  const base = `P_${slugify(displayName)}_${slugify(familyName)}`;
   let id = base;
   let counter = 1;
   while (graph.individuals[id]) {
@@ -104,7 +122,12 @@ export function cloneGraph(graph: FamilyGraph): FamilyGraph {
     individuals: Object.fromEntries(
       Object.entries(graph.individuals).map(([id, person]) => [
         id,
-        { ...person, fams: [...person.fams] },
+        {
+          ...person,
+          fams: [...person.fams],
+          birth: { ...person.birth },
+          death: person.death ? { ...person.death } : null,
+        },
       ]),
     ),
     unions: Object.fromEntries(
@@ -114,6 +137,8 @@ export function cloneGraph(graph: FamilyGraph): FamilyGraph {
           ...union,
           partnerIds: [...union.partnerIds],
           childIds: [...union.childIds],
+          marriage: union.marriage ? { ...union.marriage } : null,
+          divorce: union.divorce ? { ...union.divorce } : null,
         },
       ]),
     ),
@@ -139,6 +164,14 @@ export function updatePersonInGraph(
   updated.fams = [...existing.fams];
   updated.avatarUrl = existing.avatarUrl;
   updated.famc = data.famc;
+  updated.birth.actMediaId = existing.birth.actMediaId;
+  if (existing.death?.actMediaId) {
+    if (updated.death) {
+      updated.death.actMediaId = existing.death.actMediaId;
+    } else {
+      updated.death = { year: null, actMediaId: existing.death.actMediaId };
+    }
+  }
 
   if (existing.famc && existing.famc !== data.famc) {
     const oldUnion = next.unions[existing.famc];
@@ -163,8 +196,9 @@ export function addPersonToGraph(
   data: PersonFormData,
 ): { graph: FamilyGraph; personId: string } {
   const next = cloneGraph(graph);
-  const personId = generatePersonId(next, data.firstName, data.familyName);
-  const person = formDataToIndividual(personId, data);
+  const draft = formDataToIndividual("draft", data);
+  const personId = generatePersonId(next, draft.displayName, draft.familyName);
+  const person = { ...draft, id: personId };
 
   if (data.famc) {
     const birthUnion = next.unions[data.famc];
@@ -232,7 +266,7 @@ export function generateUnionId(
   partner1: Individual,
   partner2: Individual,
 ): string {
-  const base = `F_${slugify(partner1.familyName)}_${slugify(partner1.firstName)}_${slugify(partner2.firstName)}`;
+  const base = `F_${slugify(partner1.familyName)}_${slugify(partner1.displayName)}_${slugify(partner2.displayName)}`;
   let id = base;
   let counter = 1;
   while (graph.unions[id]) {
@@ -302,7 +336,7 @@ function findSingleParentUnion(graph: FamilyGraph, parentId: string): string | n
 }
 
 function generateSingleParentUnionId(graph: FamilyGraph, parent: Individual): string {
-  const base = `F_${slugify(parent.familyName)}_${slugify(parent.firstName)}_solo`;
+  const base = `F_${slugify(parent.familyName)}_${slugify(parent.displayName)}_solo`;
   let id = base;
   let counter = 1;
   while (graph.unions[id]) {
@@ -467,6 +501,16 @@ export function updateUnionInGraph(
 
   union.marriage = buildLifeEvent(data.marriageYear, data.marriagePlace);
   union.divorce = buildLifeEvent(data.divorceYear, data.divorcePlace);
+  const oldMarriageAct = graph.unions[unionId]?.marriage?.actMediaId;
+  const oldDivorceAct = graph.unions[unionId]?.divorce?.actMediaId;
+  if (oldMarriageAct) {
+    union.marriage = union.marriage ?? { year: null };
+    union.marriage.actMediaId = oldMarriageAct;
+  }
+  if (oldDivorceAct) {
+    union.divorce = union.divorce ?? { year: null };
+    union.divorce.actMediaId = oldDivorceAct;
+  }
   syncUnionChildren(next, unionId, childIdsForUnion);
   return next;
 }
@@ -551,12 +595,16 @@ export function addMarriageToGraph(
 }
 
 /** Recompute display name fields from a raw given-name edit. */
-export function normalizeNameFields(firstName: string, middleNames: string, familyName: string) {
-  const { firstName: parsedFirst, middleNames: parsedMiddle } = splitGivenName(firstName);
+export function normalizeNameFields(
+  givenNames: string,
+  familyName: string,
+  usedGivenName?: string,
+) {
+  const { primaryGivenName, middleNames } = splitFormGivenNames(givenNames);
   return {
-    firstName: parsedFirst || firstName.trim() || "Unknown",
-    middleNames: middleNames.trim() || parsedMiddle,
+    givenNames: middleNames ? `${primaryGivenName} ${middleNames}` : primaryGivenName,
     familyName: familyName.trim().toUpperCase() || "UNKNOWN",
+    usedGivenName: usedGivenName?.trim() ?? "",
   };
 }
 
@@ -574,6 +622,160 @@ export function generateMediaId(graph: FamilyGraph): string {
     id = `M_photo_${counter}`;
   }
   return id;
+}
+
+export function generateActMediaId(graph: FamilyGraph): string {
+  let counter = 1;
+  let id = `M_act_${counter}`;
+  while (graph.media[id]) {
+    counter++;
+    id = `M_act_${counter}`;
+  }
+  return id;
+}
+
+const ACT_LEGENDS = {
+  birth: "Acte de naissance",
+  death: "Acte de décès",
+  marriage: "Acte de mariage",
+} as const;
+
+function isActMediaReferenced(graph: FamilyGraph, mediaId: string): boolean {
+  for (const person of Object.values(graph.individuals)) {
+    if (person.birth.actMediaId === mediaId) return true;
+    if (person.death?.actMediaId === mediaId) return true;
+  }
+  for (const union of Object.values(graph.unions)) {
+    if (union.marriage?.actMediaId === mediaId) return true;
+  }
+  return false;
+}
+
+function removeOrphanActMedia(graph: FamilyGraph, mediaId: string): void {
+  const item = graph.media[mediaId];
+  if (!item || item.kind !== "act") return;
+  if (!isActMediaReferenced(graph, mediaId)) {
+    delete graph.media[mediaId];
+  }
+}
+
+function upsertActMedia(
+  graph: FamilyGraph,
+  mediaId: string,
+  url: string,
+  legend: string,
+): void {
+  graph.media[mediaId] = {
+    id: mediaId,
+    url: url.trim(),
+    legend,
+    taggedPersonIds: [],
+    kind: "act",
+  };
+}
+
+function clearActPointerFromEvents(graph: FamilyGraph, mediaId: string): void {
+  for (const person of Object.values(graph.individuals)) {
+    if (person.birth.actMediaId === mediaId) {
+      delete person.birth.actMediaId;
+    }
+    if (person.death?.actMediaId === mediaId) {
+      const death = person.death;
+      const hasOtherData =
+        Boolean(death.date?.trim()) ||
+        Boolean(death.place?.trim()) ||
+        death.year !== null;
+      if (hasOtherData) {
+        const { actMediaId: _removed, ...rest } = death;
+        void _removed;
+        person.death = rest;
+      } else {
+        person.death = null;
+      }
+    }
+  }
+  for (const union of Object.values(graph.unions)) {
+    if (union.marriage?.actMediaId === mediaId) {
+      const marriage = union.marriage;
+      const hasOtherData =
+        Boolean(marriage.date?.trim()) ||
+        Boolean(marriage.place?.trim()) ||
+        marriage.year !== null;
+      if (hasOtherData) {
+        const { actMediaId: _removed, ...rest } = marriage;
+        void _removed;
+        union.marriage = rest;
+      } else {
+        union.marriage = null;
+      }
+    }
+  }
+}
+
+function replaceActMedia(
+  graph: FamilyGraph,
+  previousMediaId: string | undefined,
+  mediaId: string,
+  url: string,
+  legend: string,
+): void {
+  if (previousMediaId && previousMediaId !== mediaId) {
+    clearActPointerFromEvents(graph, previousMediaId);
+    removeOrphanActMedia(graph, previousMediaId);
+  }
+  upsertActMedia(graph, mediaId, url, legend);
+}
+
+export function setBirthActInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  mediaId: string,
+  url: string,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const previousMediaId = person.birth.actMediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, ACT_LEGENDS.birth);
+  person.birth.actMediaId = mediaId;
+  return next;
+}
+
+export function setDeathActInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  mediaId: string,
+  url: string,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const previousMediaId = person.death?.actMediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, ACT_LEGENDS.death);
+  person.death = { ...(person.death ?? { year: null }), actMediaId: mediaId };
+  return next;
+}
+
+export function setMarriageActInGraph(
+  graph: FamilyGraph,
+  unionId: string,
+  mediaId: string,
+  url: string,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const union = next.unions[unionId];
+  if (!union) return graph;
+  const previousMediaId = union.marriage?.actMediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, ACT_LEGENDS.marriage);
+  union.marriage = { ...(union.marriage ?? { year: null }), actMediaId: mediaId };
+  return next;
+}
+
+export function removeEventActFromGraph(graph: FamilyGraph, mediaId: string): FamilyGraph {
+  const next = cloneGraph(graph);
+  clearActPointerFromEvents(next, mediaId);
+  removeOrphanActMedia(next, mediaId);
+  return next;
 }
 
 export function updatePersonAvatarInGraph(
@@ -599,6 +801,7 @@ export function addMediaToGraph(
     url: data.url.trim(),
     legend: data.legend,
     taggedPersonIds: [...new Set(data.taggedPersonIds)],
+    kind: "gallery",
   };
   return next;
 }
