@@ -62,6 +62,8 @@ import { isDeceased, isDeceasedAsOfYear } from "./personUtils";
 import { getFamilyTimeRange, isBornByYear } from "./timeUtils";
 import type { FamilyTree3DControls } from "./FamilyTree3D";
 import type { FamilyNodeData } from "./types";
+import { VisibleStatsOverlay } from "./VisibleStatsOverlay";
+import { computeVisibleStats } from "./visibleStats";
 
 const currentCalendarYear = new Date().getFullYear();
 
@@ -702,6 +704,24 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
     setEdges,
   ]);
 
+  const visibleStats = useMemo(
+    () =>
+      computeVisibleStats({
+        edges: baseEdges,
+        visibleFamilyNames,
+        lineagePersonIds,
+        aliveAtYear: timeTravelOpen ? timeTravelYear : null,
+      }),
+    [
+      baseEdges,
+      visibleFamilyNames,
+      lineagePersonIds,
+      timeTravelOpen,
+      timeTravelYear,
+      graphRevision,
+    ],
+  );
+
   const handleNodeClick: NodeMouseHandler = useCallback((_event, node) => {
     dismissSearchRef.current?.();
     if (suppressNextNodeClickRef.current) {
@@ -917,6 +937,11 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
             />
           </div>
         </header>
+        <VisibleStatsOverlay
+          stats={visibleStats}
+          timeTravelOpen={timeTravelOpen}
+          className={`absolute left-3 z-10 ${settingsOpen ? "max-md:hidden" : ""}`}
+        />
         <div
           className={`pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-3 p-3 max-md:flex-col-reverse max-md:items-end max-md:gap-2 ${
             settingsOpen ? "max-md:hidden" : ""
