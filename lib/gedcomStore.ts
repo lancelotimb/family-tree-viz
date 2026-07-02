@@ -41,6 +41,22 @@ function blobPrivateOptions(): { access: "private"; token?: string } {
   return { access: "private" };
 }
 
+export type GedcomReadOptions = {
+  /** Skip Vercel Blob CDN and read from origin (admin / post-write freshness). */
+  bypassBlobCache?: boolean;
+};
+
+function blobGetOptions(bypassBlobCache?: boolean): {
+  access: "private";
+  token?: string;
+  useCache: boolean;
+} {
+  return {
+    ...blobPrivateOptions(),
+    useCache: !bypassBlobCache,
+  };
+}
+
 async function readSeedGedcom(): Promise<string> {
   return readFile(GEDCOM_FILE_PATH, "utf-8");
 }
@@ -53,9 +69,9 @@ async function writeToFilesystem(text: string): Promise<void> {
   await writeFile(GEDCOM_FILE_PATH, text, "utf-8");
 }
 
-async function readFromBlob(): Promise<string | null> {
+async function readFromBlob(options?: GedcomReadOptions): Promise<string | null> {
   try {
-    const result = await get(GEDCOM_BLOB_PATH, blobPrivateOptions());
+    const result = await get(GEDCOM_BLOB_PATH, blobGetOptions(options?.bypassBlobCache));
     if (!result || result.statusCode !== 200 || !result.stream) return null;
     return await new Response(result.stream).text();
   } catch (error) {
@@ -94,9 +110,9 @@ export function validateGedcom(text: string): void {
   parseGedcom(text);
 }
 
-async function readCanonicalGedcomContent(): Promise<string> {
+async function readCanonicalGedcomContent(options?: GedcomReadOptions): Promise<string> {
   if (hasBlobCredentials()) {
-    const existing = await readFromBlob();
+    const existing = await readFromBlob(options);
     if (existing !== null) return existing;
     return seedBlobFromFilesystem();
   }
@@ -104,20 +120,22 @@ async function readCanonicalGedcomContent(): Promise<string> {
 }
 
 /** Read the canonical GEDCOM document (Blob first, then lazy seed, then local file). */
-export async function readGedcom(): Promise<string> {
-  const { content } = await readGedcomWithVersion();
+export async function readGedcom(options?: GedcomReadOptions): Promise<string> {
+  const { content } = await readGedcomWithVersion(options);
   return content;
 }
 
 /** Read GEDCOM content with its content-hash version. */
-export async function readGedcomWithVersion(): Promise<{ content: string; version: string }> {
-  const content = await readCanonicalGedcomContent();
+export async function readGedcomWithVersion(
+  options?: GedcomReadOptions,
+): Promise<{ content: string; version: string }> {
+  const content = await readCanonicalGedcomContent(options);
   return { content, version: hashGedcom(content) };
 }
 
 /** Return the current GEDCOM version without exposing content to callers. */
-export async function getGedcomVersion(): Promise<string> {
-  const { version } = await readGedcomWithVersion();
+export async function getGedcomVersion(options?: GedcomReadOptions): Promise<string> {
+  const { version } = await readGedcomWithVersion(options);
   return version;
 }
 
@@ -134,7 +152,7 @@ export async function writeGedcom(
   validateGedcom(text);
 
   if (!options?.force && options?.expectedVersion !== undefined) {
-    const currentVersion = await getGedcomVersion();
+    const currentVersion = await getGedcomVersion({ bypassBlobCache: true });
     if (currentVersion !== options.expectedVersion) {
       throw new GedcomVersionConflictError(currentVersion);
     }

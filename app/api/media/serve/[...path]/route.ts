@@ -1,4 +1,5 @@
 import path from "node:path";
+import { hasAdminSession } from "@/lib/adminAuth";
 import { readMediaFile } from "@/lib/mediaStore";
 
 const MIME_BY_EXT: Record<string, string> = {
@@ -15,7 +16,8 @@ export async function GET(
 ) {
   const { path: segments } = await context.params;
   const relativePath = segments.map(decodeURIComponent).join("/");
-  const buffer = await readMediaFile(relativePath);
+  const bypassCache = await hasAdminSession();
+  const buffer = await readMediaFile(relativePath, { bypassBlobCache: bypassCache });
   if (!buffer) {
     return new Response("Introuvable", { status: 404 });
   }
@@ -26,7 +28,9 @@ export async function GET(
   return new Response(new Uint8Array(buffer), {
     headers: {
       "Content-Type": contentType,
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": bypassCache
+        ? "private, no-store"
+        : "public, max-age=31536000, immutable",
     },
   });
 }

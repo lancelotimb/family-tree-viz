@@ -31,6 +31,22 @@ function blobPrivateOptions(): { access: "private"; token?: string } {
   return { access: "private" };
 }
 
+export type MediaReadOptions = {
+  /** Skip Vercel Blob CDN and read from origin (admin freshness). */
+  bypassBlobCache?: boolean;
+};
+
+function blobGetOptions(bypassBlobCache?: boolean): {
+  access: "private";
+  token?: string;
+  useCache: boolean;
+} {
+  return {
+    ...blobPrivateOptions(),
+    useCache: !bypassBlobCache,
+  };
+}
+
 const ALLOWED_IMAGE_TYPES = new Set([
   "image/jpeg",
   "image/png",
@@ -103,10 +119,13 @@ export async function readLocalMediaFile(relativePath: string): Promise<Buffer |
 }
 
 /** Read a media file from Blob when configured, otherwise from the local dev fallback. */
-export async function readMediaFile(relativePath: string): Promise<Buffer | null> {
+export async function readMediaFile(
+  relativePath: string,
+  options?: MediaReadOptions,
+): Promise<Buffer | null> {
   if (hasMediaBlobCredentials()) {
     try {
-      const result = await get(relativePath, blobPrivateOptions());
+      const result = await get(relativePath, blobGetOptions(options?.bypassBlobCache));
       if (!result || result.statusCode !== 200 || !result.stream) return null;
       return Buffer.from(await new Response(result.stream).arrayBuffer());
     } catch (error) {

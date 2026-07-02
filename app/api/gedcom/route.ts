@@ -6,6 +6,8 @@ import {
   parseGedcomEtag,
 } from "@/lib/gedcomVersion";
 
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   const { content, version } = await readGedcomWithVersion();
   return new Response(content, {
