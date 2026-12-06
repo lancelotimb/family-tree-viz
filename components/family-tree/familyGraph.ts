@@ -191,13 +191,18 @@ export function getFullGraph(): FamilyGraph {
   return { individuals, unions, media };
 }
 
-/** Unions where this person is a partner (GEDCOM FAMS), in file order. */
+/** Unions where this person is a partner (GEDCOM FAMS), oldest marriage first. */
 export function getPersonUnions(id: string): Union[] {
   const person = individuals[id];
   if (!person) return [];
   return person.fams
     .map((unionId) => unions[unionId])
-    .filter((union): union is Union => union !== undefined);
+    .filter((union): union is Union => union !== undefined)
+    .sort(
+      (a, b) =>
+        (a.marriage?.year ?? Number.POSITIVE_INFINITY) -
+        (b.marriage?.year ?? Number.POSITIVE_INFINITY),
+    );
 }
 
 /** The other partner(s) in a union for a given person. */
