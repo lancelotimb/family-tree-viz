@@ -143,6 +143,12 @@ function ageBetween(birth: DateParts, end: DateParts | Date): number {
   return end.year - birth.year;
 }
 
+/**
+ * Living ages above this are almost certainly missing a death date — hide them
+ * rather than show an implausible current age in the profile.
+ */
+export const MAX_PLAUSIBLE_LIVING_AGE_YEARS = 120;
+
 /** Age in full years at death, or current age when still living. */
 export function computePersonAge(
   birth: LifeEvent,
@@ -158,7 +164,9 @@ export function computePersonAge(
     return ageBetween(birthParts, deathParts);
   }
 
-  return ageBetween(birthParts, referenceDate);
+  const age = ageBetween(birthParts, referenceDate);
+  if (age > MAX_PLAUSIBLE_LIVING_AGE_YEARS) return null;
+  return age;
 }
 
 export function formatPersonAge(

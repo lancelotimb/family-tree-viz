@@ -45,6 +45,14 @@ function formatRelationYears(birthYear: number | null, deathYear: number | null)
   return deathYear ? `${birth} – ${deathYear}` : `n. ${birth}`;
 }
 
+/** Raw marriage date string for age-at-event calculations. */
+function lifeEventDateRaw(event: LifeEvent | null | undefined): string | null {
+  if (!event) return null;
+  if (event.date?.trim()) return event.date.trim();
+  if (event.year !== null) return String(event.year);
+  return null;
+}
+
 function getGalleryTaggedPeople(item: MediaItem): Individual[] {
   return item.taggedPersonIds
     .map((personId) => getIndividual(personId))
@@ -424,13 +432,25 @@ export function ProfilePanel({
                       <div className="flex flex-col gap-2">
                         {personUnions.map((union) => {
                           const partners = getUnionPartners(profile.id, union.id);
+                          const marriageDateRaw = lifeEventDateRaw(union.marriage);
                           const marriageLabel = formatMarriageLabel(union.marriage);
+                          const profileAgeAtMarriage = marriageDateRaw
+                            ? formatAgeAtDate(
+                                profile.birth,
+                                marriageDateRaw,
+                                profile.death,
+                              )
+                            : null;
+                          const marriageLabelWithAge =
+                            marriageLabel && profileAgeAtMarriage
+                              ? `${marriageLabel} (${profileAgeAtMarriage})`
+                              : marriageLabel;
                           const marriagePlace = union.marriage?.place?.trim();
                           const marriageHasCitation = Boolean(
                             union.marriage?.source?.trim() || union.marriage?.www?.trim(),
                           );
                           const meta = [
-                            marriageLabel,
+                            marriageLabelWithAge,
                             marriagePlace ?? null,
                             union.divorce ? "Divorcé(e)" : null,
                             union.childIds.length === 1
@@ -447,20 +467,33 @@ export function ProfilePanel({
                             >
                               {partners.length > 0 ? (
                                 <div className="flex flex-col gap-2">
-                                  {partners.map((partner) => (
-                                    <RelationshipCard
-                                      key={partner.id}
-                                      id={partner.id}
-                                      name={partner.name}
-                                      gender={partner.gender}
-                                      avatarUrl={partner.avatarUrl}
-                                      years={formatRelationYears(
-                                        partner.birth.year,
-                                        partner.death?.year ?? null,
-                                      )}
-                                      onSelect={onSelectPerson}
-                                    />
-                                  ))}
+                                  {partners.map((partner) => {
+                                    const partnerYears = formatRelationYears(
+                                      partner.birth.year,
+                                      partner.death?.year ?? null,
+                                    );
+                                    const partnerAgeAtMarriage = marriageDateRaw
+                                      ? formatAgeAtDate(
+                                          partner.birth,
+                                          marriageDateRaw,
+                                          partner.death,
+                                        )
+                                      : null;
+                                    const yearsWithMarriageAge = partnerAgeAtMarriage
+                                      ? `${partnerYears} (${partnerAgeAtMarriage} à la date du mariage)`
+                                      : partnerYears;
+                                    return (
+                                      <RelationshipCard
+                                        key={partner.id}
+                                        id={partner.id}
+                                        name={partner.name}
+                                        gender={partner.gender}
+                                        avatarUrl={partner.avatarUrl}
+                                        years={yearsWithMarriageAge}
+                                        onSelect={onSelectPerson}
+                                      />
+                                    );
+                                  })}
                                 </div>
                               ) : null}
                               {meta ||
