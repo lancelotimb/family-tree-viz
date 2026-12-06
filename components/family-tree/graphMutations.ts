@@ -35,6 +35,26 @@ function buildLifeEvent(yearStr: string, placeStr: string): LifeEvent | null {
   };
 }
 
+/** Preserve act media + SOUR/WWW citation across form rebuilds of a life event. */
+function copyLifeEventExtras(target: LifeEvent, source: LifeEvent | null | undefined): void {
+  if (!source) return;
+  if (source.actMediaId) target.actMediaId = source.actMediaId;
+  if (source.source?.trim()) target.source = source.source;
+  if (source.www?.trim()) target.www = source.www;
+}
+
+function applyCitation(
+  event: LifeEvent,
+  citation: { source: string; www: string },
+): void {
+  const source = citation.source.trim();
+  const www = citation.www.trim();
+  if (source) event.source = source;
+  else delete event.source;
+  if (www) event.www = www;
+  else delete event.www;
+}
+
 function buildName(givenNames: string, familyName: string): string {
   return `${givenNames.trim()} ${familyName.trim()}`.replace(/\s+/g, " ").trim();
 }
@@ -164,12 +184,13 @@ export function updatePersonInGraph(
   updated.fams = [...existing.fams];
   updated.avatarUrl = existing.avatarUrl;
   updated.famc = data.famc;
-  updated.birth.actMediaId = existing.birth.actMediaId;
-  if (existing.death?.actMediaId) {
+  copyLifeEventExtras(updated.birth, existing.birth);
+  if (existing.death && (existing.death.actMediaId || existing.death.source || existing.death.www)) {
     if (updated.death) {
-      updated.death.actMediaId = existing.death.actMediaId;
+      copyLifeEventExtras(updated.death, existing.death);
     } else {
-      updated.death = { year: null, actMediaId: existing.death.actMediaId };
+      updated.death = { year: null };
+      copyLifeEventExtras(updated.death, existing.death);
     }
   }
 
@@ -499,17 +520,17 @@ export function updateUnionInGraph(
     linkPartnerToUnion(next, unionId, added);
   }
 
+  const previousMarriage = graph.unions[unionId]?.marriage;
+  const previousDivorce = graph.unions[unionId]?.divorce;
   union.marriage = buildLifeEvent(data.marriageDate, data.marriagePlace);
   union.divorce = buildLifeEvent(data.divorceDate, data.divorcePlace);
-  const oldMarriageAct = graph.unions[unionId]?.marriage?.actMediaId;
-  const oldDivorceAct = graph.unions[unionId]?.divorce?.actMediaId;
-  if (oldMarriageAct) {
+  if (previousMarriage && (previousMarriage.actMediaId || previousMarriage.source || previousMarriage.www)) {
     union.marriage = union.marriage ?? { year: null };
-    union.marriage.actMediaId = oldMarriageAct;
+    copyLifeEventExtras(union.marriage, previousMarriage);
   }
-  if (oldDivorceAct) {
+  if (previousDivorce && (previousDivorce.actMediaId || previousDivorce.source || previousDivorce.www)) {
     union.divorce = union.divorce ?? { year: null };
-    union.divorce.actMediaId = oldDivorceAct;
+    copyLifeEventExtras(union.divorce, previousDivorce);
   }
   syncUnionChildren(next, unionId, childIdsForUnion);
   return next;
@@ -725,6 +746,49 @@ function replaceActMedia(
     removeOrphanActMedia(graph, previousMediaId);
   }
   upsertActMedia(graph, mediaId, url, legend);
+}
+
+export type EventCitationData = {
+  source: string;
+  www: string;
+};
+
+export function updateBirthCitationInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  applyCitation(person.birth, citation);
+  return next;
+}
+
+export function updateDeathCitationInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  person.death = person.death ?? { year: null };
+  applyCitation(person.death, citation);
+  return next;
+}
+
+export function updateMarriageCitationInGraph(
+  graph: FamilyGraph,
+  unionId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const union = next.unions[unionId];
+  if (!union) return graph;
+  union.marriage = union.marriage ?? { year: null };
+  applyCitation(union.marriage, citation);
+  return next;
 }
 
 export function setBirthActInGraph(

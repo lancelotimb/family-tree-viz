@@ -25,17 +25,38 @@ function formatGedcomName(individual: Individual): string {
   return `${allGivenNames(individual)} /${individual.familyName}/`;
 }
 
+/** Emit inline `SOUR` (+ optional `WWW`) under a life event for interop. */
+function writeEventSource(
+  lines: string[],
+  level: number,
+  source?: string,
+  www?: string,
+) {
+  const sourceText = source?.trim() ?? "";
+  const wwwText = www?.trim() ?? "";
+  if (!sourceText && !wwwText) return;
+
+  if (sourceText) {
+    writeMultilineText(lines, level, "SOUR", sourceText);
+  } else {
+    lines.push(`${level} SOUR`);
+  }
+  if (wwwText) lines.push(`${level + 1} WWW ${wwwText}`);
+}
+
 function writeLifeEvent(lines: string[], level: number, tag: string, event: LifeEvent | null) {
   if (!event) return;
   const dateValue =
     event.date?.trim() || (event.year !== null ? String(event.year) : "");
   const hasPlace = Boolean(event.place?.trim());
   const actMediaId = event.actMediaId?.trim();
-  if (!dateValue && !hasPlace && !actMediaId) return;
+  const hasSource = Boolean(event.source?.trim() || event.www?.trim());
+  if (!dateValue && !hasPlace && !actMediaId && !hasSource) return;
 
   lines.push(`${level} ${tag}`);
   if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
   if (hasPlace) lines.push(`${level + 1} PLAC ${event.place!.trim()}`);
+  writeEventSource(lines, level + 1, event.source, event.www);
   if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);
 }
 

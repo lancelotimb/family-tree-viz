@@ -81,18 +81,97 @@ function parseYear(node: GedcomNode | undefined): number | null {
   return matches ? Number(matches[matches.length - 1]) : null;
 }
 
-function parseEvent(node: GedcomNode | undefined): LifeEvent | null {
+function pointerId(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  if (!trimmed.startsWith("@") || !trimmed.endsWith("@") || trimmed.length < 3) {
+    return null;
+  }
+  return stripPointer(trimmed);
+}
+
+type SourceLookup = {
+  sources: Record<string, GedcomNode>;
+  repos: Record<string, GedcomNode>;
+};
+
+/** Resolve GEDCOM event `SOUR` (+ `WWW`) — inline text or `@Sour@` pointer. */
+function parseEventSource(
+  eventNode: GedcomNode,
+  lookup: SourceLookup,
+): { source?: string; www?: string } {
+  const citation = child(eventNode, "SOUR");
+  if (!citation) return {};
+
+  const xref = pointerId(citation.value);
+  if (xref) {
+    const record = lookup.sources[xref];
+    const auth = record?.children.find((c) => c.tag === "AUTH")?.value?.trim() ?? "";
+    const titl = record ? parseMultilineText(child(record, "TITL")).trim() : "";
+    const abbr = record?.children.find((c) => c.tag === "ABBR")?.value?.trim() ?? "";
+    const page = child(citation, "PAGE")?.value?.trim() ?? "";
+    const citeNote = parseMultilineText(child(citation, "NOTE")).trim();
+    const recordNote = record ? parseMultilineText(child(record, "NOTE")).trim() : "";
+    const text = record ? parseMultilineText(child(record, "TEXT")).trim() : "";
+
+    const parts = [
+      auth,
+      titl || abbr,
+      page,
+      citeNote || recordNote || text,
+    ].filter(Boolean);
+    const source = parts.join(", ") || undefined;
+
+    let www =
+      child(citation, "WWW")?.value?.trim() ||
+      (record ? child(record, "WWW")?.value?.trim() : undefined) ||
+      undefined;
+    if (!www && record) {
+      const repoNode = child(record, "REPO");
+      if (repoNode) {
+        const repoId = pointerId(repoNode.value);
+        const repo = repoId ? lookup.repos[repoId] : undefined;
+        www =
+          (repo ? child(repo, "WWW")?.value?.trim() : undefined) ||
+          child(repoNode, "WWW")?.value?.trim() ||
+          undefined;
+      }
+    }
+
+    return {
+      ...(source ? { source } : {}),
+      ...(www ? { www } : {}),
+    };
+  }
+
+  const inline = parseMultilineText(citation).trim();
+  const textChild = parseMultilineText(child(citation, "TEXT")).trim();
+  const source = inline || textChild || undefined;
+  const www = child(citation, "WWW")?.value?.trim() || undefined;
+  return {
+    ...(source ? { source } : {}),
+    ...(www ? { www } : {}),
+  };
+}
+
+function parseEvent(
+  node: GedcomNode | undefined,
+  lookup: SourceLookup,
+): LifeEvent | null {
   if (!node) return null;
   const date = child(node, "DATE")?.value?.trim();
   const actObje = child(node, "OBJE");
   const actMediaId = actObje?.value ? stripPointer(actObje.value) : undefined;
   const hasPlace = Boolean(child(node, "PLAC")?.value?.trim());
-  if (!date && !hasPlace && !actMediaId) return null;
+  const { source, www } = parseEventSource(node, lookup);
+  if (!date && !hasPlace && !actMediaId && !source && !www) return null;
   return {
     date: date || undefined,
     year: parseYear(node),
     place: child(node, "PLAC")?.value,
     actMediaId,
+    ...(source ? { source } : {}),
+    ...(www ? { www } : {}),
   };
 }
 
@@ -186,7 +265,7 @@ function parseGender(node: GedcomNode): MemberGender {
   return child(node, "SEX")?.value?.toUpperCase() === "F" ? "female" : "male";
 }
 
-function parseIndividual(node: GedcomNode): Individual {
+function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
   const birthNode = child(node, "BIRT");
   const deathNode = child(node, "DEAT");
   const { name, usedGivenName, displayName, middleNames, familyName } = parseName(node);
@@ -199,8 +278,8 @@ function parseIndividual(node: GedcomNode): Individual {
     middleNames,
     familyName,
     gender: parseGender(node),
-    birth: parseEvent(birthNode) ?? { year: null },
-    death: deathNode ? (parseEvent(deathNode) ?? { year: null }) : null,
+    birth: parseEvent(birthNode, lookup) ?? { year: null },
+    death: deathNode ? (parseEvent(deathNode, lookup) ?? { year: null }) : null,
     biography: childrenWith(node, "NOTE")
       .map((n) => parseMultilineText(n))
       .join(" ")
@@ -214,7 +293,7 @@ function parseIndividual(node: GedcomNode): Individual {
   };
 }
 
-function parseUnion(node: GedcomNode): Union {
+function parseUnion(node: GedcomNode, lookup: SourceLookup): Union {
   const partnerIds = [
     ...childrenWith(node, "HUSB"),
     ...childrenWith(node, "WIFE"),
@@ -224,8 +303,8 @@ function parseUnion(node: GedcomNode): Union {
     id: node.xref!,
     partnerIds,
     childIds: childrenWith(node, "CHIL").map((c) => stripPointer(c.value ?? "")),
-    marriage: parseEvent(child(node, "MARR")),
-    divorce: parseEvent(child(node, "DIV")),
+    marriage: parseEvent(child(node, "MARR"), lookup),
+    divorce: parseEvent(child(node, "DIV"), lookup),
     generation: 0,
   };
 }
@@ -326,14 +405,21 @@ export function parseGedcom(text: string): FamilyGraph {
   const media: Record<string, MediaItem> = {};
   const indiNodes: Record<string, GedcomNode> = {};
   const records = parseRecords(text);
+  const lookup: SourceLookup = { sources: {}, repos: {} };
+
+  for (const record of records) {
+    if (!record.xref) continue;
+    if (record.tag === "SOUR") lookup.sources[record.xref] = record;
+    else if (record.tag === "REPO") lookup.repos[record.xref] = record;
+  }
 
   for (const record of records) {
     if (!record.xref) continue;
     if (record.tag === "INDI") {
       indiNodes[record.xref] = record;
-      individuals[record.xref] = parseIndividual(record);
+      individuals[record.xref] = parseIndividual(record, lookup);
     } else if (record.tag === "FAM") {
-      unions[record.xref] = parseUnion(record);
+      unions[record.xref] = parseUnion(record, lookup);
     } else if (record.tag === "OBJE") {
       media[record.xref] = parseMedia(record);
     }

@@ -11,6 +11,10 @@ export type LifeEvent = {
   place?: string;
   /** Civil-registry act image (`OBJE` nested under the event in GEDCOM). */
   actMediaId?: string;
+  /** Source citation text (GEDCOM `SOUR` under the event, inline or resolved). */
+  source?: string;
+  /** Digitized-register URL (GEDCOM `WWW` under the event `SOUR`). */
+  www?: string;
 };
 
 /**

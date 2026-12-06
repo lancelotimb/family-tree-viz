@@ -31,12 +31,16 @@ import {
   setDeathActInGraph,
   setMarriageActInGraph,
   type AddMarriageFormData,
+  type EventCitationData,
   type MediaFormData,
   type PersonFormData,
   type RemoveUnionFormData,
   type UnionFormData,
   removeMediaFromGraph,
   removeUnionFromGraph,
+  updateBirthCitationInGraph,
+  updateDeathCitationInGraph,
+  updateMarriageCitationInGraph,
   updateMediaInGraph,
   updatePersonAvatarInGraph,
   updatePersonInGraph,
@@ -65,6 +69,9 @@ type FamilyGraphContextValue = {
   setBirthAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
   setDeathAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
   setMarriageAct: (unionId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
+  updateBirthCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
+  updateDeathCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
+  updateMarriageCitation: (unionId: string, citation: EventCitationData) => Promise<boolean>;
   removeEventAct: (mediaId: string) => Promise<boolean>;
   updateUnion: (unionId: string, data: UnionFormData) => Promise<{ ok: boolean; error?: string }>;
   removeUnion: (unionId: string, data: RemoveUnionFormData) => Promise<{ ok: boolean; error?: string }>;
@@ -291,6 +298,33 @@ export function FamilyGraphProvider({
     [persistGraph],
   );
 
+  const updateBirthCitation = useCallback(
+    async (personId: string, citation: EventCitationData) => {
+      const next = updateBirthCitationInGraph(getFullGraph(), personId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const updateDeathCitation = useCallback(
+    async (personId: string, citation: EventCitationData) => {
+      const next = updateDeathCitationInGraph(getFullGraph(), personId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const updateMarriageCitation = useCallback(
+    async (unionId: string, citation: EventCitationData) => {
+      const next = updateMarriageCitationInGraph(getFullGraph(), unionId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
   const removeEventAct = useCallback(
     async (mediaId: string) => {
       const next = removeEventActFromGraph(getFullGraph(), mediaId);
@@ -364,6 +398,9 @@ export function FamilyGraphProvider({
       setBirthAct,
       setDeathAct,
       setMarriageAct,
+      updateBirthCitation,
+      updateDeathCitation,
+      updateMarriageCitation,
       removeEventAct,
       updateUnion,
       removeUnion,
@@ -390,6 +427,9 @@ export function FamilyGraphProvider({
       setBirthAct,
       setDeathAct,
       setMarriageAct,
+      updateBirthCitation,
+      updateDeathCitation,
+      updateMarriageCitation,
       removeEventAct,
       updateUnion,
       removeUnion,
@@ -429,6 +469,9 @@ export function useFamilyGraphAdmin(): FamilyGraphContextValue {
       setBirthAct: async () => false,
       setDeathAct: async () => false,
       setMarriageAct: async () => false,
+      updateBirthCitation: async () => false,
+      updateDeathCitation: async () => false,
+      updateMarriageCitation: async () => false,
       removeEventAct: async () => false,
       updateUnion: async () => ({ ok: false }),
       removeUnion: async () => ({ ok: false }),

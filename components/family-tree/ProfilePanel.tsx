@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { AvatarCropDialog } from "./AvatarCropDialog";
 import { EventActButton } from "./EventActButton";
+import { EventSourceControls, EventSourceInfoButton } from "./EventSourceControls";
 import { ACT_LEGENDS } from "./graphMutations";
 import { ProfileAvatar } from "./ProfileAvatar";
 import type { Individual, LifeEvent, MediaItem, MemberGender } from "./types";
@@ -118,7 +119,22 @@ export function ProfilePanel({
   onAddMarriage,
 }: ProfilePanelProps) {
   const graphRevision = useGraphRevision();
-  const { adminMode, updatePerson, updateAvatar, saving, saveError, setBirthAct, setDeathAct, setMarriageAct, removeEventAct, updateMedia, generateActMediaId } = useFamilyGraphAdmin();
+  const {
+    adminMode,
+    updatePerson,
+    updateAvatar,
+    saving,
+    saveError,
+    setBirthAct,
+    setDeathAct,
+    setMarriageAct,
+    updateBirthCitation,
+    updateDeathCitation,
+    updateMarriageCitation,
+    removeEventAct,
+    updateMedia,
+    generateActMediaId,
+  } = useFamilyGraphAdmin();
   const [editing, setEditing] = useState(false);
   const [avatarCropOpen, setAvatarCropOpen] = useState(false);
   const [fullscreenImage, setFullscreenImage] = useState<{
@@ -274,6 +290,15 @@ export function ProfilePanel({
                   <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
                     <div className="flex flex-col gap-1.5">
                       <LifeEventBox label="Naissance" event={profile.birth} />
+                      <EventSourceControls
+                        source={profile.birth.source}
+                        www={profile.birth.www}
+                        adminMode={adminMode}
+                        saving={saving}
+                        onSave={(source, www) =>
+                          updateBirthCitation(profile.id, { source, www })
+                        }
+                      />
                       <EventActButton
                         actMediaId={profile.birth.actMediaId}
                         viewLabel="Voir l'acte de naissance"
@@ -298,6 +323,15 @@ export function ProfilePanel({
                     </div>
                     <div className="flex flex-col gap-1.5">
                       <LifeEventBox label="Décès" event={profile.death} />
+                      <EventSourceControls
+                        source={profile.death?.source}
+                        www={profile.death?.www}
+                        adminMode={adminMode}
+                        saving={saving}
+                        onSave={(source, www) =>
+                          updateDeathCitation(profile.id, { source, www })
+                        }
+                      />
                       <EventActButton
                         actMediaId={profile.death?.actMediaId}
                         viewLabel="Voir l'acte de décès"
@@ -390,6 +424,9 @@ export function ProfilePanel({
                           const partners = getUnionPartners(profile.id, union.id);
                           const marriageLabel = formatMarriageLabel(union.marriage);
                           const marriagePlace = union.marriage?.place?.trim();
+                          const marriageHasCitation = Boolean(
+                            union.marriage?.source?.trim() || union.marriage?.www?.trim(),
+                          );
                           const meta = [
                             marriageLabel,
                             marriagePlace ?? null,
@@ -424,7 +461,10 @@ export function ProfilePanel({
                                   ))}
                                 </div>
                               ) : null}
-                              {meta || union.marriage?.actMediaId || adminMode ? (
+                              {meta ||
+                              union.marriage?.actMediaId ||
+                              marriageHasCitation ||
+                              adminMode ? (
                                 <div
                                   className={`flex flex-col gap-2 ${
                                     partners.length > 0
@@ -432,13 +472,21 @@ export function ProfilePanel({
                                       : "px-1 py-1"
                                   }`}
                                 >
-                                  {meta || (adminMode && onEditUnion) ? (
+                                  {meta || marriageHasCitation || (adminMode && onEditUnion) ? (
                                     <div className="flex items-center justify-between gap-2">
-                                      {meta ? (
-                                        <p className="text-[10px] text-[#8b7d6b]">{meta}</p>
-                                      ) : (
-                                        <span />
-                                      )}
+                                      <div className="flex min-w-0 items-center gap-1.5">
+                                        {meta ? (
+                                          <p className="text-[10px] leading-none text-[#8b7d6b]">
+                                            {meta}
+                                          </p>
+                                        ) : (
+                                          <span />
+                                        )}
+                                        <EventSourceInfoButton
+                                          source={union.marriage?.source}
+                                          www={union.marriage?.www}
+                                        />
+                                      </div>
                                       {adminMode && onEditUnion ? (
                                         <button
                                           type="button"
@@ -450,6 +498,15 @@ export function ProfilePanel({
                                       ) : null}
                                     </div>
                                   ) : null}
+                                  <EventSourceControls
+                                    source={union.marriage?.source}
+                                    www={union.marriage?.www}
+                                    adminMode={adminMode}
+                                    saving={saving}
+                                    onSave={(source, www) =>
+                                      updateMarriageCitation(union.id, { source, www })
+                                    }
+                                  />
                                   <EventActButton
                                     actMediaId={union.marriage?.actMediaId}
                                     viewLabel="Voir l'acte de mariage"
@@ -648,9 +705,12 @@ function LifeEventBox({ label, event }: { label: string; event: LifeEvent | null
 
   return (
     <div className="flex h-full min-h-[4.5rem] flex-col rounded-lg border border-[#e8dfd0] bg-white px-2.5 py-2">
-      <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
-        {label}
-      </p>
+      <div className="flex items-center justify-between gap-1">
+        <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+          {label}
+        </p>
+        <EventSourceInfoButton source={event?.source} www={event?.www} />
+      </div>
       {hasContent ? (
         <>
           {date ? (
