@@ -20,6 +20,22 @@ export function formatGedcomDate(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return trimmed;
 
+  const fromTo = trimmed.match(/^FROM\s+(.+?)\s+TO\s+(.+)$/i);
+  if (fromTo) {
+    return `${formatGedcomDate(fromTo[1]!)} → ${formatGedcomDate(fromTo[2]!)}`;
+  }
+
+  const fromOnly = trimmed.match(/^FROM\s+(.+)$/i);
+  if (fromOnly) return `${formatGedcomDate(fromOnly[1]!)} → …`;
+
+  const toOnly = trimmed.match(/^TO\s+(.+)$/i);
+  if (toOnly) return `… → ${formatGedcomDate(toOnly[1]!)}`;
+
+  const betAnd = trimmed.match(/^BET\s+(.+?)\s+AND\s+(.+)$/i);
+  if (betAnd) {
+    return `${formatGedcomDate(betAnd[1]!)} → ${formatGedcomDate(betAnd[2]!)}`;
+  }
+
   const abt = trimmed.match(/^ABT\s+(.+)$/i);
   if (abt) return `vers ${formatGedcomDate(abt[1]!)}`;
 
