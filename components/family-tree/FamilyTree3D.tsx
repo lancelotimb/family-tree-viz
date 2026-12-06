@@ -26,6 +26,7 @@ import {
   type GenerationPlane,
   type Layout3DResult,
 } from "./layout3d";
+import { EventActCheck } from "./EventActCheck";
 import {
   getFamilyColor,
   getFamilyHighlight,
@@ -33,12 +34,14 @@ import {
   unionSearchIndex,
   unions,
 } from "./familyGraph";
+import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { treeCardName } from "./gedcom";
 import type { NodeContextMenuTarget } from "./familyTreeActionsContext";
 import { familyHighlight as highlightColors } from "./familyHighlightColors";
 import { isDeceased, isDeceasedAsOfYear } from "./personUtils";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { isBornByYear } from "./timeUtils";
+import { useGraphRevision } from "./useGraphRevision";
 
 const NEUTRAL_STROKE = "#c4b49a";
 const NEUTRAL_BORDER = "#d8cab0";
@@ -167,6 +170,8 @@ type ScreenCard =
       year: number;
       opacity: number;
       title?: string;
+      actMediaId?: string;
+      showActCheck?: boolean;
     };
 
 type CardStamp = {
@@ -530,6 +535,9 @@ const PersonCard = memo(function PersonCard({
   onHover: (id: string | null) => void;
   onOpenContextMenu: (target: NodeContextMenuTarget) => void;
 }) {
+  const { adminMode } = useFamilyGraphAdmin();
+  const graphRevision = useGraphRevision();
+  void graphRevision;
   const person = individuals[id];
   if (!person) return null;
 
@@ -557,9 +565,9 @@ const PersonCard = memo(function PersonCard({
     : colorByFamily
       ? branch.stroke
       : "#a8957a";
-  const lifespan = person.death?.year
-    ? `${person.birth.year ?? "?"} – ${person.death.year}`
-    : `${person.birth.year ?? "?"} –`;
+  const birthLabel = String(person.birth.year ?? "?");
+  const deathLabel = person.death?.year != null ? String(person.death.year) : null;
+  const lifespan = deathLabel ? `${birthLabel} – ${deathLabel}` : `${birthLabel} –`;
   const cardLabel = treeCardName(person.displayName, person.familyName);
 
   const shouldGrey = greyed && !selected && !emphasized;
@@ -736,6 +744,10 @@ const PersonCard = memo(function PersonCard({
         style={{
           margin: "4px 0 0",
           flexShrink: 0,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: 2,
           textAlign: "center",
           fontSize: 12,
           letterSpacing: "0.03em",
@@ -743,7 +755,33 @@ const PersonCard = memo(function PersonCard({
           fontFamily: "var(--font-inter), system-ui, sans-serif",
         }}
       >
-        {lifespan}
+        {adminMode ? (
+          <>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
+              {birthLabel}
+              <EventActCheck
+                actMediaId={person.birth.actMediaId}
+                label="Acte de naissance uploadé"
+                className="shrink-0"
+                size={10}
+              />
+            </span>
+            <span aria-hidden>–</span>
+            {deathLabel ? (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
+                {deathLabel}
+                <EventActCheck
+                  actMediaId={person.death?.actMediaId}
+                  label="Acte de décès uploadé"
+                  className="shrink-0"
+                  size={10}
+                />
+              </span>
+            ) : null}
+          </>
+        ) : (
+          lifespan
+        )}
       </p>
     </div>
   );
@@ -753,10 +791,14 @@ const YearLabel = memo(function YearLabel({
   year,
   opacity,
   title,
+  actMediaId,
+  showActCheck,
 }: {
   year: number;
   opacity: number;
   title?: string;
+  actMediaId?: string;
+  showActCheck?: boolean;
 }) {
   return (
     <span
@@ -765,6 +807,7 @@ const YearLabel = memo(function YearLabel({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        gap: 3,
         fontFamily: "var(--font-inter), system-ui, sans-serif",
         fontSize: 13,
         fontWeight: 600,
@@ -777,6 +820,14 @@ const YearLabel = memo(function YearLabel({
       }}
     >
       {year}
+      {showActCheck ? (
+        <EventActCheck
+          actMediaId={actMediaId}
+          label="Acte de mariage uploadé"
+          className="shrink-0"
+          size={11}
+        />
+      ) : null}
     </span>
   );
 });
@@ -804,7 +855,13 @@ function CardAnchor({
     >
       <div style={CENTER_STYLE}>
         {card.kind === "year" ? (
-          <YearLabel year={card.year} opacity={card.opacity} title={card.title} />
+          <YearLabel
+            year={card.year}
+            opacity={card.opacity}
+            title={card.title}
+            actMediaId={card.actMediaId}
+            showActCheck={card.showActCheck}
+          />
         ) : (
           <PersonCard
             {...card.visual}
@@ -1208,6 +1265,8 @@ export function FamilyTree3D({
   onOpenNodeContextMenu,
   controlsRef,
 }: FamilyTree3DProps) {
+  const { adminMode } = useFamilyGraphAdmin();
+  const graphRevision = useGraphRevision();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hoveredUnionId, setHoveredUnionId] = useState<string | null>(null);
   const [cameraReady, setCameraReady] = useState(false);
@@ -1436,15 +1495,19 @@ export function FamilyTree3D({
           year: marriageYear,
           opacity: dimmed ? 0.35 : greyed ? 0.55 : 1,
           title: unionMarriageTooltip(marriageYear, divorced),
+          actMediaId: union?.marriage?.actMediaId,
+          showActCheck: adminMode,
         });
       }
     }
     return next;
   }, [
+    adminMode,
     aliveAtYear,
     colorByFamily,
     familyNodeHighlight,
     focusHighlightNodeIds,
+    graphRevision,
     greyDeceased,
     hoveredId,
     layout.nodes,

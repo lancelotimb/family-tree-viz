@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Check, ExternalLink, Info, Loader2, RotateCcw } from "lucide-react";
+import { Check, ExternalLink, Loader2, RotateCcw } from "lucide-react";
 import { useGraphRevision } from "./useGraphRevision";
 
 type EventSourceControlsProps = {
@@ -17,6 +17,24 @@ function normalizeUrl(value: string): string {
   if (!trimmed) return "";
   if (/^https?:\/\//i.test(trimmed)) return trimmed;
   return `https://${trimmed}`;
+}
+
+/** Filled circle with a punched-out “i”, matching {@link EventActCheck}. */
+function InfoCircleIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="currentColor"
+      aria-hidden
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2Zm0 5a1.25 1.25 0 1 1 0 2.5A1.25 1.25 0 0 1 12 7Zm-1 3.75a1 1 0 0 1 1-1h.01a1 1 0 0 1 1 1V16a1 1 0 1 1-2 0v-5.25Z"
+      />
+    </svg>
+  );
 }
 
 export function EventSourceInfoButton({
@@ -60,12 +78,12 @@ export function EventSourceInfoButton({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#d4c4a8] bg-[#faf6ef] text-[#8b7d6b] transition-colors hover:border-[#c9b896] hover:bg-white hover:text-[#5c5244]"
+        className="inline-flex text-[#a8957a] transition-colors hover:text-[#5c5244]"
         aria-label="Voir la source de l'acte"
         aria-expanded={open}
         aria-controls={panelId}
       >
-        <Info className="h-2 w-2" strokeWidth={2.5} aria-hidden />
+        <InfoCircleIcon className="h-3 w-3" />
       </button>
       {open ? (
         <div
