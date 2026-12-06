@@ -1,18 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  MapPin,
-  Pencil,
-  Plus,
-  Users,
-  X,
-  type LucideIcon,
-} from "lucide-react";
+import { useCallback, useState } from "react";
+import { Heart, MapPin, Pencil, Plus, Users, X, type LucideIcon } from "lucide-react";
 import { AvatarCropDialog } from "./AvatarCropDialog";
+import { FullscreenImageViewer } from "./FullscreenImageViewer";
 import { EventActButton } from "./EventActButton";
 import { EventSourceControls, EventSourceInfoButton } from "./EventSourceControls";
 import { ACT_LEGENDS } from "./graphMutations";
@@ -174,30 +165,6 @@ export function ProfilePanel({
 
   const galleryNavigationEnabled =
     fullscreenImage?.galleryIndex != null && viewableGallery.length > 1;
-
-  useEffect(() => {
-    if (!fullscreenImage) return;
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setFullscreenImage(null);
-        return;
-      }
-
-      if (!galleryNavigationEnabled) return;
-
-      if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        navigateGallery(-1);
-      } else if (event.key === "ArrowRight") {
-        event.preventDefault();
-        navigateGallery(1);
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [fullscreenImage, galleryNavigationEnabled, navigateGallery]);
 
   return (
     <>
@@ -678,57 +645,13 @@ export function ProfilePanel({
       ) : null}
 
       {fullscreenImage ? (
-        <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1f1a14]/90 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Image en plein écran"
-          onClick={() => setFullscreenImage(null)}
-        >
-          <button
-            type="button"
-            onClick={() => setFullscreenImage(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/90 p-2 text-[#3d3428] shadow-lg transition-colors hover:bg-white"
-            aria-label="Fermer l'image en plein écran"
-          >
-            <X className="h-5 w-5" />
-          </button>
-          <figure
-            className="relative flex max-h-full max-w-6xl flex-col items-center gap-3"
-            onClick={(event) => event.stopPropagation()}
-          >
-            {galleryNavigationEnabled ? (
-              <>
-                <button
-                  type="button"
-                  onClick={() => navigateGallery(-1)}
-                  className="absolute left-0 top-1/2 z-10 -translate-x-2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#3d3428] shadow-lg transition-colors hover:bg-white sm:-translate-x-12"
-                  aria-label="Image précédente"
-                >
-                  <ChevronLeft className="h-6 w-6" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => navigateGallery(1)}
-                  className="absolute right-0 top-1/2 z-10 translate-x-2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-[#3d3428] shadow-lg transition-colors hover:bg-white sm:translate-x-12"
-                  aria-label="Image suivante"
-                >
-                  <ChevronRight className="h-6 w-6" />
-                </button>
-              </>
-            ) : null}
-            <img
-              src={fullscreenImage.url}
-              alt=""
-              className="max-h-[85vh] max-w-full rounded-lg object-contain shadow-2xl"
-            />
-            {fullscreenImage.legend.trim() ? (
-              <figcaption className="max-w-3xl whitespace-pre-line rounded-lg bg-[#fffef9]/95 px-4 py-3 text-sm leading-relaxed text-[#3d3428] shadow-lg">
-                {fullscreenImage.legend}
-              </figcaption>
-            ) : null}
-          </figure>
-        </div>
+        <FullscreenImageViewer
+          url={fullscreenImage.url}
+          legend={fullscreenImage.legend}
+          onClose={() => setFullscreenImage(null)}
+          onPrevious={galleryNavigationEnabled ? () => navigateGallery(-1) : undefined}
+          onNext={galleryNavigationEnabled ? () => navigateGallery(1) : undefined}
+        />
       ) : null}
     </>
   );
