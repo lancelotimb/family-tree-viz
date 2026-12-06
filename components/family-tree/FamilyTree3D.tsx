@@ -1,14 +1,29 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useThree } from "@react-three/fiber";
-import { Html, Line, OrbitControls, useCursor } from "@react-three/drei";
+import {
+  memo,
+  useCallback,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type MouseEvent as ReactMouseEvent,
+  type MutableRefObject,
+  type RefObject,
+} from "react";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import { OrbitControls, useCursor } from "@react-three/drei";
 import * as THREE from "three";
-import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
+import {
+  LineMaterial,
+  LineSegments2,
+  LineSegmentsGeometry,
+  type OrbitControls as OrbitControlsImpl,
+} from "three-stdlib";
 import {
   computeLayout3D,
   type GenerationPlane,
-  type Layout3DLink,
   type Layout3DResult,
 } from "./layout3d";
 import {
@@ -31,6 +46,7 @@ const NEUTRAL_BG = "#fffef9";
 const GREY_STROKE = "#b3a791";
 const PATH_STROKE = "#48a066";
 const FOCUS_STROKE = "#c85f5f";
+const FAMILY_STROKE = "#4a8ac8";
 const CAMERA_FOV = 45;
 const SCENE_BG = "#f4efe5";
 // Keep the DOM person cards strictly below the overlay UI (parameters sidebar,
@@ -40,6 +56,32 @@ const ORBIT_MOUSE_BUTTONS = {
   LEFT: THREE.MOUSE.PAN,
   MIDDLE: THREE.MOUSE.DOLLY,
   RIGHT: THREE.MOUSE.ROTATE,
+};
+const LINE_WIDTHS = [1.2, 2.6, 3] as const;
+const UNION_OPACITIES = [0.9, 0.35, 0.2] as const;
+const CARD_DISTANCE_FULL = 120;
+const CARD_DISTANCE_NAME = 125;
+const YEAR_DISTANCE_IDLE = 38;
+const YEAR_DISTANCE_ACTIVE = 34;
+const PLACE_EPS = 0.001;
+
+const ANCHOR_STYLE: CSSProperties = {
+  position: "absolute",
+  top: 0,
+  left: 0,
+  transformOrigin: "0 0",
+  pointerEvents: "none",
+};
+const CENTER_STYLE: CSSProperties = {
+  position: "absolute",
+  transform: "translate3d(-50%, -50%, 0)",
+  pointerEvents: "none",
+};
+const CARD_HOST_STYLE: CSSProperties = {
+  position: "absolute",
+  inset: 0,
+  overflow: "hidden",
+  pointerEvents: "none",
 };
 
 export type FamilyTree3DControls = {
@@ -64,10 +106,86 @@ type FamilyTree3DProps = {
   aliveAtYear: number | null;
   onOpenNodeContextMenu: (target: NodeContextMenuTarget) => void;
   /** Parent assigns camera controls here for the bottom-right button group. */
-  controlsRef?: React.MutableRefObject<FamilyTree3DControls | null>;
+  controlsRef?: MutableRefObject<FamilyTree3DControls | null>;
 };
 
 type Vec3 = [number, number, number];
+
+type LineSegment = {
+  id: string;
+  ax: number;
+  ay: number;
+  az: number;
+  bx: number;
+  by: number;
+  bz: number;
+  color: string;
+  opacity: number;
+  lineWidth: number;
+};
+
+type UnionDraw = {
+  id: string;
+  x: number;
+  y: number;
+  z: number;
+  color: string;
+  opacity: number;
+  radius: number;
+};
+
+type PersonVisual = {
+  id: string;
+  colorByFamily: boolean;
+  greyed: boolean;
+  selected: boolean;
+  dimmed: boolean;
+  emphasized: boolean;
+  pathHighlighted: boolean;
+  focusHighlighted: boolean;
+  hoverKind: "primary" | "related" | null;
+  showNamesOnly: boolean;
+};
+
+type ScreenCard =
+  | {
+      kind: "person";
+      key: string;
+      x: number;
+      y: number;
+      z: number;
+      distanceFactor: number;
+      visual: PersonVisual;
+    }
+  | {
+      kind: "year";
+      key: string;
+      x: number;
+      y: number;
+      z: number;
+      distanceFactor: number;
+      year: number;
+      opacity: number;
+      title?: string;
+    };
+
+type CardStamp = {
+  sx: number;
+  sy: number;
+  scale: number;
+  z: number;
+  hidden: boolean;
+};
+
+const _world = new THREE.Vector3();
+const _camPos = new THREE.Vector3();
+const _delta = new THREE.Vector3();
+const _camDir = new THREE.Vector3();
+const _projected = new THREE.Vector3();
+const _lineColor = new THREE.Color();
+const _instanceColor = new THREE.Color();
+const _dummy = new THREE.Object3D();
+const _cardStamps = new WeakMap<HTMLElement, CardStamp>();
 
 function fitCameraDistance(bounds: Layout3DResult["bounds"]): number {
   const radius = Math.max(bounds.radius, 40);
@@ -87,6 +205,145 @@ function cameraPositionFor(bounds: Layout3DResult["bounds"]): Vec3 {
   return [dir.x * dist, dir.y * dist, dir.z * dist];
 }
 
+function personIsDeceased(id: string, aliveAtYear: number | null): boolean {
+  const person = individuals[id];
+  if (!person) return false;
+  return aliveAtYear === null
+    ? isDeceased(person.birth.year, person.death?.year ?? null)
+    : isDeceasedAsOfYear(person.birth.year, person.death?.year ?? null, aliveAtYear);
+}
+
+function personVisible(
+  id: string,
+  visibleFamilyNames: Set<string>,
+  aliveAtYear: number | null,
+): boolean {
+  const person = individuals[id];
+  if (!person) return false;
+  if (!visibleFamilyNames.has(person.familyName)) return false;
+  if (aliveAtYear !== null && !isBornByYear(person.birth.year, aliveAtYear)) return false;
+  return true;
+}
+
+/** Union endpoints are not people, so a missing individual does not hide the link. */
+function linkEndpointVisible(
+  id: string,
+  visibleFamilyNames: Set<string>,
+  aliveAtYear: number | null,
+): boolean {
+  const person = individuals[id];
+  if (!person) return true;
+  return personVisible(id, visibleFamilyNames, aliveAtYear);
+}
+
+function unionMarriageTooltip(marriageYear: number | null, divorced: boolean): string | undefined {
+  if (!marriageYear) return undefined;
+  return `Marié(e) en ${marriageYear}${divorced ? " (divorcé(e))" : ""}`;
+}
+
+function fallbackCardSize(kind: string): { w: number; h: number } {
+  if (kind === "year") return { w: 56, h: 22 };
+  if (kind === "name") return { w: 240, h: 46 };
+  return { w: 220, h: 190 };
+}
+
+/** Screen-space half size, with slack for the selected-card scale. */
+function cardMargin(el: HTMLElement, kind: string, scale: number): { halfW: number; halfH: number } {
+  let w = Number(el.dataset.bw);
+  let h = Number(el.dataset.bh);
+  const measuredKind = el.dataset.measuredKind;
+  if (el.style.display !== "none" && measuredKind !== kind) {
+    const card = el.firstElementChild?.firstElementChild as HTMLElement | null;
+    if (card && card.offsetWidth > 0) {
+      w = card.offsetWidth;
+      h = card.offsetHeight;
+      el.dataset.bw = String(w);
+      el.dataset.bh = String(h);
+      el.dataset.measuredKind = kind;
+    }
+  }
+  if (measuredKind !== kind || !(w > 0) || !(h > 0)) {
+    const fallback = fallbackCardSize(kind);
+    w = fallback.w;
+    h = fallback.h;
+  }
+  const pad = 1.15;
+  return { halfW: (w * scale * pad) / 2, halfH: (h * scale * pad) / 2 };
+}
+
+/**
+ * Projects every card from one pass. Fully off-screen cards are hidden and
+ * skipped, matching drei `<Html center distanceFactor zIndexRange>` for the rest.
+ */
+function placeCards(
+  host: HTMLElement,
+  camera: THREE.PerspectiveCamera,
+  width: number,
+  height: number,
+) {
+  if (width <= 0 || height <= 0) return;
+  camera.updateMatrixWorld();
+  const camPos = _camPos.setFromMatrixPosition(camera.matrixWorld);
+  camera.getWorldDirection(_camDir);
+  const widthHalf = width / 2;
+  const heightHalf = height / 2;
+  const tanHalf = Math.tan((camera.fov * Math.PI) / 180 / 2);
+  const depthSpan = Math.max(camera.far - camera.near, 0.0001);
+  const zSlope = (CARD_Z_RANGE[1] - CARD_Z_RANGE[0]) / depthSpan;
+  const zIntercept = CARD_Z_RANGE[1] - zSlope * camera.far;
+
+  const nodes = host.children;
+  for (let i = 0; i < nodes.length; i++) {
+    const el = nodes[i] as HTMLElement;
+    const wx = Number(el.dataset.x);
+    const wy = Number(el.dataset.y);
+    const wz = Number(el.dataset.z);
+    const distanceFactor = Number(el.dataset.distanceFactor);
+    if (!Number.isFinite(wx) || !Number.isFinite(distanceFactor)) continue;
+
+    _world.set(wx, wy, wz);
+    const dist = Math.max(_world.distanceTo(camPos), 0.001);
+    _delta.copy(_world).sub(camPos);
+    const behind = _delta.angleTo(_camDir) > Math.PI / 2;
+
+    _projected.copy(_world).project(camera);
+    const sx = _projected.x * widthHalf + widthHalf;
+    const sy = -_projected.y * heightHalf + heightHalf;
+    const scale = distanceFactor / (2 * tanHalf * dist);
+    const margin = cardMargin(el, el.dataset.kind ?? "person", scale);
+    const offscreen =
+      sx < -margin.halfW ||
+      sy < -margin.halfH ||
+      sx > width + margin.halfW ||
+      sy > height + margin.halfH;
+    const hidden = behind || offscreen;
+    const prev = _cardStamps.get(el);
+
+    if (hidden) {
+      if (!prev?.hidden) {
+        el.style.display = "none";
+        _cardStamps.set(el, { sx, sy, scale, z: prev?.z ?? 0, hidden: true });
+      }
+      continue;
+    }
+
+    const z = Math.round(zSlope * dist + zIntercept);
+    const moved =
+      !prev ||
+      prev.hidden ||
+      Math.abs(prev.sx - sx) > PLACE_EPS ||
+      Math.abs(prev.sy - sy) > PLACE_EPS ||
+      Math.abs(prev.scale - scale) > PLACE_EPS ||
+      prev.z !== z;
+    if (!moved) continue;
+
+    if (prev?.hidden) el.style.display = "";
+    el.style.transform = `translate3d(${sx}px,${sy}px,0) scale(${scale})`;
+    el.style.zIndex = String(z);
+    _cardStamps.set(el, { sx, sy, scale, z, hidden: false });
+  }
+}
+
 /** Frames the tree on mount and exposes a reset callback to the parent. */
 function CameraRig({
   bounds,
@@ -99,16 +356,17 @@ function CameraRig({
 }: {
   bounds: Layout3DResult["bounds"];
   positions: Map<string, Vec3>;
-  orbitControlsRef: React.MutableRefObject<OrbitControlsImpl | null>;
-  viewControlsRef?: React.MutableRefObject<FamilyTree3DControls | null>;
+  orbitControlsRef: MutableRefObject<OrbitControlsImpl | null>;
+  viewControlsRef?: MutableRefObject<FamilyTree3DControls | null>;
   minDistance: number;
   maxDistance: number;
   onReady: () => void;
 }) {
-  const camera = useThree((state) => state.camera);
+  const get = useThree((state) => state.get);
   const invalidate = useThree((state) => state.invalidate);
 
   useLayoutEffect(() => {
+    const camera = get().camera;
     const target = new THREE.Vector3(0, 0, 0);
 
     if (camera instanceof THREE.PerspectiveCamera) {
@@ -183,7 +441,7 @@ function CameraRig({
     }
   }, [
     bounds,
-    camera,
+    get,
     invalidate,
     maxDistance,
     minDistance,
@@ -192,6 +450,35 @@ function CameraRig({
     positions,
     viewControlsRef,
   ]);
+
+  return null;
+}
+
+function CardPositioner({
+  hostRef,
+  cameraRef,
+  sizeRef,
+}: {
+  hostRef: RefObject<HTMLDivElement | null>;
+  cameraRef: MutableRefObject<THREE.Camera | null>;
+  sizeRef: MutableRefObject<{ width: number; height: number }>;
+}) {
+  const get = useThree((state) => state.get);
+
+  useLayoutEffect(() => {
+    const { camera, size } = get();
+    cameraRef.current = camera;
+    sizeRef.current = size;
+  }, [cameraRef, get, sizeRef]);
+
+  useFrame(() => {
+    const host = hostRef.current;
+    const { camera: liveCamera, size: liveSize } = get();
+    cameraRef.current = liveCamera;
+    sizeRef.current = liveSize;
+    if (!host || !(liveCamera instanceof THREE.PerspectiveCamera)) return;
+    placeCards(host, liveCamera, liveSize.width, liveSize.height);
+  });
 
   return null;
 }
@@ -224,14 +511,8 @@ function GenerationDisc({ plane }: { plane: GenerationPlane }) {
   );
 }
 
-/**
- * A billboarded person card rendered as DOM via drei's `<Html>`. It mirrors the
- * 2D `FamilyMemberNode`: a full card with avatar + name + lifespan, or — when
- * "Show names only" is on — a compact single-line name card.
- */
-function PersonCard({
+const PersonCard = memo(function PersonCard({
   id,
-  position,
   colorByFamily,
   greyed,
   selected,
@@ -244,18 +525,7 @@ function PersonCard({
   onSelect,
   onHover,
   onOpenContextMenu,
-}: {
-  id: string;
-  position: Vec3;
-  colorByFamily: boolean;
-  greyed: boolean;
-  selected: boolean;
-  dimmed: boolean;
-  emphasized: boolean;
-  pathHighlighted: boolean;
-  focusHighlighted: boolean;
-  hoverKind: "primary" | "related" | null;
-  showNamesOnly: boolean;
+}: PersonVisual & {
   onSelect: (id: string) => void;
   onHover: (id: string | null) => void;
   onOpenContextMenu: (target: NodeContextMenuTarget) => void;
@@ -274,9 +544,9 @@ function PersonCard({
     ? hoverHighlight?.border ?? "#b8956a"
     : hoverHighlight
       ? hoverHighlight.border
-    : colorByFamily
-      ? branch.border
-      : NEUTRAL_BORDER;
+      : colorByFamily
+        ? branch.border
+        : NEUTRAL_BORDER;
   const textColor = hoverHighlight
     ? hoverHighlight.text
     : colorByFamily
@@ -299,13 +569,13 @@ function PersonCard({
     ? `0 0 0 2px ${branch.stroke}, 0 6px 18px rgba(120, 80, 40, 0.35)`
     : pathHighlighted
       ? "0 0 0 2px rgba(72,160,102,0.65), 0 6px 16px rgba(40,120,70,0.24)"
-    : focusHighlighted
-      ? "0 0 0 2px rgba(200,95,95,0.65), 0 6px 16px rgba(130,45,45,0.24)"
-    : emphasized
-      ? "0 0 0 2px rgba(90,148,208,0.55), 0 6px 16px rgba(45,95,160,0.25)"
-      : "0 3px 10px rgba(60, 52, 40, 0.18)";
+      : focusHighlighted
+        ? "0 0 0 2px rgba(200,95,95,0.65), 0 6px 16px rgba(130,45,45,0.24)"
+        : emphasized
+          ? "0 0 0 2px rgba(90,148,208,0.55), 0 6px 16px rgba(45,95,160,0.25)"
+          : "0 3px 10px rgba(60, 52, 40, 0.18)";
 
-  const sharedWrapperStyle: React.CSSProperties = {
+  const sharedWrapperStyle: CSSProperties = {
     pointerEvents: "auto",
     cursor: "pointer",
     opacity: wrapperOpacity,
@@ -315,13 +585,13 @@ function PersonCard({
   };
 
   const interactionProps = {
-    onClick: (event: React.MouseEvent) => {
+    onClick: (event: ReactMouseEvent) => {
       event.stopPropagation();
       onSelect(id);
     },
     onPointerEnter: () => onHover(id),
     onPointerLeave: () => onHover(null),
-    onContextMenu: (event: React.MouseEvent) => {
+    onContextMenu: (event: ReactMouseEvent) => {
       event.preventDefault();
       event.stopPropagation();
       onOpenContextMenu({
@@ -342,49 +612,41 @@ function PersonCard({
         : `color-mix(in srgb, ${branch.background} 45%, #fffef9)`
       : hoverHighlight
         ? hoverHighlight.background
-      : NEUTRAL_BG;
+        : NEUTRAL_BG;
     return (
-      <Html
-        position={position}
-        center
-        distanceFactor={125}
-        zIndexRange={CARD_Z_RANGE}
-        style={{ pointerEvents: "none" }}
+      <div
+        {...interactionProps}
+        style={{
+          ...sharedWrapperStyle,
+          width: 240,
+          height: 46,
+          borderRadius: 8,
+          border: `1.5px solid ${borderColor}`,
+          background: compactBg,
+          boxShadow: ring,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "0 8px",
+        }}
       >
-        <div
-          {...interactionProps}
+        <span
           style={{
-            ...sharedWrapperStyle,
-            width: 240,
-            height: 46,
-            borderRadius: 8,
-            border: `1.5px solid ${borderColor}`,
-            background: compactBg,
-            boxShadow: ring,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: "0 8px",
+            fontFamily: "var(--font-playfair), Georgia, serif",
+            fontSize: 17,
+            fontWeight: 500,
+            lineHeight: 1,
+            color: textColor,
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            width: "100%",
+            textAlign: "center",
           }}
         >
-          <span
-            style={{
-              fontFamily: "var(--font-playfair), Georgia, serif",
-              fontSize: 17,
-              fontWeight: 500,
-              lineHeight: 1,
-              color: textColor,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              width: "100%",
-              textAlign: "center",
-            }}
-          >
-            {cardLabel}
-          </span>
-        </div>
-      </Html>
+          {cardLabel}
+        </span>
+      </div>
     );
   }
 
@@ -394,347 +656,497 @@ function PersonCard({
       : `color-mix(in srgb, ${branch.background} 45%, #fffef9)`
     : hoverHighlight
       ? hoverHighlight.background
-    : NEUTRAL_BG;
+      : NEUTRAL_BG;
   const avatarBg = colorByFamily
     ? `linear-gradient(180deg, ${branch.background}, #f0e8da)`
     : "linear-gradient(180deg, #faf6ef, #f0e8da)";
 
   return (
-    <Html
-      position={position}
-      center
-      distanceFactor={120}
-      zIndexRange={CARD_Z_RANGE}
-      style={{ pointerEvents: "none" }}
+    <div
+      {...interactionProps}
+      style={{
+        ...sharedWrapperStyle,
+        width: 200,
+        borderRadius: 14,
+        border: `2px solid ${borderColor}`,
+        background: cardBg,
+        boxShadow: ring,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        padding: "12px 16px",
+      }}
     >
       <div
-        {...interactionProps}
         style={{
-          ...sharedWrapperStyle,
-          width: 200,
-          borderRadius: 14,
-          border: `2px solid ${borderColor}`,
-          background: cardBg,
-          boxShadow: ring,
           display: "flex",
-          flexDirection: "column",
+          height: 56,
+          width: 56,
+          flexShrink: 0,
           alignItems: "center",
-          padding: "12px 16px",
+          justifyContent: "center",
+          borderRadius: "9999px",
+          border: `1px solid ${borderColor}`,
+          background: person.avatarUrl ? undefined : avatarBg,
+          overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            height: 56,
-            width: 56,
-            flexShrink: 0,
-            alignItems: "center",
-            justifyContent: "center",
-            borderRadius: "9999px",
-            border: `1px solid ${borderColor}`,
-            background: person.avatarUrl ? undefined : avatarBg,
-            overflow: "hidden",
-          }}
-        >
-          <ProfileAvatar
-            gender={person.gender}
-            src={person.avatarUrl || undefined}
-            alt={person.name}
-            style={
-              person.avatarUrl
-                ? { height: "100%", width: "100%" }
-                : { height: 32, width: 32, color: avatarColor }
-            }
-          />
-        </div>
-        <div
-          style={{
-            marginTop: 8,
-            display: "flex",
-            height: 40,
-            width: "100%",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          <p
-            style={{
-              margin: 0,
-              display: "-webkit-box",
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: "vertical",
-              overflow: "hidden",
-              width: "100%",
-              textAlign: "center",
-              fontFamily: "var(--font-playfair), Georgia, serif",
-              fontSize: 16,
-              fontWeight: 500,
-              lineHeight: 1.15,
-              color: textColor,
-              wordBreak: "break-word",
-            }}
-          >
-            {cardLabel}
-          </p>
-        </div>
+        <ProfileAvatar
+          gender={person.gender}
+          src={person.avatarUrl || undefined}
+          alt={person.name}
+          style={
+            person.avatarUrl
+              ? { height: "100%", width: "100%" }
+              : { height: 32, width: 32, color: avatarColor }
+          }
+        />
+      </div>
+      <div
+        style={{
+          marginTop: 8,
+          display: "flex",
+          height: 40,
+          width: "100%",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
         <p
           style={{
-            margin: "4px 0 0",
-            flexShrink: 0,
+            margin: 0,
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            width: "100%",
             textAlign: "center",
-            fontSize: 12,
-            letterSpacing: "0.03em",
-            color: "#8b7d6b",
-            fontFamily: "var(--font-inter), system-ui, sans-serif",
+            fontFamily: "var(--font-playfair), Georgia, serif",
+            fontSize: 16,
+            fontWeight: 500,
+            lineHeight: 1.15,
+            color: textColor,
+            wordBreak: "break-word",
           }}
         >
-          {lifespan}
+          {cardLabel}
         </p>
       </div>
-    </Html>
+      <p
+        style={{
+          margin: "4px 0 0",
+          flexShrink: 0,
+          textAlign: "center",
+          fontSize: 12,
+          letterSpacing: "0.03em",
+          color: "#8b7d6b",
+          fontFamily: "var(--font-inter), system-ui, sans-serif",
+        }}
+      >
+        {lifespan}
+      </p>
+    </div>
   );
-}
+});
 
-function unionMarriageTooltip(marriageYear: number | null, divorced: boolean): string | undefined {
-  if (!marriageYear) return undefined;
-  return `Marié(e) en ${marriageYear}${divorced ? " (divorcé(e))" : ""}`;
-}
+const YearLabel = memo(function YearLabel({
+  year,
+  opacity,
+  title,
+}: {
+  year: number;
+  opacity: number;
+  title?: string;
+}) {
+  return (
+    <span
+      title={title}
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: "var(--font-inter), system-ui, sans-serif",
+        fontSize: 13,
+        fontWeight: 600,
+        fontVariantNumeric: "tabular-nums",
+        lineHeight: 1,
+        color: "#ffffff",
+        textShadow: "0 0 3px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.45)",
+        whiteSpace: "nowrap",
+        opacity,
+      }}
+    >
+      {year}
+    </span>
+  );
+});
 
-/** Marriage anchor in 3D — sphere with optional marriage year centered on it. */
-function UnionAnchor({
-  unionId,
-  position,
-  colorByFamily,
-  showNamesOnly,
-  active,
-  pathActive,
-  focusActive,
-  familyActive,
-  dimmed,
-  greyed,
+function CardAnchor({
+  card,
+  onSelect,
   onHover,
-  onHoverEnd,
   onOpenContextMenu,
 }: {
-  unionId: string;
-  position: Vec3;
-  colorByFamily: boolean;
-  showNamesOnly: boolean;
-  active: boolean;
-  pathActive: boolean;
-  focusActive: boolean;
-  familyActive: boolean;
-  dimmed: boolean;
-  greyed: boolean;
-  onHover: (unionId: string) => void;
-  onHoverEnd: (unionId: string) => void;
-  onOpenContextMenu: (
-    unionId: string,
-    event: { stopPropagation: () => void; nativeEvent: MouseEvent },
-  ) => void;
+  card: ScreenCard;
+  onSelect: (id: string) => void;
+  onHover: (id: string | null) => void;
+  onOpenContextMenu: (target: NodeContextMenuTarget) => void;
 }) {
-  const union = unions[unionId];
-  const marriageYear = union?.marriage?.year ?? null;
-  const divorced = union?.divorce !== null;
-  const showYear = !showNamesOnly && marriageYear != null;
-  const familyName =
-    union?.childIds.map((id) => individuals[id]?.familyName).find(Boolean) ?? "UNKNOWN";
-  const color = colorByFamily ? getFamilyColor(familyName).stroke : NEUTRAL_STROKE;
-  const sphereColor = pathActive
-    ? PATH_STROKE
-    : focusActive
-      ? FOCUS_STROKE
-      : familyActive
-        ? "#4a8ac8"
-        : greyed
-          ? GREY_STROKE
-          : color;
-
+  const kind = card.kind === "year" ? "year" : card.visual.showNamesOnly ? "name" : "person";
   return (
-    <group position={position}>
-      <mesh
-        onPointerOver={(event) => {
-          event.stopPropagation();
-          onHover(unionId);
-        }}
-        onPointerOut={(event) => {
-          event.stopPropagation();
-          onHoverEnd(unionId);
-        }}
-        onContextMenu={(event) => onOpenContextMenu(unionId, event)}
-      >
-        <sphereGeometry args={[active ? 3 : 2.2, 16, 16]} />
-        <meshStandardMaterial
-          color={sphereColor}
-          transparent
-          opacity={dimmed ? 0.2 : greyed ? 0.35 : 0.9}
-        />
-      </mesh>
-      {showYear ? (
-        <Html
-          position={[0, 0, 0.1]}
-          center
-          distanceFactor={active ? 34 : 38}
-          zIndexRange={CARD_Z_RANGE}
-          style={{ pointerEvents: "none" }}
-        >
-          <span
-            title={unionMarriageTooltip(marriageYear, divorced)}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontFamily: "var(--font-inter), system-ui, sans-serif",
-              fontSize: 13,
-              fontWeight: 600,
-              fontVariantNumeric: "tabular-nums",
-              lineHeight: 1,
-              color: "#ffffff",
-              textShadow: "0 0 3px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.45)",
-              whiteSpace: "nowrap",
-              opacity: dimmed ? 0.35 : greyed ? 0.55 : 1,
-            }}
-          >
-            {marriageYear}
-          </span>
-        </Html>
-      ) : null}
-    </group>
+    <div
+      data-kind={kind}
+      data-x={card.x}
+      data-y={card.y}
+      data-z={card.z}
+      data-distance-factor={card.distanceFactor}
+      style={ANCHOR_STYLE}
+    >
+      <div style={CENTER_STYLE}>
+        {card.kind === "year" ? (
+          <YearLabel year={card.year} opacity={card.opacity} title={card.title} />
+        ) : (
+          <PersonCard
+            {...card.visual}
+            onSelect={onSelect}
+            onHover={onHover}
+            onOpenContextMenu={onOpenContextMenu}
+          />
+        )}
+      </div>
+    </div>
   );
 }
+
+function CardOverlay({
+  hostRef,
+  cards,
+  cameraRef,
+  sizeRef,
+  onSelect,
+  onHover,
+  onOpenContextMenu,
+}: {
+  hostRef: RefObject<HTMLDivElement | null>;
+  cards: ScreenCard[];
+  cameraRef: MutableRefObject<THREE.Camera | null>;
+  sizeRef: MutableRefObject<{ width: number; height: number }>;
+  onSelect: (id: string) => void;
+  onHover: (id: string | null) => void;
+  onOpenContextMenu: (target: NodeContextMenuTarget) => void;
+}) {
+  useLayoutEffect(() => {
+    const host = hostRef.current;
+    const camera = cameraRef.current;
+    if (!host || !(camera instanceof THREE.PerspectiveCamera)) return;
+    placeCards(host, camera, sizeRef.current.width, sizeRef.current.height);
+  });
+
+  return (
+    <div ref={hostRef} style={CARD_HOST_STYLE}>
+      {cards.map((card) => (
+        <CardAnchor
+          key={card.key}
+          card={card}
+          onSelect={onSelect}
+          onHover={onHover}
+          onOpenContextMenu={onOpenContextMenu}
+        />
+      ))}
+    </div>
+  );
+}
+
+function writeLineColors(segments: LineSegment[], colors: Float32Array) {
+  let offset = 0;
+  for (const segment of segments) {
+    _lineColor.set(segment.color);
+    const { r, g, b } = _lineColor;
+    colors[offset++] = r;
+    colors[offset++] = g;
+    colors[offset++] = b;
+    colors[offset++] = segment.opacity;
+    colors[offset++] = r;
+    colors[offset++] = g;
+    colors[offset++] = b;
+    colors[offset++] = segment.opacity;
+  }
+}
+
+/** Fat lines grouped by width. Hover rewrites colors; positions stay while membership does. */
+function LineBucket({
+  lineWidth,
+  segments,
+  resolution,
+}: {
+  lineWidth: number;
+  segments: LineSegment[];
+  resolution: readonly [number, number];
+}) {
+  const groupRef = useRef<THREE.Group>(null);
+  const lineRef = useRef<LineSegments2 | null>(null);
+
+  useLayoutEffect(() => {
+    const group = groupRef.current;
+    if (!group) return;
+    const material = new LineMaterial({
+      color: 0xffffff,
+      vertexColors: true,
+      linewidth: lineWidth,
+      transparent: true,
+      opacity: 1,
+      depthTest: true,
+      depthWrite: true,
+    });
+    material.defines.USE_LINE_COLOR_ALPHA = "1";
+    const mesh = new LineSegments2(new LineSegmentsGeometry(), material);
+    mesh.visible = false;
+    mesh.frustumCulled = true;
+    mesh.userData.membership = "";
+    group.add(mesh);
+    lineRef.current = mesh;
+    return () => {
+      group.remove(mesh);
+      mesh.geometry.dispose();
+      material.dispose();
+      lineRef.current = null;
+    };
+  }, [lineWidth]);
+
+  useLayoutEffect(() => {
+    const line = lineRef.current;
+    if (!line) return;
+    line.material.resolution.set(resolution[0], resolution[1]);
+    const bucket = segments.filter((segment) => segment.lineWidth === lineWidth);
+    bucket.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    if (bucket.length === 0) {
+      line.visible = false;
+      line.userData.membership = "";
+      return;
+    }
+
+    const colors = new Float32Array(bucket.length * 8);
+    writeLineColors(bucket, colors);
+    const membership = bucket.map((segment) => segment.id).join("\n");
+    const colorAttr = line.geometry.getAttribute("instanceColorStart");
+    const sameMembers =
+      line.userData.membership === membership &&
+      colorAttr !== undefined &&
+      colorAttr.array.length === colors.length;
+
+    if (sameMembers && "data" in colorAttr) {
+      colorAttr.array.set(colors);
+      colorAttr.data.needsUpdate = true;
+    } else {
+      const positions = new Float32Array(bucket.length * 6);
+      let positionOffset = 0;
+      for (const segment of bucket) {
+        positions[positionOffset++] = segment.ax;
+        positions[positionOffset++] = segment.ay;
+        positions[positionOffset++] = segment.az;
+        positions[positionOffset++] = segment.bx;
+        positions[positionOffset++] = segment.by;
+        positions[positionOffset++] = segment.bz;
+      }
+      const next = new LineSegmentsGeometry();
+      next.setPositions(positions);
+      next.setColors(colors, 4);
+      const previous = line.geometry;
+      line.geometry = next;
+      previous.dispose();
+      line.computeLineDistances();
+      line.userData.membership = membership;
+    }
+    line.visible = true;
+  }, [lineWidth, resolution, segments]);
+
+  return <group ref={groupRef} />;
+}
+
+const TreeLines = memo(function TreeLines({
+  segments,
+}: {
+  segments: LineSegment[];
+}) {
+  const width = useThree((state) => state.size.width);
+  const height = useThree((state) => state.size.height);
+  const resolution = useMemo(() => [width, height] as const, [width, height]);
+  return (
+    <group>
+      {LINE_WIDTHS.map((lineWidth) => (
+        <LineBucket
+          key={lineWidth}
+          lineWidth={lineWidth}
+          segments={segments}
+          resolution={resolution}
+        />
+      ))}
+    </group>
+  );
+});
+
+function UnionBucket({
+  opacity,
+  items,
+  capacity,
+  geometry,
+  onHover,
+  onHoverEnd,
+  onContextMenu,
+}: {
+  opacity: number;
+  items: UnionDraw[];
+  capacity: number;
+  geometry: THREE.SphereGeometry;
+  onHover: (id: string) => void;
+  onHoverEnd: () => void;
+  onContextMenu: (unionId: string, event: ThreeEvent<MouseEvent>) => void;
+}) {
+  const meshRef = useRef<THREE.InstancedMesh>(null);
+  const idsRef = useRef<string[]>([]);
+  const material = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        color: "#ffffff",
+        transparent: true,
+        opacity,
+        roughness: 1,
+        metalness: 0,
+        depthTest: true,
+        depthWrite: true,
+      }),
+    [opacity],
+  );
+
+  useLayoutEffect(() => {
+    const mesh = meshRef.current;
+    if (!mesh) return;
+    const ids: string[] = [];
+    for (const item of items) {
+      if (item.opacity !== opacity) continue;
+      _dummy.position.set(item.x, item.y, item.z);
+      _dummy.rotation.set(0, 0, 0);
+      _dummy.scale.setScalar(item.radius);
+      _dummy.updateMatrix();
+      mesh.setMatrixAt(ids.length, _dummy.matrix);
+      _instanceColor.set(item.color);
+      mesh.setColorAt(ids.length, _instanceColor);
+      ids.push(item.id);
+    }
+    mesh.count = ids.length;
+    mesh.visible = ids.length > 0;
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    if (ids.length > 0) mesh.computeBoundingSphere();
+    idsRef.current = ids;
+  }, [capacity, items, opacity]);
+
+  useLayoutEffect(() => {
+    return () => {
+      material.dispose();
+    };
+  }, [material]);
+
+  const hover = (event: ThreeEvent<PointerEvent>) => {
+    event.stopPropagation();
+    const id = idsRef.current[event.instanceId ?? -1];
+    if (id) onHover(id);
+  };
+
+  return (
+    <instancedMesh
+      ref={meshRef}
+      args={[geometry, material, capacity]}
+      dispose={null}
+      frustumCulled
+      onPointerOver={hover}
+      onPointerMove={hover}
+      onPointerOut={(event) => {
+        event.stopPropagation();
+        onHoverEnd();
+      }}
+      onContextMenu={(event) => {
+        event.stopPropagation();
+        event.nativeEvent.preventDefault();
+        const id = idsRef.current[event.instanceId ?? -1];
+        if (id) onContextMenu(id, event);
+      }}
+    />
+  );
+}
+
+const UnionMarkers = memo(function UnionMarkers({
+  items,
+  onHover,
+  onHoverEnd,
+  onContextMenu,
+}: {
+  items: UnionDraw[];
+  onHover: (id: string) => void;
+  onHoverEnd: () => void;
+  onContextMenu: (unionId: string, event: ThreeEvent<MouseEvent>) => void;
+}) {
+  const geometry = useMemo(() => new THREE.SphereGeometry(1, 16, 16), []);
+  const [capacity, setCapacity] = useState(() => Math.max(items.length, 1));
+  if (items.length > capacity) setCapacity(items.length);
+
+  useLayoutEffect(() => {
+    return () => {
+      geometry.dispose();
+    };
+  }, [geometry]);
+
+  return (
+    <group>
+      {UNION_OPACITIES.map((opacity) => (
+        <UnionBucket
+          key={opacity}
+          opacity={opacity}
+          items={items}
+          capacity={capacity}
+          geometry={geometry}
+          onHover={onHover}
+          onHoverEnd={onHoverEnd}
+          onContextMenu={onContextMenu}
+        />
+      ))}
+    </group>
+  );
+});
 
 function SceneContent({
   layout,
-  selectedId,
-  onSelectPerson,
-  colorByFamily,
-  greyDeceased,
-  showNamesOnly,
-  visibleFamilyNames,
-  focusHighlightNodeIds,
-  pathNodeIds,
-  pathEdgeIds,
-  aliveAtYear,
-  onOpenNodeContextMenu,
+  positions,
+  segments,
+  unionItems,
+  anchorHostRef,
+  cameraRef,
+  sizeRef,
+  hoveredUnion,
+  onHoverUnion,
+  onHoverUnionEnd,
+  onOpenUnionContext,
   viewControlsRef,
+  onCameraReady,
 }: {
   layout: Layout3DResult;
-  selectedId: string | null;
-  onSelectPerson: (id: string) => void;
-  colorByFamily: boolean;
-  greyDeceased: boolean;
-  showNamesOnly: boolean;
-  visibleFamilyNames: Set<string>;
-  focusHighlightNodeIds: Set<string> | null;
-  pathNodeIds: Set<string> | null;
-  pathEdgeIds: Set<string> | null;
-  aliveAtYear: number | null;
-  onOpenNodeContextMenu: (target: NodeContextMenuTarget) => void;
-  viewControlsRef?: React.MutableRefObject<FamilyTree3DControls | null>;
+  positions: Map<string, Vec3>;
+  segments: LineSegment[];
+  unionItems: UnionDraw[];
+  anchorHostRef: RefObject<HTMLDivElement | null>;
+  cameraRef: MutableRefObject<THREE.Camera | null>;
+  sizeRef: MutableRefObject<{ width: number; height: number }>;
+  hoveredUnion: boolean;
+  onHoverUnion: (id: string) => void;
+  onHoverUnionEnd: () => void;
+  onOpenUnionContext: (unionId: string, event: ThreeEvent<MouseEvent>) => void;
+  viewControlsRef?: MutableRefObject<FamilyTree3DControls | null>;
+  onCameraReady: () => void;
 }) {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [hoveredUnionId, setHoveredUnionId] = useState<string | null>(null);
-  const [cameraReady, setCameraReady] = useState(false);
-  const markCameraReady = useCallback(() => setCameraReady(true), []);
-  useCursor(hoveredUnionId !== null, "pointer", "auto");
+  useCursor(hoveredUnion, "pointer", "auto");
   const minDistance = 20;
   const maxDistance = maxCameraDistance(layout.bounds);
-
-  const positions = useMemo(() => {
-    const map = new Map<string, Vec3>();
-    for (const node of layout.nodes) map.set(node.id, [node.x, node.y, node.z]);
-    return map;
-  }, [layout]);
-
-  const isPersonVisibleByBranch = useCallback(
-    (id: string) => {
-      const person = individuals[id];
-      return !person || visibleFamilyNames.has(person.familyName);
-    },
-    [visibleFamilyNames],
-  );
-
-  const isPersonVisibleByYear = useCallback(
-    (id: string) => {
-      if (aliveAtYear === null) return true;
-      const person = individuals[id];
-      return !person || isBornByYear(person.birth.year, aliveAtYear);
-    },
-    [aliveAtYear],
-  );
-
-  const visibleLinks = useMemo(
-    () =>
-      layout.links.filter(
-        (link) =>
-          visibleFamilyNames.has(link.familyName) &&
-          isPersonVisibleByBranch(link.sourceId) &&
-          isPersonVisibleByBranch(link.targetId) &&
-          isPersonVisibleByYear(link.sourceId) &&
-          isPersonVisibleByYear(link.targetId),
-      ),
-    [isPersonVisibleByBranch, isPersonVisibleByYear, layout.links, visibleFamilyNames],
-  );
-
-  const visibleUnionIds = useMemo(() => {
-    const ids = new Set<string>();
-    for (const link of visibleLinks) {
-      if (unions[link.sourceId]) ids.add(link.sourceId);
-      if (unions[link.targetId]) ids.add(link.targetId);
-    }
-    return ids;
-  }, [visibleLinks]);
-
-  const isPersonDeceasedForView = (id: string) => {
-    const person = individuals[id];
-    if (!person) return false;
-    return aliveAtYear === null
-      ? isDeceased(person.birth.year, person.death?.year ?? null)
-      : isDeceasedAsOfYear(person.birth.year, person.death?.year ?? null, aliveAtYear);
-  };
-
-  /** True when the link connects to a deceased person (for "Grey out deceased"). */
-  const linkTouchesDeceased = (sourceId: string, targetId: string) =>
-    [sourceId, targetId].some(isPersonDeceasedForView);
-
-  /** True when a visible partner or child attached to the union is deceased. */
-  const unionTouchesDeceased = (unionId: string) => {
-    const union = unions[unionId];
-    if (!union) return false;
-    return [...union.partnerIds, ...union.childIds].some(
-      (id) =>
-        visibleFamilyNames.has(individuals[id]?.familyName ?? "") &&
-        isPersonVisibleByYear(id) &&
-        isPersonDeceasedForView(id),
-    );
-  };
-
-  // Highlight the family of whichever node is hovered, or the selected person
-  // when nothing is hovered — same idea as the 2D hover behaviour.
-  const familyNodeHighlight = useMemo(() => {
-    const focusId = hoveredId ?? selectedId;
-    if (!focusId || !individuals[focusId]) return null;
-    return getFamilyHighlight(focusId);
-  }, [hoveredId, selectedId]);
-
-  const linkIsPathHighlighted = (link: Layout3DLink) =>
-    pathEdgeIds?.has(link.edgeId) ?? false;
-
-  const openUnionContextMenu = (
-    nodeId: string,
-    event: { stopPropagation: () => void; nativeEvent: MouseEvent },
-  ) => {
-    event.stopPropagation();
-    event.nativeEvent.preventDefault();
-    onOpenNodeContextMenu({
-      nodeId,
-      kind: "union",
-      label: unionSearchIndex.find((union) => union.id === nodeId)?.label ?? "Union",
-      x: event.nativeEvent.clientX,
-      y: event.nativeEvent.clientY,
-    });
-  };
 
   return (
     <>
@@ -746,128 +1158,15 @@ function SceneContent({
         <GenerationDisc key={plane.generation} plane={plane} />
       ))}
 
-      {visibleLinks.map((link) => {
-        const from = positions.get(link.sourceId);
-        const to = positions.get(link.targetId);
-        if (!from || !to) return null;
-        const pathActive = linkIsPathHighlighted(link);
-        const familyActive = Boolean(
-          familyNodeHighlight?.nodeIds.has(link.sourceId) &&
-            familyNodeHighlight?.nodeIds.has(link.targetId),
-        );
-        const active = pathActive || familyActive;
-        const dimmed =
-          (pathEdgeIds !== null && !pathActive) ||
-          (familyNodeHighlight !== null && !familyActive && !pathActive);
-        const greyed =
-          greyDeceased &&
-          !pathActive &&
-          !familyActive &&
-          !dimmed &&
-          linkTouchesDeceased(link.sourceId, link.targetId);
-        const color = pathActive
-          ? PATH_STROKE
-          : familyActive
-            ? "#4a8ac8"
-          : greyed
-            ? GREY_STROKE
-            : colorByFamily
-              ? getFamilyColor(link.familyName).stroke
-              : NEUTRAL_STROKE;
-        return (
-          <Line
-            key={link.edgeId}
-            points={[from, to]}
-            color={color}
-            lineWidth={pathActive ? 3 : familyActive ? 2.6 : 1.2}
-            transparent
-            opacity={dimmed ? 0.12 : active ? 0.95 : greyed ? 0.22 : 0.5}
-            dashed={false}
-          />
-        );
-      })}
+      <TreeLines segments={segments} />
+      <UnionMarkers
+        items={unionItems}
+        onHover={onHoverUnion}
+        onHoverEnd={onHoverUnionEnd}
+        onContextMenu={onOpenUnionContext}
+      />
 
-      {layout.nodes.map((node) => {
-        if (node.kind !== "union") return null;
-        if (!visibleUnionIds.has(node.id)) return null;
-        const pathActive = pathNodeIds?.has(node.id) ?? false;
-        const focusActive = focusHighlightNodeIds?.has(node.id) ?? false;
-        const familyActive = familyNodeHighlight?.nodeIds.has(node.id) ?? false;
-        const active = pathActive || focusActive || familyActive;
-        const dimmed =
-          (pathNodeIds !== null && !pathActive) ||
-          (familyNodeHighlight !== null && !familyActive && !pathActive && !focusActive);
-        const greyed =
-          greyDeceased &&
-          !pathActive &&
-          !focusActive &&
-          !familyActive &&
-          !dimmed &&
-          unionTouchesDeceased(node.id);
-        return (
-          <UnionAnchor
-            key={node.id}
-            unionId={node.id}
-            position={[node.x, node.y, node.z]}
-            colorByFamily={colorByFamily}
-            showNamesOnly={showNamesOnly}
-            active={active}
-            pathActive={pathActive}
-            focusActive={focusActive}
-            familyActive={familyActive}
-            dimmed={dimmed}
-            greyed={greyed}
-            onHover={(unionId) => setHoveredUnionId(unionId)}
-            onHoverEnd={(unionId) =>
-              setHoveredUnionId((current) => (current === unionId ? null : current))
-            }
-            onOpenContextMenu={openUnionContextMenu}
-          />
-        );
-      })}
-
-      {cameraReady
-        ? layout.nodes.map((node) => {
-            if (node.kind !== "person") return null;
-            const person = individuals[node.id];
-            if (!person) return null;
-            if (!visibleFamilyNames.has(person.familyName)) return null;
-            if (!isPersonVisibleByYear(node.id)) return null;
-            const pathActive = pathNodeIds?.has(node.id) ?? false;
-            const focusActive = focusHighlightNodeIds?.has(node.id) ?? false;
-            const familyActive = familyNodeHighlight?.nodeIds.has(node.id) ?? false;
-            const hoverKind =
-              hoveredId === node.id
-                ? "primary"
-                : familyNodeHighlight?.nodeIds.has(node.id)
-                  ? "related"
-                  : null;
-            const active = pathActive || focusActive || familyActive;
-            const dimmed =
-              (pathNodeIds !== null && !pathActive) ||
-              (familyNodeHighlight !== null && !familyActive && !pathActive && !focusActive);
-            return (
-              <PersonCard
-                key={node.id}
-                id={node.id}
-                position={[node.x, node.y, node.z]}
-                colorByFamily={colorByFamily}
-                greyed={greyDeceased && isPersonDeceasedForView(node.id)}
-                selected={selectedId === node.id}
-                dimmed={dimmed}
-                emphasized={active && selectedId !== node.id}
-                pathHighlighted={pathActive}
-                focusHighlighted={focusActive}
-                hoverKind={hoverKind}
-                showNamesOnly={showNamesOnly}
-                onSelect={onSelectPerson}
-                onHover={setHoveredId}
-                onOpenContextMenu={onOpenNodeContextMenu}
-              />
-            );
-          })
-        : null}
-
+      <CardPositioner hostRef={anchorHostRef} cameraRef={cameraRef} sizeRef={sizeRef} />
       <CameraRig
         bounds={layout.bounds}
         positions={positions}
@@ -875,7 +1174,7 @@ function SceneContent({
         viewControlsRef={viewControlsRef}
         minDistance={minDistance}
         maxDistance={maxDistance}
-        onReady={markCameraReady}
+        onReady={onCameraReady}
       />
       <OrbitControls
         ref={controlsRef}
@@ -909,6 +1208,19 @@ export function FamilyTree3D({
   onOpenNodeContextMenu,
   controlsRef,
 }: FamilyTree3DProps) {
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [hoveredUnionId, setHoveredUnionId] = useState<string | null>(null);
+  const [cameraReady, setCameraReady] = useState(false);
+  const anchorHostRef = useRef<HTMLDivElement>(null);
+  const cameraRef = useRef<THREE.Camera | null>(null);
+  const sizeRef = useRef({ width: 0, height: 0 });
+  const onSelectRef = useRef(onSelectPerson);
+  const onContextRef = useRef(onOpenNodeContextMenu);
+  useLayoutEffect(() => {
+    onSelectRef.current = onSelectPerson;
+    onContextRef.current = onOpenNodeContextMenu;
+  });
+
   const layout = useMemo(
     () =>
       computeLayout3D({
@@ -916,6 +1228,11 @@ export function FamilyTree3D({
       }),
     [lineagePersonIds],
   );
+  const positions = useMemo(() => {
+    const map = new Map<string, Vec3>();
+    for (const node of layout.nodes) map.set(node.id, [node.x, node.y, node.z]);
+    return map;
+  }, [layout]);
   const initialCamera = useMemo(() => {
     const maxDistance = maxCameraDistance(layout.bounds);
     return {
@@ -926,10 +1243,249 @@ export function FamilyTree3D({
     };
   }, [layout.bounds]);
 
+  const familyNodeHighlight = useMemo(() => {
+    const focusId = hoveredId ?? selectedId;
+    if (!focusId || !individuals[focusId]) return null;
+    return getFamilyHighlight(focusId);
+  }, [hoveredId, selectedId]);
+
+  const visibleLinks = useMemo(
+    () =>
+      layout.links.filter(
+        (link) =>
+          visibleFamilyNames.has(link.familyName) &&
+          linkEndpointVisible(link.sourceId, visibleFamilyNames, aliveAtYear) &&
+          linkEndpointVisible(link.targetId, visibleFamilyNames, aliveAtYear),
+      ),
+    [aliveAtYear, layout.links, visibleFamilyNames],
+  );
+
+  const visibleUnionIds = useMemo(() => {
+    const ids = new Set<string>();
+    for (const link of visibleLinks) {
+      if (unions[link.sourceId]) ids.add(link.sourceId);
+      if (unions[link.targetId]) ids.add(link.targetId);
+    }
+    return ids;
+  }, [visibleLinks]);
+
+  const segments = useMemo(() => {
+    const next: LineSegment[] = [];
+    for (const link of visibleLinks) {
+      const from = positions.get(link.sourceId);
+      const to = positions.get(link.targetId);
+      if (!from || !to) continue;
+      const pathActive = pathEdgeIds?.has(link.edgeId) ?? false;
+      const familyActive = Boolean(
+        familyNodeHighlight?.nodeIds.has(link.sourceId) &&
+          familyNodeHighlight.nodeIds.has(link.targetId),
+      );
+      const active = pathActive || familyActive;
+      const dimmed =
+        (pathEdgeIds !== null && !pathActive) ||
+        (familyNodeHighlight !== null && !familyActive && !pathActive);
+      const greyed =
+        greyDeceased &&
+        !pathActive &&
+        !familyActive &&
+        !dimmed &&
+        [link.sourceId, link.targetId].some((id) => personIsDeceased(id, aliveAtYear));
+      next.push({
+        id: link.edgeId,
+        ax: from[0],
+        ay: from[1],
+        az: from[2],
+        bx: to[0],
+        by: to[1],
+        bz: to[2],
+        color: pathActive
+          ? PATH_STROKE
+          : familyActive
+            ? FAMILY_STROKE
+            : greyed
+              ? GREY_STROKE
+              : colorByFamily
+                ? getFamilyColor(link.familyName).stroke
+                : NEUTRAL_STROKE,
+        opacity: dimmed ? 0.12 : active ? 0.95 : greyed ? 0.22 : 0.5,
+        lineWidth: pathActive ? 3 : familyActive ? 2.6 : 1.2,
+      });
+    }
+    return next;
+  }, [
+    aliveAtYear,
+    colorByFamily,
+    familyNodeHighlight,
+    greyDeceased,
+    pathEdgeIds,
+    positions,
+    visibleLinks,
+  ]);
+
+  const unionItems = useMemo(() => {
+    const next: UnionDraw[] = [];
+    for (const node of layout.nodes) {
+      if (node.kind !== "union" || !visibleUnionIds.has(node.id)) continue;
+      const pathActive = pathNodeIds?.has(node.id) ?? false;
+      const focusActive = focusHighlightNodeIds?.has(node.id) ?? false;
+      const familyActive = familyNodeHighlight?.nodeIds.has(node.id) ?? false;
+      const dimmed =
+        (pathNodeIds !== null && !pathActive) ||
+        (familyNodeHighlight !== null && !familyActive && !pathActive && !focusActive);
+      const union = unions[node.id];
+      const greyed =
+        greyDeceased &&
+        !pathActive &&
+        !focusActive &&
+        !familyActive &&
+        !dimmed &&
+        Boolean(
+          union &&
+            [...union.partnerIds, ...union.childIds].some(
+              (id) =>
+                visibleFamilyNames.has(individuals[id]?.familyName ?? "") &&
+                personVisible(id, visibleFamilyNames, aliveAtYear) &&
+                personIsDeceased(id, aliveAtYear),
+            ),
+        );
+      const familyName =
+        union?.childIds.map((id) => individuals[id]?.familyName).find(Boolean) ?? "UNKNOWN";
+      const active = pathActive || focusActive || familyActive;
+      next.push({
+        id: node.id,
+        x: node.x,
+        y: node.y,
+        z: node.z,
+        color: pathActive
+          ? PATH_STROKE
+          : focusActive
+            ? FOCUS_STROKE
+            : familyActive
+              ? FAMILY_STROKE
+              : greyed
+                ? GREY_STROKE
+                : colorByFamily
+                  ? getFamilyColor(familyName).stroke
+                  : NEUTRAL_STROKE,
+        opacity: dimmed ? 0.2 : greyed ? 0.35 : 0.9,
+        radius: active ? 3 : 2.2,
+      });
+    }
+    return next;
+  }, [
+    aliveAtYear,
+    colorByFamily,
+    familyNodeHighlight,
+    focusHighlightNodeIds,
+    greyDeceased,
+    layout.nodes,
+    pathNodeIds,
+    visibleFamilyNames,
+    visibleUnionIds,
+  ]);
+
+  const cards = useMemo(() => {
+    const next: ScreenCard[] = [];
+    for (const node of layout.nodes) {
+      if (node.kind !== "person") continue;
+      if (!personVisible(node.id, visibleFamilyNames, aliveAtYear)) continue;
+      const pathActive = pathNodeIds?.has(node.id) ?? false;
+      const focusActive = focusHighlightNodeIds?.has(node.id) ?? false;
+      const familyActive = familyNodeHighlight?.nodeIds.has(node.id) ?? false;
+      const active = pathActive || focusActive || familyActive;
+      const dimmed =
+        (pathNodeIds !== null && !pathActive) ||
+        (familyNodeHighlight !== null && !familyActive && !pathActive && !focusActive);
+      next.push({
+        kind: "person",
+        key: node.id,
+        x: node.x,
+        y: node.y,
+        z: node.z,
+        distanceFactor: showNamesOnly ? CARD_DISTANCE_NAME : CARD_DISTANCE_FULL,
+        visual: {
+          id: node.id,
+          colorByFamily,
+          greyed: greyDeceased && personIsDeceased(node.id, aliveAtYear),
+          selected: selectedId === node.id,
+          dimmed,
+          emphasized: active && selectedId !== node.id,
+          pathHighlighted: pathActive,
+          focusHighlighted: focusActive,
+          hoverKind:
+            hoveredId === node.id ? "primary" : familyActive ? "related" : null,
+          showNamesOnly,
+        },
+      });
+    }
+    if (!showNamesOnly) {
+      for (const item of unionItems) {
+        const union = unions[item.id];
+        const marriageYear = union?.marriage?.year ?? null;
+        if (marriageYear == null) continue;
+        const divorced = union?.divorce !== null;
+        const dimmed = item.opacity === 0.2;
+        const greyed = item.opacity === 0.35;
+        next.push({
+          kind: "year",
+          key: `year-${item.id}`,
+          x: item.x,
+          y: item.y,
+          z: item.z + 0.1,
+          distanceFactor: item.radius === 3 ? YEAR_DISTANCE_ACTIVE : YEAR_DISTANCE_IDLE,
+          year: marriageYear,
+          opacity: dimmed ? 0.35 : greyed ? 0.55 : 1,
+          title: unionMarriageTooltip(marriageYear, divorced),
+        });
+      }
+    }
+    return next;
+  }, [
+    aliveAtYear,
+    colorByFamily,
+    familyNodeHighlight,
+    focusHighlightNodeIds,
+    greyDeceased,
+    hoveredId,
+    layout.nodes,
+    pathNodeIds,
+    selectedId,
+    showNamesOnly,
+    unionItems,
+    visibleFamilyNames,
+  ]);
+
+  const selectPerson = useCallback((id: string) => {
+    onSelectRef.current(id);
+  }, []);
+  const hoverPerson = useCallback((id: string | null) => {
+    setHoveredId((current) => (current === id ? current : id));
+  }, []);
+  const openPersonContext = useCallback((target: NodeContextMenuTarget) => {
+    onContextRef.current(target);
+  }, []);
+  const markCameraReady = useCallback(() => setCameraReady(true), []);
+  const hoverUnion = useCallback((id: string) => {
+    setHoveredUnionId((current) => (current === id ? current : id));
+  }, []);
+  const endUnionHover = useCallback(() => {
+    setHoveredUnionId(null);
+  }, []);
+  const openUnionContext = useCallback((unionId: string, event: ThreeEvent<MouseEvent>) => {
+    onContextRef.current({
+      nodeId: unionId,
+      kind: "union",
+      label: unionSearchIndex.find((union) => union.id === unionId)?.label ?? "Union",
+      x: event.nativeEvent.clientX,
+      y: event.nativeEvent.clientY,
+    });
+  }, []);
+
   return (
-    <div className="h-full w-full cursor-grab active:cursor-grabbing">
+    <div className="relative h-full w-full cursor-grab active:cursor-grabbing">
       <Canvas
         className="cursor-grab active:cursor-grabbing"
+        frameloop="demand"
         dpr={[1, 2]}
         gl={{ antialias: true }}
         camera={initialCamera}
@@ -937,20 +1493,31 @@ export function FamilyTree3D({
       >
         <SceneContent
           layout={layout}
-          selectedId={selectedId}
-          onSelectPerson={onSelectPerson}
-          colorByFamily={colorByFamily}
-          greyDeceased={greyDeceased}
-          showNamesOnly={showNamesOnly}
-          visibleFamilyNames={visibleFamilyNames}
-          focusHighlightNodeIds={focusHighlightNodeIds}
-          pathNodeIds={pathNodeIds}
-          pathEdgeIds={pathEdgeIds}
-          aliveAtYear={aliveAtYear}
-          onOpenNodeContextMenu={onOpenNodeContextMenu}
+          positions={positions}
+          segments={segments}
+          unionItems={unionItems}
+          anchorHostRef={anchorHostRef}
+          cameraRef={cameraRef}
+          sizeRef={sizeRef}
+          hoveredUnion={hoveredUnionId !== null}
+          onHoverUnion={hoverUnion}
+          onHoverUnionEnd={endUnionHover}
+          onOpenUnionContext={openUnionContext}
           viewControlsRef={controlsRef}
+          onCameraReady={markCameraReady}
         />
       </Canvas>
+      {cameraReady ? (
+        <CardOverlay
+          hostRef={anchorHostRef}
+          cards={cards}
+          cameraRef={cameraRef}
+          sizeRef={sizeRef}
+          onSelect={selectPerson}
+          onHover={hoverPerson}
+          onOpenContextMenu={openPersonContext}
+        />
+      ) : null}
     </div>
   );
 }
