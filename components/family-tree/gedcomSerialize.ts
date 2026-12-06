@@ -1,4 +1,11 @@
-import type { FamilyGraph, Individual, LifeEvent, MediaItem, Union } from "./types";
+import type {
+  FamilyGraph,
+  Individual,
+  LifeEvent,
+  MediaItem,
+  Residence,
+  Union,
+} from "./types";
 import { allGivenNames } from "./gedcomParser";
 import { writeMultilineText } from "./gedcomText";
 
@@ -60,6 +67,32 @@ function writeLifeEvent(lines: string[], level: number, tag: string, event: Life
   if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);
 }
 
+function writeResidence(lines: string[], level: number, residence: Residence) {
+  const dateValue =
+    residence.date?.trim() || (residence.year !== null ? String(residence.year) : "");
+  const place = residence.place?.trim() ?? "";
+  const address = residence.address?.trim() ?? "";
+  const city = residence.city?.trim() ?? "";
+  const postalCode = residence.postalCode?.trim() ?? "";
+  const country = residence.country?.trim() ?? "";
+  if (!dateValue && !place && !address && !city && !postalCode && !country) return;
+
+  lines.push(`${level} RESI`);
+  if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
+  if (place) lines.push(`${level + 1} PLAC ${place}`);
+
+  if (address || city || postalCode || country) {
+    if (address) {
+      writeMultilineText(lines, level + 1, "ADDR", address);
+    } else {
+      lines.push(`${level + 1} ADDR`);
+    }
+    if (city) lines.push(`${level + 2} CITY ${city}`);
+    if (postalCode) lines.push(`${level + 2} POST ${postalCode}`);
+    if (country) lines.push(`${level + 2} CTRY ${country}`);
+  }
+}
+
 function writeIndividual(
   lines: string[],
   individual: Individual,
@@ -76,6 +109,9 @@ function writeIndividual(
   lines.push(`1 SEX ${individual.gender === "female" ? "F" : "M"}`);
   writeLifeEvent(lines, 1, "BIRT", individual.birth);
   writeLifeEvent(lines, 1, "DEAT", individual.death);
+  for (const residence of individual.residences) {
+    writeResidence(lines, 1, residence);
+  }
   writeMultilineText(lines, 1, "OCCU", individual.occupation);
   writeMultilineText(lines, 1, "NOTE", individual.biography);
   if (individual.avatarUrl.trim()) {

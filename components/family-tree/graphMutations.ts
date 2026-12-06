@@ -1,5 +1,22 @@
 import { allGivenNames, resolveDisplayName, splitGivenName } from "./gedcomParser";
-import type { FamilyGraph, Individual, LifeEvent, MediaItem, MemberGender, Union } from "./types";
+import type {
+  FamilyGraph,
+  Individual,
+  LifeEvent,
+  MediaItem,
+  MemberGender,
+  Residence,
+  Union,
+} from "./types";
+
+export type ResidenceFormData = {
+  date: string;
+  place: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  country: string;
+};
 
 export type PersonFormData = {
   /** All legal given names (civil registry order), space-separated. */
@@ -12,10 +29,22 @@ export type PersonFormData = {
   birthPlace: string;
   deathYear: string;
   deathPlace: string;
+  residences: ResidenceFormData[];
   occupation: string;
   biography: string;
   famc: string | null;
 };
+
+export function emptyResidenceForm(): ResidenceFormData {
+  return {
+    date: "",
+    place: "",
+    address: "",
+    city: "",
+    postalCode: "",
+    country: "",
+  };
+}
 
 function parseYearInput(value: string): number | null {
   const trimmed = value.trim();
@@ -33,6 +62,37 @@ function buildLifeEvent(yearStr: string, placeStr: string): LifeEvent | null {
     year,
     place,
     date: dateInput || undefined,
+  };
+}
+
+function residenceToForm(residence: Residence): ResidenceFormData {
+  return {
+    date: residence.date ?? (residence.year !== null ? String(residence.year) : ""),
+    place: residence.place ?? "",
+    address: residence.address ?? "",
+    city: residence.city ?? "",
+    postalCode: residence.postalCode ?? "",
+    country: residence.country ?? "",
+  };
+}
+
+function buildResidence(data: ResidenceFormData): Residence | null {
+  const dateInput = data.date.trim();
+  const year = parseYearInput(dateInput);
+  const place = data.place.trim();
+  const address = data.address.trim();
+  const city = data.city.trim();
+  const postalCode = data.postalCode.trim();
+  const country = data.country.trim();
+  if (!dateInput && !place && !address && !city && !postalCode && !country) return null;
+  return {
+    year,
+    date: dateInput || undefined,
+    ...(place ? { place } : {}),
+    ...(address ? { address } : {}),
+    ...(city ? { city } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(country ? { country } : {}),
   };
 }
 
@@ -84,6 +144,7 @@ export function individualToFormData(individual: Individual): PersonFormData {
     birthPlace: birth.place,
     deathYear: death.date,
     deathPlace: death.place,
+    residences: individual.residences.map(residenceToForm),
     occupation: individual.occupation,
     biography: individual.biography,
     famc: individual.famc,
@@ -96,6 +157,9 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
   const usedGivenName = data.usedGivenName.trim();
   const birth = buildLifeEvent(data.birthYear, data.birthPlace) ?? { year: null };
   const death = buildLifeEvent(data.deathYear, data.deathPlace);
+  const residences = data.residences
+    .map(buildResidence)
+    .filter((residence): residence is Residence => residence !== null);
 
   const individual = {
     id,
@@ -106,6 +170,7 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     gender: data.gender,
     birth,
     death,
+    residences,
     occupation: data.occupation.trim(),
     biography: data.biography.trim(),
     avatarUrl: "",
@@ -150,6 +215,7 @@ export function cloneGraph(graph: FamilyGraph): FamilyGraph {
           fams: [...person.fams],
           birth: { ...person.birth },
           death: person.death ? { ...person.death } : null,
+          residences: person.residences.map((residence) => ({ ...residence })),
         },
       ]),
     ),

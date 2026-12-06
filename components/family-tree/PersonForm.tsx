@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2 } from "lucide-react";
-import type { PersonFormData } from "./graphMutations";
-import { individualToFormData } from "./graphMutations";
+import { Loader2, Plus, Trash2 } from "lucide-react";
+import type { PersonFormData, ResidenceFormData } from "./graphMutations";
+import { emptyResidenceForm, individualToFormData } from "./graphMutations";
 import type { Individual } from "./types";
 import { useUnionOptions } from "./FamilyGraphContext";
 
@@ -24,6 +24,7 @@ const emptyForm: PersonFormData = {
   birthPlace: "",
   deathYear: "",
   deathPlace: "",
+  residences: [],
   occupation: "",
   biography: "",
   famc: null,
@@ -56,6 +57,33 @@ function PersonForm({
 
   const updateField = <K extends keyof PersonFormData>(key: K, value: PersonFormData[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
+  };
+
+  const updateResidence = <K extends keyof ResidenceFormData>(
+    index: number,
+    key: K,
+    value: ResidenceFormData[K],
+  ) => {
+    setForm((current) => ({
+      ...current,
+      residences: current.residences.map((residence, i) =>
+        i === index ? { ...residence, [key]: value } : residence,
+      ),
+    }));
+  };
+
+  const addResidence = () => {
+    setForm((current) => ({
+      ...current,
+      residences: [...current.residences, emptyResidenceForm()],
+    }));
+  };
+
+  const removeResidence = (index: number) => {
+    setForm((current) => ({
+      ...current,
+      residences: current.residences.filter((_, i) => i !== index),
+    }));
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
@@ -167,6 +195,100 @@ function PersonForm({
           </select>
         </Field>
       ) : null}
+
+      <div className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+            Adresses / résidences
+          </p>
+          <button
+            type="button"
+            onClick={addResidence}
+            className="inline-flex items-center gap-1 rounded-lg border border-[#e8dfd0] bg-white px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#6b5f4f] transition-colors hover:bg-[#faf6ef]"
+          >
+            <Plus className="h-3 w-3" aria-hidden />
+            Ajouter
+          </button>
+        </div>
+
+        {form.residences.length === 0 ? (
+          <p className="text-xs text-[#c4b49a]">Aucune adresse enregistrée.</p>
+        ) : (
+          form.residences.map((residence, index) => (
+            <div
+              key={index}
+              className="space-y-3 rounded-lg border border-[#e8dfd0] bg-[#fffef9] p-3"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-xs font-medium text-[#6b5f4f]">
+                  Résidence {index + 1}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => removeResidence(index)}
+                  className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10px] font-medium uppercase tracking-wider text-[#8b5a4a] transition-colors hover:bg-[#f8ece8]"
+                  aria-label={`Supprimer la résidence ${index + 1}`}
+                >
+                  <Trash2 className="h-3 w-3" aria-hidden />
+                  Supprimer
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Période / date">
+                  <input
+                    value={residence.date}
+                    onChange={(e) => updateResidence(index, "date", e.target.value)}
+                    className={inputClass}
+                    placeholder="ex. 1840 ou FROM 1840 TO 1865"
+                  />
+                </Field>
+                <Field label="Lieu (PLAC)">
+                  <input
+                    value={residence.place}
+                    onChange={(e) => updateResidence(index, "place", e.target.value)}
+                    className={inputClass}
+                    placeholder="ex. Lyon, Rhône, France"
+                  />
+                </Field>
+              </div>
+
+              <Field label="Adresse précise">
+                <textarea
+                  value={residence.address}
+                  onChange={(e) => updateResidence(index, "address", e.target.value)}
+                  className={`${inputClass} min-h-16 resize-y`}
+                  placeholder="ex. 12 rue de la République"
+                />
+              </Field>
+
+              <div className="grid grid-cols-3 gap-3">
+                <Field label="Ville">
+                  <input
+                    value={residence.city}
+                    onChange={(e) => updateResidence(index, "city", e.target.value)}
+                    className={inputClass}
+                  />
+                </Field>
+                <Field label="Code postal">
+                  <input
+                    value={residence.postalCode}
+                    onChange={(e) => updateResidence(index, "postalCode", e.target.value)}
+                    className={inputClass}
+                  />
+                </Field>
+                <Field label="Pays">
+                  <input
+                    value={residence.country}
+                    onChange={(e) => updateResidence(index, "country", e.target.value)}
+                    className={inputClass}
+                  />
+                </Field>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
 
       <Field label="Profession">
         <input

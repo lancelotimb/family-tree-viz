@@ -17,7 +17,7 @@ import { EventActButton } from "./EventActButton";
 import { EventSourceControls, EventSourceInfoButton } from "./EventSourceControls";
 import { ACT_LEGENDS } from "./graphMutations";
 import { ProfileAvatar } from "./ProfileAvatar";
-import type { Individual, LifeEvent, MediaItem, MemberGender } from "./types";
+import type { Individual, LifeEvent, MediaItem, MemberGender, Residence } from "./types";
 import {
   getChildren,
   getIndividual,
@@ -216,21 +216,22 @@ export function ProfilePanel({
       >
         {profile && (
           <>
-            <header className="relative shrink-0 border-b border-[#e8dfd0] px-6 pb-5 pt-6">
-              <button
-                type="button"
-                onClick={handleClose}
-                className="absolute right-4 top-4 rounded-full p-2 text-[#8b7d6b] transition-colors hover:bg-[#f5efe4] hover:text-[#3d3428]"
-                aria-label="Fermer le profil"
-              >
-                <X className="h-5 w-5" />
-              </button>
-
-              {editing ? (
-                <div className="pt-2">
-                  <h2 className="mb-4 font-serif text-xl text-[#3d3428]">
+            {editing ? (
+              <>
+                <header className="relative shrink-0 border-b border-[#e8dfd0] px-6 pb-4 pt-6">
+                  <button
+                    type="button"
+                    onClick={handleClose}
+                    className="absolute right-4 top-4 rounded-full p-2 text-[#8b7d6b] transition-colors hover:bg-[#f5efe4] hover:text-[#3d3428]"
+                    aria-label="Fermer le profil"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                  <h2 className="pr-10 font-serif text-xl text-[#3d3428]">
                     Modifier la personne
                   </h2>
+                </header>
+                <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
                   <EditPersonForm
                     person={profile}
                     onCancel={() => setEditing(false)}
@@ -244,142 +245,150 @@ export function ProfilePanel({
                     <p className="mt-3 text-sm text-red-700">{saveError}</p>
                   ) : null}
                 </div>
+              </>
+            ) : (
+              <>
+            <header className="relative shrink-0 border-b border-[#e8dfd0] px-6 pb-5 pt-6">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="absolute right-4 top-4 rounded-full p-2 text-[#8b7d6b] transition-colors hover:bg-[#f5efe4] hover:text-[#3d3428]"
+                aria-label="Fermer le profil"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+              {adminMode ? (
+                <button
+                  type="button"
+                  onClick={() => setAvatarCropOpen(true)}
+                  className="group relative mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#e8dfd0] bg-gradient-to-b from-[#faf6ef] to-[#f0e8da]"
+                  aria-label="Changer l'avatar"
+                >
+                  <ProfileAvatar
+                    gender={profile.gender}
+                    src={profile.avatarUrl || undefined}
+                    alt={profile.name}
+                    className="h-full w-full text-[#a8957a]"
+                    strokeWidth={1.25}
+                  />
+                  <span className="absolute inset-0 flex items-center justify-center bg-[#3d3428]/0 text-xs font-medium text-white opacity-0 transition group-hover:bg-[#3d3428]/45 group-hover:opacity-100">
+                    Changer
+                  </span>
+                </button>
               ) : (
-                <>
-                  {adminMode ? (
-                    <button
-                      type="button"
-                      onClick={() => setAvatarCropOpen(true)}
-                      className="group relative mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#e8dfd0] bg-gradient-to-b from-[#faf6ef] to-[#f0e8da]"
-                      aria-label="Changer l'avatar"
-                    >
-                      <ProfileAvatar
-                        gender={profile.gender}
-                        src={profile.avatarUrl || undefined}
-                        alt={profile.name}
-                        className="h-full w-full text-[#a8957a]"
-                        strokeWidth={1.25}
-                      />
-                      <span className="absolute inset-0 flex items-center justify-center bg-[#3d3428]/0 text-xs font-medium text-white opacity-0 transition group-hover:bg-[#3d3428]/45 group-hover:opacity-100">
-                        Changer
-                      </span>
-                    </button>
-                  ) : (
-                    <div className="mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#e8dfd0] bg-gradient-to-b from-[#faf6ef] to-[#f0e8da]">
-                      <ProfileAvatar
-                        gender={profile.gender}
-                        src={profile.avatarUrl || undefined}
-                        alt={profile.name}
-                        className="h-full w-full text-[#a8957a]"
-                        strokeWidth={1.25}
-                      />
-                    </div>
-                  )}
-                  <h2 className="mt-4 text-center font-serif text-2xl font-medium text-[#3d3428]">
-                    <span>{allGivenNames(profile)}</span>{" "}
-                    <span className="uppercase tracking-wide">{profile.familyName}</span>
-                  </h2>
-                  {profile.usedGivenName.trim() ? (
-                    <p className="mt-1 text-center text-sm text-[#8b7d6b]">
-                      Prénom d&apos;usage&nbsp;: {profile.usedGivenName}
-                    </p>
-                  ) : null}
-                  <p className="mt-1 text-center text-sm text-[#8b7d6b]">
-                    {formatLifeSpanYearsWithAge(profile.birth, profile.death)}
-                  </p>
-                  <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
-                    <div className="flex flex-col gap-1.5">
-                      <LifeEventBox label="Naissance" event={profile.birth} />
-                      <EventSourceControls
-                        source={profile.birth.source}
-                        www={profile.birth.www}
-                        adminMode={adminMode}
-                        saving={saving}
-                        onSave={(source, www) =>
-                          updateBirthCitation(profile.id, { source, www })
-                        }
-                      />
-                      <EventActButton
-                        actMediaId={profile.birth.actMediaId}
-                        viewLabel="Voir l'acte de naissance"
-                        addLabel="Ajouter l'acte de naissance"
-                        defaultLegend={ACT_LEGENDS.birth}
-                        adminMode={adminMode}
-                        saving={saving}
-                        generateActMediaId={generateActMediaId}
-                        onView={(url, legend) => setFullscreenImage({ url, legend })}
-                        onUpload={(mediaId, url, legend) => setBirthAct(profile.id, mediaId, url, legend)}
-                        onLegendChange={
-                          profile.birth.actMediaId
-                            ? (legend) => updateMedia(profile.birth.actMediaId!, { legend })
-                            : undefined
-                        }
-                        onRemove={() =>
-                          profile.birth.actMediaId
-                            ? removeEventAct(profile.birth.actMediaId)
-                            : Promise.resolve(false)
-                        }
-                      />
-                    </div>
-                    <div className="flex flex-col gap-1.5">
-                      <LifeEventBox label="Décès" event={profile.death} />
-                      <EventSourceControls
-                        source={profile.death?.source}
-                        www={profile.death?.www}
-                        adminMode={adminMode}
-                        saving={saving}
-                        onSave={(source, www) =>
-                          updateDeathCitation(profile.id, { source, www })
-                        }
-                      />
-                      <EventActButton
-                        actMediaId={profile.death?.actMediaId}
-                        viewLabel="Voir l'acte de décès"
-                        addLabel="Ajouter l'acte de décès"
-                        defaultLegend={ACT_LEGENDS.death}
-                        adminMode={adminMode}
-                        saving={saving}
-                        generateActMediaId={generateActMediaId}
-                        onView={(url, legend) => setFullscreenImage({ url, legend })}
-                        onUpload={(mediaId, url, legend) => setDeathAct(profile.id, mediaId, url, legend)}
-                        onLegendChange={
-                          profile.death?.actMediaId
-                            ? (legend) => updateMedia(profile.death!.actMediaId!, { legend })
-                            : undefined
-                        }
-                        onRemove={() =>
-                          profile.death?.actMediaId
-                            ? removeEventAct(profile.death.actMediaId)
-                            : Promise.resolve(false)
-                        }
-                      />
-                    </div>
-                  </div>
-                  <div className="mt-4 flex justify-center gap-2">
-                    <ProfileActionButton
-                      icon={Users}
-                      label={
-                        focusPersonId === profile.id ? "Lignée ciblée" : "Cibler la lignée"
-                      }
-                      active={focusPersonId === profile.id}
-                      onClick={() => onFocusLineage(profile.id)}
-                    />
-                    {adminMode ? (
-                      <ProfileActionButton
-                        icon={Pencil}
-                        label={saving ? "Enregistrement..." : "Modifier"}
-                        active={false}
-                        onClick={() => setEditing(true)}
-                        disabled={saving}
-                      />
-                    ) : null}
-                  </div>
-                </>
+                <div className="mx-auto flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#e8dfd0] bg-gradient-to-b from-[#faf6ef] to-[#f0e8da]">
+                  <ProfileAvatar
+                    gender={profile.gender}
+                    src={profile.avatarUrl || undefined}
+                    alt={profile.name}
+                    className="h-full w-full text-[#a8957a]"
+                    strokeWidth={1.25}
+                  />
+                </div>
               )}
+              <h2 className="mt-4 text-center font-serif text-2xl font-medium text-[#3d3428]">
+                <span>{allGivenNames(profile)}</span>{" "}
+                <span className="uppercase tracking-wide">{profile.familyName}</span>
+              </h2>
+              {profile.usedGivenName.trim() ? (
+                <p className="mt-1 text-center text-sm text-[#8b7d6b]">
+                  Prénom d&apos;usage&nbsp;: {profile.usedGivenName}
+                </p>
+              ) : null}
+              <p className="mt-1 text-center text-sm text-[#8b7d6b]">
+                {formatLifeSpanYearsWithAge(profile.birth, profile.death)}
+              </p>
+              <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
+                <div className="flex flex-col gap-1.5">
+                  <LifeEventBox label="Naissance" event={profile.birth} />
+                  <EventSourceControls
+                    source={profile.birth.source}
+                    www={profile.birth.www}
+                    adminMode={adminMode}
+                    saving={saving}
+                    onSave={(source, www) =>
+                      updateBirthCitation(profile.id, { source, www })
+                    }
+                  />
+                  <EventActButton
+                    actMediaId={profile.birth.actMediaId}
+                    viewLabel="Voir l'acte de naissance"
+                    addLabel="Ajouter l'acte de naissance"
+                    defaultLegend={ACT_LEGENDS.birth}
+                    adminMode={adminMode}
+                    saving={saving}
+                    generateActMediaId={generateActMediaId}
+                    onView={(url, legend) => setFullscreenImage({ url, legend })}
+                    onUpload={(mediaId, url, legend) => setBirthAct(profile.id, mediaId, url, legend)}
+                    onLegendChange={
+                      profile.birth.actMediaId
+                        ? (legend) => updateMedia(profile.birth.actMediaId!, { legend })
+                        : undefined
+                    }
+                    onRemove={() =>
+                      profile.birth.actMediaId
+                        ? removeEventAct(profile.birth.actMediaId)
+                        : Promise.resolve(false)
+                    }
+                  />
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <LifeEventBox label="Décès" event={profile.death} />
+                  <EventSourceControls
+                    source={profile.death?.source}
+                    www={profile.death?.www}
+                    adminMode={adminMode}
+                    saving={saving}
+                    onSave={(source, www) =>
+                      updateDeathCitation(profile.id, { source, www })
+                    }
+                  />
+                  <EventActButton
+                    actMediaId={profile.death?.actMediaId}
+                    viewLabel="Voir l'acte de décès"
+                    addLabel="Ajouter l'acte de décès"
+                    defaultLegend={ACT_LEGENDS.death}
+                    adminMode={adminMode}
+                    saving={saving}
+                    generateActMediaId={generateActMediaId}
+                    onView={(url, legend) => setFullscreenImage({ url, legend })}
+                    onUpload={(mediaId, url, legend) => setDeathAct(profile.id, mediaId, url, legend)}
+                    onLegendChange={
+                      profile.death?.actMediaId
+                        ? (legend) => updateMedia(profile.death!.actMediaId!, { legend })
+                        : undefined
+                    }
+                    onRemove={() =>
+                      profile.death?.actMediaId
+                        ? removeEventAct(profile.death.actMediaId)
+                        : Promise.resolve(false)
+                    }
+                  />
+                </div>
+              </div>
+              <div className="mt-4 flex justify-center gap-2">
+                <ProfileActionButton
+                  icon={Users}
+                  label={
+                    focusPersonId === profile.id ? "Lignée ciblée" : "Cibler la lignée"
+                  }
+                  active={focusPersonId === profile.id}
+                  onClick={() => onFocusLineage(profile.id)}
+                />
+                {adminMode ? (
+                  <ProfileActionButton
+                    icon={Pencil}
+                    label={saving ? "Enregistrement..." : "Modifier"}
+                    active={false}
+                    onClick={() => setEditing(true)}
+                    disabled={saving}
+                  />
+                ) : null}
+              </div>
             </header>
 
-            {!editing ? (
-              <div className="flex-1 overflow-y-auto px-6 py-5">
+              <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
                 {profile.occupation.trim() ? (
                   <section className="mb-8">
                     <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Profession</h3>
@@ -389,12 +398,29 @@ export function ProfilePanel({
                   </section>
                 ) : null}
 
-                <section className="mb-8">
-                  <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Biographie</h3>
-                  <p className="whitespace-pre-line text-sm leading-relaxed text-[#5c5244]">
-                    {profile.biography}
-                  </p>
-                </section>
+                {profile.residences.length > 0 ? (
+                  <section className="mb-8">
+                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
+                      Adresses
+                    </h3>
+                    <ul className="space-y-2">
+                      {profile.residences.map((residence, index) => (
+                        <li key={index}>
+                          <ResidenceCard residence={residence} />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
+
+                {profile.biography.trim() ? (
+                  <section className="mb-8">
+                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Biographie</h3>
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-[#5c5244]">
+                      {profile.biography}
+                    </p>
+                  </section>
+                ) : null}
 
                 <section className="mb-8">
                   <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Relations</h3>
@@ -636,7 +662,8 @@ export function ProfilePanel({
                   ) : null}
                 </section>
               </div>
-            ) : null}
+              </>
+            )}
           </>
         )}
       </aside>
@@ -735,6 +762,47 @@ function LifeEventBox({ label, event }: { label: string; event: LifeEvent | null
       ) : (
         <p className="mt-1 text-sm text-[#c4b49a]">—</p>
       )}
+    </div>
+  );
+}
+
+function formatResidencePostalLine(residence: Residence): string | null {
+  const parts = [
+    residence.postalCode?.trim(),
+    residence.city?.trim(),
+    residence.country?.trim(),
+  ].filter(Boolean);
+  return parts.length > 0 ? parts.join(" ") : null;
+}
+
+function ResidenceCard({ residence }: { residence: Residence }) {
+  const date = formatLifeEventDate(residence);
+  const place = residence.place?.trim() || null;
+  const address = residence.address?.trim() || null;
+  const postalLine = formatResidencePostalLine(residence);
+
+  return (
+    <div className="rounded-lg border border-[#e8dfd0] bg-white px-3 py-2.5">
+      {date ? (
+        <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+          {date}
+        </p>
+      ) : null}
+      <div className={`flex items-start gap-1.5 ${date ? "mt-1.5" : ""}`}>
+        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a8957a]" aria-hidden />
+        <div className="min-w-0 space-y-0.5 text-sm leading-snug text-[#5c5244]">
+          {address ? <p className="whitespace-pre-line">{address}</p> : null}
+          {postalLine ? <p>{postalLine}</p> : null}
+          {place ? (
+            <p className={address || postalLine ? "text-xs text-[#8b7d6b]" : undefined}>
+              {place}
+            </p>
+          ) : null}
+          {!address && !postalLine && !place ? (
+            <p className="text-[#c4b49a]">Adresse non précisée</p>
+          ) : null}
+        </div>
+      </div>
     </div>
   );
 }

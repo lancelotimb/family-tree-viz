@@ -18,6 +18,27 @@ export type LifeEvent = {
 };
 
 /**
+ * Known residence / postal address for an individual (GEDCOM `RESI` + `ADDR`).
+ * Multiple entries are allowed — one per residence period.
+ */
+export type Residence = {
+  /** Raw GEDCOM DATE value when present. */
+  date?: string;
+  /** Parsed four-digit year, or null when the GEDCOM date is absent/unparseable. */
+  year: number | null;
+  /** Genealogical place name (GEDCOM `PLAC`). */
+  place?: string;
+  /** Street / free-form address lines (GEDCOM `ADDR` + `CONT` / `ADR1`…). */
+  address?: string;
+  /** GEDCOM `CITY`. */
+  city?: string;
+  /** GEDCOM `POST`. */
+  postalCode?: string;
+  /** GEDCOM `CTRY`. */
+  country?: string;
+};
+
+/**
  * GEDCOM `INDI` record. People reference the unions they belong to instead of
  * carrying a single `spouseId`, which is what lets us model remarriages and
  * half-siblings.
@@ -36,6 +57,8 @@ export type Individual = {
   gender: MemberGender;
   birth: LifeEvent;
   death: LifeEvent | null;
+  /** Known residences / precise addresses (GEDCOM `RESI`). */
+  residences: Residence[];
   /** Occupation / métier (GEDCOM `OCCU`). */
   occupation: string;
   biography: string;

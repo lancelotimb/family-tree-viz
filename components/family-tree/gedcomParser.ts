@@ -4,6 +4,7 @@ import type {
   LifeEvent,
   MediaItem,
   MemberGender,
+  Residence,
   Union,
 } from "./types";
 import { parseMultilineText } from "./gedcomText";
@@ -175,6 +176,85 @@ function parseEvent(
   };
 }
 
+/** Collect street lines from ADDR value + CONT / ADR1–ADR3 children. */
+function parseAddressLines(addrNode: GedcomNode | undefined): string {
+  if (!addrNode) return "";
+  const lines: string[] = [];
+  const primary = addrNode.value?.trim();
+  if (primary) lines.push(primary);
+
+  for (const childNode of addrNode.children) {
+    if (childNode.tag === "CONT") {
+      lines.push(childNode.value?.trim() ?? "");
+      continue;
+    }
+    if (childNode.tag === "ADR1" || childNode.tag === "ADR2" || childNode.tag === "ADR3") {
+      const part = childNode.value?.trim();
+      if (part) lines.push(part);
+    }
+  }
+
+  return lines.filter(Boolean).join("\n");
+}
+
+function parseResidenceFromNode(node: GedcomNode): Residence | null {
+  const date = child(node, "DATE")?.value?.trim();
+  const place = child(node, "PLAC")?.value?.trim();
+  const addrNode = child(node, "ADDR");
+  const address = parseAddressLines(addrNode);
+  const city =
+    (addrNode ? child(addrNode, "CITY")?.value?.trim() : undefined) ||
+    child(node, "CITY")?.value?.trim();
+  const postalCode =
+    (addrNode ? child(addrNode, "POST")?.value?.trim() : undefined) ||
+    child(node, "POST")?.value?.trim();
+  const country =
+    (addrNode ? child(addrNode, "CTRY")?.value?.trim() : undefined) ||
+    child(node, "CTRY")?.value?.trim();
+  const descriptor = node.value?.trim();
+
+  if (!date && !place && !address && !city && !postalCode && !country && !descriptor) {
+    return null;
+  }
+
+  return {
+    date: date || undefined,
+    year: parseYear(node),
+    place: place || descriptor || undefined,
+    ...(address ? { address } : {}),
+    ...(city ? { city } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(country ? { country } : {}),
+  };
+}
+
+/** Parse `RESI` events, plus non-standard level-1 `ADDR` under INDI. */
+function parseResidences(node: GedcomNode): Residence[] {
+  const residences: Residence[] = [];
+
+  for (const resi of childrenWith(node, "RESI")) {
+    const residence = parseResidenceFromNode(resi);
+    if (residence) residences.push(residence);
+  }
+
+  for (const addr of childrenWith(node, "ADDR")) {
+    const address = parseAddressLines(addr);
+    const city = child(addr, "CITY")?.value?.trim();
+    const postalCode = child(addr, "POST")?.value?.trim();
+    const country = child(addr, "CTRY")?.value?.trim();
+    if (!address && !city && !postalCode && !country) continue;
+    residences.push({
+      year: null,
+      ...(address ? { address } : {}),
+      ...(city ? { city } : {}),
+      ...(postalCode ? { postalCode } : {}),
+      ...(country ? { country } : {}),
+    });
+  }
+
+  return residences;
+}
+
 function fallbackFamilyName(name: string): string {
   const parts = name.split(" ").filter(Boolean);
   return parts[parts.length - 1]?.toUpperCase() ?? "UNKNOWN";
@@ -280,6 +360,7 @@ function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
     gender: parseGender(node),
     birth: parseEvent(birthNode, lookup) ?? { year: null },
     death: deathNode ? (parseEvent(deathNode, lookup) ?? { year: null }) : null,
+    residences: parseResidences(node),
     occupation: childrenWith(node, "OCCU")
       .map((n) => parseMultilineText(n).trim())
       .filter(Boolean)
