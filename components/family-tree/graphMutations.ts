@@ -611,6 +611,7 @@ export function normalizeNameFields(
 export type MediaFormData = {
   url: string;
   legend: string;
+  date?: string;
   taggedPersonIds: string[];
 };
 
@@ -799,10 +800,12 @@ export function addMediaToGraph(
   data: MediaFormData,
 ): FamilyGraph {
   const next = cloneGraph(graph);
+  const date = data.date?.trim();
   next.media[mediaId] = {
     id: mediaId,
     url: data.url.trim(),
     legend: data.legend,
+    ...(date ? { date } : {}),
     taggedPersonIds: [...new Set(data.taggedPersonIds)],
     kind: "gallery",
   };
@@ -819,6 +822,11 @@ export function updateMediaInGraph(
   if (!existing) return graph;
   if (data.url !== undefined) existing.url = data.url.trim();
   if (data.legend !== undefined) existing.legend = data.legend;
+  if (data.date !== undefined) {
+    const date = data.date.trim();
+    if (date) existing.date = date;
+    else delete existing.date;
+  }
   if (data.taggedPersonIds !== undefined) {
     existing.taggedPersonIds = [...new Set(data.taggedPersonIds)];
   }

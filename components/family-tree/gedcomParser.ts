@@ -233,10 +233,12 @@ function parseUnion(node: GedcomNode): Union {
 function parseMedia(node: GedcomNode): MediaItem {
   const fileNode = child(node, "FILE");
   const mediaKind = child(node, "_MEDIA_KIND")?.value?.trim().toUpperCase();
+  const date = child(node, "DATE")?.value?.trim();
   return {
     id: node.xref!,
     url: fileNode?.value?.trim() ?? "",
     legend: parseMultilineText(child(node, "NOTE")),
+    ...(date ? { date } : {}),
     taggedPersonIds: childrenWith(node, "_TAG").map((tag) =>
       stripPointer(tag.value ?? ""),
     ),

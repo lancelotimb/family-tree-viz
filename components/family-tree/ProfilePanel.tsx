@@ -16,7 +16,7 @@ import { AvatarCropDialog } from "./AvatarCropDialog";
 import { EventActButton } from "./EventActButton";
 import { ACT_LEGENDS } from "./graphMutations";
 import { ProfileAvatar } from "./ProfileAvatar";
-import type { LifeEvent, MemberGender } from "./types";
+import type { Individual, LifeEvent, MediaItem, MemberGender } from "./types";
 import {
   getChildren,
   getIndividual,
@@ -30,6 +30,8 @@ import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { EditPersonForm } from "./PersonForm";
 import { useGraphRevision } from "./useGraphRevision";
 import {
+  formatAgeAtDate,
+  formatGedcomDate,
   formatLifeSpanYearsWithAge,
   formatLifeEventDate,
   formatMarriageLabel,
@@ -49,6 +51,60 @@ type ProfilePanelProps = {
 function formatRelationYears(birthYear: number | null, deathYear: number | null) {
   const birth = birthYear ?? "?";
   return deathYear ? `${birth} – ${deathYear}` : `n. ${birth}`;
+}
+
+function getGalleryTaggedPeople(item: MediaItem): Individual[] {
+  return item.taggedPersonIds
+    .map((personId) => getIndividual(personId))
+    .filter((person): person is Individual => person !== null);
+}
+
+function GalleryMediaCaption({
+  item,
+  onSelectPerson,
+}: {
+  item: MediaItem;
+  onSelectPerson: (id: string) => void;
+}) {
+  const photoDate = item.date?.trim() || "";
+  const taggedPeople = getGalleryTaggedPeople(item);
+  const hasCaption =
+    Boolean(photoDate) || Boolean(item.legend.trim()) || taggedPeople.length > 0;
+  if (!hasCaption) return null;
+
+  return (
+    <figcaption className="space-y-1.5 px-2 py-2 text-[10px] leading-snug text-[#6b5f4f]">
+      {photoDate ? (
+        <p className="font-medium text-[#8b7d6b]">{formatGedcomDate(photoDate)}</p>
+      ) : null}
+      {item.legend.trim() ? (
+        <p className="whitespace-pre-line">{item.legend}</p>
+      ) : null}
+      {taggedPeople.length > 0 ? (
+        <ul className="space-y-0.5 border-t border-[#e8dfd0] pt-1.5">
+          {taggedPeople.map((person) => {
+            const ageLabel = photoDate
+              ? formatAgeAtDate(person.birth, photoDate, person.death)
+              : null;
+            return (
+              <li key={person.id}>
+                <button
+                  type="button"
+                  onClick={() => onSelectPerson(person.id)}
+                  className="text-left text-[#6b5f4f] transition-colors hover:text-[#3d3428] hover:underline"
+                >
+                  {person.name}
+                  {ageLabel ? (
+                    <span className="text-[#8b7d6b]"> · {ageLabel}</span>
+                  ) : null}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : null}
+    </figcaption>
+  );
 }
 
 export function ProfilePanel({
@@ -503,11 +559,10 @@ export function ProfilePanel({
                                 />
                               </div>
                             )}
-                            {item.legend.trim() ? (
-                              <figcaption className="whitespace-pre-line px-2 py-2 text-[10px] leading-snug text-[#6b5f4f]">
-                                {item.legend}
-                              </figcaption>
-                            ) : null}
+                            <GalleryMediaCaption
+                              item={item}
+                              onSelectPerson={onSelectPerson}
+                            />
                           </figure>
                         ))}
                       </div>

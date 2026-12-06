@@ -104,6 +104,9 @@ function writeMedia(lines: string[], item: MediaItem) {
   lines.push(`1 FILE ${item.url.trim()}`);
   lines.push(`2 FORM ${imageFormatFromUrl(item.url)}`);
   writeMultilineText(lines, 1, "NOTE", item.legend);
+  if (item.date?.trim()) {
+    lines.push(`1 DATE ${item.date.trim()}`);
+  }
   if (item.kind === "act") {
     lines.push(`1 _MEDIA_KIND ACTE`);
   }

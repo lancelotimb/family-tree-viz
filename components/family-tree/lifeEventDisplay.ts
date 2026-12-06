@@ -61,29 +61,52 @@ type DateParts = {
   day?: number;
 };
 
+/** Parse a raw GEDCOM-style date string into year/month/day parts when possible. */
+export function parseGedcomDateParts(raw: string | null | undefined): DateParts | null {
+  if (!raw?.trim()) return null;
+
+  const trimmed = raw.trim().replace(/^ABT\s+/i, "");
+  const dmy = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return {
+      day: Number(dmy[1]),
+      month: Number(dmy[2]),
+      year: Number(dmy[3]),
+    };
+  }
+  const my = trimmed.match(/^(\d{1,2})\/(\d{4})$/);
+  if (my) {
+    return { month: Number(my[1]), year: Number(my[2]) };
+  }
+  const yearOnly = trimmed.match(/^(\d{4})$/);
+  if (yearOnly) return { year: Number(yearOnly[1]) };
+
+  const looseYear = trimmed.match(/\d{4}/g);
+  if (looseYear) return { year: Number(looseYear[looseYear.length - 1]) };
+
+  return null;
+}
+
 function parseLifeEventDateParts(event: LifeEvent | null | undefined): DateParts | null {
   if (!event) return null;
 
   if (event.date?.trim()) {
-    const trimmed = event.date.trim().replace(/^ABT\s+/i, "");
-    const dmy = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if (dmy) {
-      return {
-        day: Number(dmy[1]),
-        month: Number(dmy[2]),
-        year: Number(dmy[3]),
-      };
-    }
-    const my = trimmed.match(/^(\d{1,2})\/(\d{4})$/);
-    if (my) {
-      return { month: Number(my[1]), year: Number(my[2]) };
-    }
-    const yearOnly = trimmed.match(/^(\d{4})$/);
-    if (yearOnly) return { year: Number(yearOnly[1]) };
+    const parts = parseGedcomDateParts(event.date);
+    if (parts) return parts;
   }
 
   if (event.year !== null) return { year: event.year };
   return null;
+}
+
+/** True when `a` is clearly earlier than `b` (year-only compares years). */
+function isClearlyBefore(a: DateParts, b: DateParts): boolean {
+  if (hasFullDate(a) && hasFullDate(b)) {
+    if (a.year !== b.year) return a.year < b.year;
+    if (a.month !== b.month) return a.month! < b.month!;
+    return a.day! < b.day!;
+  }
+  return a.year < b.year;
 }
 
 function hasFullDate(parts: DateParts): boolean {
@@ -144,6 +167,40 @@ export function formatPersonAge(
   referenceDate: Date = new Date(),
 ): string | null {
   const age = computePersonAge(birth, death, referenceDate);
+  if (age === null) return null;
+  return age === 1 ? "1 an" : `${age} ans`;
+}
+
+/**
+ * Age in full years at a historical date (e.g. photo date).
+ * Returns null when birth/date are unknown, the person was not yet born,
+ * or they were already deceased by that date.
+ */
+export function computeAgeAtDate(
+  birth: LifeEvent,
+  atDateRaw: string,
+  death?: LifeEvent | null,
+): number | null {
+  const birthParts = parseLifeEventDateParts(birth);
+  const atParts = parseGedcomDateParts(atDateRaw);
+  if (!birthParts || !atParts) return null;
+
+  if (death) {
+    const deathParts = parseLifeEventDateParts(death);
+    if (deathParts && isClearlyBefore(deathParts, atParts)) return null;
+  }
+
+  if (isClearlyBefore(atParts, birthParts)) return null;
+
+  return ageBetween(birthParts, atParts);
+}
+
+export function formatAgeAtDate(
+  birth: LifeEvent,
+  atDateRaw: string,
+  death?: LifeEvent | null,
+): string | null {
+  const age = computeAgeAtDate(birth, atDateRaw, death);
   if (age === null) return null;
   return age === 1 ? "1 an" : `${age} ans`;
 }

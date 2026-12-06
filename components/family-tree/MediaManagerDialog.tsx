@@ -14,7 +14,11 @@ function mediaMatchesSearch(item: MediaItem, query: string): boolean {
   const trimmed = query.trim();
   if (!trimmed) return true;
 
-  if (normalizeSearchText(item.legend).includes(normalizeSearchText(trimmed))) {
+  const normalized = normalizeSearchText(trimmed);
+  if (normalizeSearchText(item.legend).includes(normalized)) {
+    return true;
+  }
+  if (item.date && normalizeSearchText(item.date).includes(normalized)) {
     return true;
   }
 
@@ -29,8 +33,10 @@ type MediaManagerDialogProps = {
   onClose: () => void;
 };
 
-const textareaClass =
+const inputClass =
   "mt-1 w-full rounded-lg border border-[#e8dfd0] bg-white px-3 py-2 text-sm text-[#3d3428] placeholder:text-[#c4b49a] focus:border-[#a8957a] focus:outline-none focus:ring-1 focus:ring-[#a8957a]";
+
+const textareaClass = inputClass;
 
 function MediaEditor({
   item,
@@ -45,6 +51,7 @@ function MediaEditor({
   const isNew = item === null;
   const [mediaId] = useState(() => item?.id ?? generateMediaId());
   const [legend, setLegend] = useState(item?.legend ?? "");
+  const [date, setDate] = useState(item?.date ?? "");
   const [taggedPersonIds, setTaggedPersonIds] = useState<string[]>(item?.taggedPersonIds ?? []);
   const [url, setUrl] = useState(item?.url ?? "");
   const [uploading, setUploading] = useState(false);
@@ -75,7 +82,7 @@ function MediaEditor({
       return;
     }
     setError(null);
-    const payload = { url, legend, taggedPersonIds };
+    const payload = { url, legend, date, taggedPersonIds };
     const ok = isNew
       ? await addMedia(mediaId, payload)
       : await updateMedia(mediaId, payload);
@@ -136,6 +143,16 @@ function MediaEditor({
               rows={4}
               placeholder="Décrivez la photo... Les retours à la ligne sont conservés."
               className={textareaClass}
+            />
+          </label>
+
+          <label className="block text-xs font-medium uppercase tracking-wide text-[#8b7d6b]">
+            Date
+            <input
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={inputClass}
+              placeholder="ex. 05/11/1923 ou 1923"
             />
           </label>
 
@@ -320,6 +337,7 @@ export function MediaManagerDialog({ open, onClose }: MediaManagerDialogProps) {
                           {item.legend.trim() || "Aucune légende"}
                         </p>
                         <p className="mt-1 text-xs text-[#8b7d6b]">
+                          {item.date?.trim() ? `${item.date.trim()} · ` : null}
                           {item.taggedPersonIds.length} identifié(s)
                         </p>
                       </div>

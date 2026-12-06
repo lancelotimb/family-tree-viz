@@ -63,6 +63,8 @@ export type MediaItem = {
   id: string;
   url: string;
   legend: string;
+  /** Raw GEDCOM `DATE` when present (e.g. `05/08/1743` or `1923`). */
+  date?: string;
   taggedPersonIds: string[];
   /** `gallery` for archive photos; `act` for birth/death/marriage certificates. */
   kind: "gallery" | "act";
