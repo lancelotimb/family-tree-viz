@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "personId est obligatoire pour les avatars" }, { status: 400 });
   }
   if (file.size > MAX_MEDIA_BYTES) {
-    return Response.json({ error: "Le fichier dépasse la limite de 5 Mo" }, { status: 400 });
+    return Response.json({ error: "Le fichier dépasse la limite de 7 Mo" }, { status: 400 });
   }
 
   const contentType = file.type || "application/octet-stream";
