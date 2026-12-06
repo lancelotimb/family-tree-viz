@@ -280,6 +280,10 @@ function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
     gender: parseGender(node),
     birth: parseEvent(birthNode, lookup) ?? { year: null },
     death: deathNode ? (parseEvent(deathNode, lookup) ?? { year: null }) : null,
+    occupation: childrenWith(node, "OCCU")
+      .map((n) => parseMultilineText(n).trim())
+      .filter(Boolean)
+      .join(", "),
     biography: childrenWith(node, "NOTE")
       .map((n) => parseMultilineText(n))
       .join(" ")

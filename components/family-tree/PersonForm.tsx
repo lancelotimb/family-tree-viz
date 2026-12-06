@@ -24,6 +24,7 @@ const emptyForm: PersonFormData = {
   birthPlace: "",
   deathYear: "",
   deathPlace: "",
+  occupation: "",
   biography: "",
   famc: null,
 };
@@ -166,6 +167,15 @@ function PersonForm({
           </select>
         </Field>
       ) : null}
+
+      <Field label="Profession">
+        <input
+          value={form.occupation}
+          onChange={(e) => updateField("occupation", e.target.value)}
+          className={inputClass}
+          placeholder="ex. Cultivateur, Prêtre…"
+        />
+      </Field>
 
       <Field label="Biographie">
         <textarea

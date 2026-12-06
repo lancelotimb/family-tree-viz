@@ -36,6 +36,8 @@ export type Individual = {
   gender: MemberGender;
   birth: LifeEvent;
   death: LifeEvent | null;
+  /** Occupation / métier (GEDCOM `OCCU`). */
+  occupation: string;
   biography: string;
   avatarUrl: string;
   /** Unions where this person is a partner (GEDCOM `FAMS`). */

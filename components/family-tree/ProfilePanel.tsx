@@ -380,6 +380,15 @@ export function ProfilePanel({
 
             {!editing ? (
               <div className="flex-1 overflow-y-auto px-6 py-5">
+                {profile.occupation.trim() ? (
+                  <section className="mb-8">
+                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Profession</h3>
+                    <p className="text-sm leading-relaxed text-[#5c5244]">
+                      {profile.occupation}
+                    </p>
+                  </section>
+                ) : null}
+
                 <section className="mb-8">
                   <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Biographie</h3>
                   <p className="whitespace-pre-line text-sm leading-relaxed text-[#5c5244]">

@@ -76,6 +76,7 @@ function writeIndividual(
   lines.push(`1 SEX ${individual.gender === "female" ? "F" : "M"}`);
   writeLifeEvent(lines, 1, "BIRT", individual.birth);
   writeLifeEvent(lines, 1, "DEAT", individual.death);
+  writeMultilineText(lines, 1, "OCCU", individual.occupation);
   writeMultilineText(lines, 1, "NOTE", individual.biography);
   if (individual.avatarUrl.trim()) {
     lines.push(`1 _AVATAR ${individual.avatarUrl.trim()}`);

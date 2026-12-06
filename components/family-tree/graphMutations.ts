@@ -12,6 +12,7 @@ export type PersonFormData = {
   birthPlace: string;
   deathYear: string;
   deathPlace: string;
+  occupation: string;
   biography: string;
   famc: string | null;
 };
@@ -83,6 +84,7 @@ export function individualToFormData(individual: Individual): PersonFormData {
     birthPlace: birth.place,
     deathYear: death.date,
     deathPlace: death.place,
+    occupation: individual.occupation,
     biography: individual.biography,
     famc: individual.famc,
   };
@@ -104,6 +106,7 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     gender: data.gender,
     birth,
     death,
+    occupation: data.occupation.trim(),
     biography: data.biography.trim(),
     avatarUrl: "",
     fams: [] as string[],
