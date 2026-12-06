@@ -1,12 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Search, X } from "lucide-react";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { searchIndex, type SearchEntry } from "./familyGraph";
 import { matchesPersonNameSearch } from "./personUtils";
 import { isBornByYear } from "./timeUtils";
 import { useGraphRevision } from "./useGraphRevision";
+
+type MenuPosition = {
+  top: number;
+  left: number;
+  width: number;
+  maxHeight: number;
+};
 
 type PersonSearchInputProps = {
   label: string;
@@ -67,9 +75,11 @@ export function PersonSearchInput({
   const listId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [menuPosition, setMenuPosition] = useState<MenuPosition | null>(null);
 
   const excluded = useMemo(() => {
     const ids = new Set<string>();
@@ -117,11 +127,53 @@ export function PersonSearchInput({
     inputRef.current?.focus();
   }, [onChange]);
 
+  const updateMenuPosition = useCallback(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const rect = container.getBoundingClientRect();
+    const gap = 6;
+    const preferredMaxHeight = 208; // max-h-52
+    const viewportPadding = 8;
+    const spaceBelow = window.innerHeight - rect.bottom - gap - viewportPadding;
+    const spaceAbove = rect.top - gap - viewportPadding;
+    const openUpward = spaceBelow < 140 && spaceAbove > spaceBelow;
+    const available = Math.max(96, openUpward ? spaceAbove : spaceBelow);
+    const maxHeight = Math.min(preferredMaxHeight, available);
+
+    setMenuPosition({
+      top: openUpward ? rect.top - gap - maxHeight : rect.bottom + gap,
+      left: rect.left,
+      width: rect.width,
+      maxHeight,
+    });
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!open || results.length === 0) {
+      setMenuPosition(null);
+      return;
+    }
+
+    updateMenuPosition();
+    window.addEventListener("resize", updateMenuPosition);
+    window.addEventListener("scroll", updateMenuPosition, true);
+    return () => {
+      window.removeEventListener("resize", updateMenuPosition);
+      window.removeEventListener("scroll", updateMenuPosition, true);
+    };
+  }, [open, results.length, updateMenuPosition]);
+
   useEffect(() => {
     const onPointerDown = (e: MouseEvent) => {
-      if (!containerRef.current?.contains(e.target as globalThis.Node)) {
-        setOpen(false);
+      const target = e.target as globalThis.Node;
+      if (
+        containerRef.current?.contains(target) ||
+        listRef.current?.contains(target)
+      ) {
+        return;
       }
+      setOpen(false);
     };
     document.addEventListener("mousedown", onPointerDown);
     return () => document.removeEventListener("mousedown", onPointerDown);
@@ -195,38 +247,50 @@ export function PersonSearchInput({
         ) : null}
       </div>
 
-      {open && results.length > 0 ? (
-        <ul
-          id={listId}
-          role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-50 max-h-52 overflow-y-auto rounded-xl border border-[#e8dfd0] bg-white/95 py-1 shadow-xl backdrop-blur-md"
-        >
-          {results.map((person, index) => (
-            <li key={person.id} role="option" aria-selected={index === activeIndex}>
-              <button
-                type="button"
-                onMouseEnter={() => setActiveIndex(index)}
-                onClick={() => selectPerson(person.id)}
-                className={`flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left transition-colors ${
-                  index === activeIndex ? "bg-[#f5efe4]" : "hover:bg-[#faf6ef]"
-                }`}
-              >
-                <SearchResultAvatar
-                  gender={person.gender}
-                  name={person.name}
-                  avatarUrl={person.avatarUrl}
-                />
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium text-[#3d3428]">{person.name}</p>
-                  <p className="text-xs text-[#8b7d6b]">
-                    {formatLifespan(person.birthYear, person.deathYear)}
-                  </p>
-                </div>
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      {open && results.length > 0 && menuPosition
+        ? createPortal(
+            <ul
+              ref={listRef}
+              id={listId}
+              role="listbox"
+              style={{
+                top: menuPosition.top,
+                left: menuPosition.left,
+                width: menuPosition.width,
+                maxHeight: menuPosition.maxHeight,
+              }}
+              className="fixed z-[80] overflow-y-auto rounded-xl border border-[#e8dfd0] bg-white/95 py-1 shadow-xl backdrop-blur-md"
+            >
+              {results.map((person, index) => (
+                <li key={person.id} role="option" aria-selected={index === activeIndex}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActiveIndex(index)}
+                    onClick={() => selectPerson(person.id)}
+                    className={`flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left transition-colors ${
+                      index === activeIndex ? "bg-[#f5efe4]" : "hover:bg-[#faf6ef]"
+                    }`}
+                  >
+                    <SearchResultAvatar
+                      gender={person.gender}
+                      name={person.name}
+                      avatarUrl={person.avatarUrl}
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-[#3d3428]">
+                        {person.name}
+                      </p>
+                      <p className="text-xs text-[#8b7d6b]">
+                        {formatLifespan(person.birthYear, person.deathYear)}
+                      </p>
+                    </div>
+                  </button>
+                </li>
+              ))}
+            </ul>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }
