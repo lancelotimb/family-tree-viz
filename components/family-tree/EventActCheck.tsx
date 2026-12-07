@@ -1,30 +1,50 @@
 "use client";
 
 import { getActMedia } from "./familyGraph";
+import type { LifeEvent } from "./types";
 import { useGraphRevision } from "./useGraphRevision";
 
+export type EventCitation = Pick<LifeEvent, "source" | "www" | "actMediaId">;
+
 type EventActCheckProps = {
-  actMediaId?: string | null;
-  /** Accessible label; defaults to French “Acte uploadé”. */
+  /** Primary life event citation (birth, death, marriage…). */
+  event?: EventCitation | null;
+  /** Optional fallback event (e.g. stillborn: birth or death). */
+  altEvent?: EventCitation | null;
+  /** Accessible label; defaults to French “Acte documenté”. */
   label?: string;
   className?: string;
   size?: number;
 };
 
+/** True when source text, digitized-register link, and act image are all set. */
+export function hasCompleteActEvidence(
+  event: EventCitation | null | undefined,
+): boolean {
+  return Boolean(
+    event?.source?.trim() &&
+      event?.www?.trim() &&
+      getActMedia(event.actMediaId),
+  );
+}
+
 /**
- * Filled circle with a punched-out check, shown when a civil-registry act
- * image is linked to an event. Inherits `currentColor` from surrounding text.
+ * Filled circle with a punched-out check, shown when a civil-registry act is
+ * fully documented (source + link + image). Inherits `currentColor`.
  */
 export function EventActCheck({
-  actMediaId,
-  label = "Acte uploadé",
+  event,
+  altEvent,
+  label = "Acte documenté",
   className = "h-3 w-3 shrink-0",
   size,
 }: EventActCheckProps) {
   const graphRevision = useGraphRevision();
   void graphRevision;
 
-  if (!getActMedia(actMediaId)) return null;
+  if (!hasCompleteActEvidence(event) && !hasCompleteActEvidence(altEvent)) {
+    return null;
+  }
 
   return (
     <svg

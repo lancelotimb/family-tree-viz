@@ -229,6 +229,33 @@ export function formatAgeAtDate(
   return age === 1 ? "1 an" : `${age} ans`;
 }
 
+/**
+ * True when birth and death share the same exact calendar day
+ * (day + month + year). Year-only or month/year matches do not count.
+ */
+export function isSameExactLifeDate(
+  birth: LifeEvent | null | undefined,
+  death: LifeEvent | null | undefined,
+): boolean {
+  const a = parseLifeEventDateParts(birth);
+  const b = parseLifeEventDateParts(death);
+  if (!a || !b || !hasFullDate(a) || !hasFullDate(b)) return false;
+  return a.year === b.year && a.month === b.month && a.day === b.day;
+}
+
+/** Compact birth–death years for tree cards (collapses identical exact dates). */
+export function formatCardLifeSpanYears(
+  birthYear: number | null | undefined,
+  deathYear: number | null | undefined,
+  birth?: LifeEvent | null,
+  death?: LifeEvent | null,
+): string {
+  const birthLabel = birthYear ?? "?";
+  if (deathYear == null) return `${birthLabel} –`;
+  if (isSameExactLifeDate(birth, death)) return String(deathYear);
+  return `${birthLabel} – ${deathYear}`;
+}
+
 /** Birth–death year range for compact subtitles. */
 export function formatLifeSpanYears(
   birth: LifeEvent,
@@ -236,7 +263,10 @@ export function formatLifeSpanYears(
 ): string {
   const birthYear = birth.year ?? "?";
   const deathYear = death?.year ?? null;
-  if (deathYear !== null) return `${birthYear} – ${deathYear}`;
+  if (deathYear !== null) {
+    if (isSameExactLifeDate(birth, death)) return String(deathYear);
+    return `${birthYear} – ${deathYear}`;
+  }
   return `n. ${birthYear}`;
 }
 
@@ -260,7 +290,10 @@ export function formatLifeSpan(
   const birthLabel = formatLifeEventDate(birth);
   const deathLabel = formatLifeEventDate(death);
 
-  if (birthLabel && deathLabel) return `${birthLabel} – ${deathLabel}`;
+  if (birthLabel && deathLabel) {
+    if (isSameExactLifeDate(birth, death)) return birthLabel;
+    return `${birthLabel} – ${deathLabel}`;
+  }
   if (birthLabel) return `n. ${birthLabel}`;
   if (deathLabel) return `† ${deathLabel}`;
   return "Dates inconnues";

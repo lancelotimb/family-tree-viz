@@ -373,21 +373,6 @@ export function ProfilePanel({
                   </section>
                 ) : null}
 
-                {profile.residences.length > 0 ? (
-                  <section className="mb-8">
-                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
-                      Adresses
-                    </h3>
-                    <ul className="space-y-2">
-                      {profile.residences.map((residence, index) => (
-                        <li key={index}>
-                          <ResidenceCard residence={residence} />
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                ) : null}
-
                 {profile.biography.trim() ? (
                   <section className="mb-8">
                     <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Biographie</h3>
@@ -609,7 +594,13 @@ export function ProfilePanel({
                   )}
                 </section>
 
-                <section className={hasBurialDetails(profile.burial) ? "mb-8" : undefined}>
+                <section
+                  className={
+                    profile.residences.length > 0 || hasBurialDetails(profile.burial)
+                      ? "mb-8"
+                      : undefined
+                  }
+                >
                   {gallery.length > 0 ? (
                     <>
                       <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
@@ -661,6 +652,21 @@ export function ProfilePanel({
                     </>
                   ) : null}
                 </section>
+
+                {profile.residences.length > 0 ? (
+                  <section className={hasBurialDetails(profile.burial) ? "mb-8" : undefined}>
+                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
+                      Adresses
+                    </h3>
+                    <ul className="space-y-2">
+                      {profile.residences.map((residence, index) => (
+                        <li key={index}>
+                          <ResidenceCard residence={residence} />
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                ) : null}
 
                 {hasBurialDetails(profile.burial) ? (
                   <section>
