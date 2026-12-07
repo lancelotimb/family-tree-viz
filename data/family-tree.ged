@@ -847,6 +847,59 @@
 3 CITY Marseille
 3 POST 13006
 3 CTRY France
+1 OCCU Prêtre
+1 NOTE Prêtre : « M. l'abbé Albert Girard » figure parmi les enfants qui font dire les messes pour leur mère, veuve Charles Girard, en 1895 et 1896. C'est le seul abbé de la fratrie.
+2 CONT Très probablement « l'abbé Girard, directeur du pensionnat du Sacré-Cœur » cité parmi les frères et sœurs dans l'avis de décès d'Elise (1898) : l'Indicateur marseillais de 1895 à 1903 donne « Girard (l'abbé), directeur du Sacré-Cœur, rue Barthélemy 22 », sous l'abbé Sicard, supérieur, sans prénom (ex. 1900, p. 415 : https://gallica.bnf.fr/ark:/12148/bpt6k9750909q/f415.item). À ne pas confondre avec Albert Girard, avocat, chemin de la Corniche 14, cité dans les mêmes annuaires.
+2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+1 FAMC @F_Girard_1@
+0 @G_AlexandreAlbert@ INDI
+1 NAME Marie Alexandre Marie Albert Casimir /GIRARD/
+2 GIVN Marie Alexandre Marie Albert Casimir
+2 SURN GIRARD
+1 SEX M
+1 BIRT
+2 DATE 25/04/1849
+2 PLAC Marseille
+2 SOUR AD13, 201 E 2757, Marseille, naissances, avril 1849, registre 1, vue 41 (page de droite), acte n° 1175 (déclaré le 26/04/1849 à 10 h ¼). Né la veille à 1 h du matin rue Piscatoris n° 16, fils de Charles Pierre Gustave Aimé Girard, 31 ans, layetier, et de Marie Anne Béatrix Guion, 21 ans ; témoins François Ravel (?), 45 ans, layetier, rue Vierge-de-la-Garde n° 8, et Jean Conte, 57 ans, layetier. Table décennale 1843-1852 (201 E, TD 27, vue 55).
+3 WWW https://www.archives13.fr/ark:/40700/vta72bece2541593a31/daogrp/0/layout:table
+1 RESI
+2 DATE 1849
+2 PLAC Marseille
+2 ADDR 16 Rue Piscatoris
+3 CITY Marseille
+3 POST 13006
+3 CTRY France
+1 DEAT
+2 DATE 08/08/1850
+2 PLAC Marseille
+2 SOUR AD13, 201 E 3014, Marseille, décès, août 1850, registre 3, vue 24 (page de gauche, f° 81), acte n° 477 (déclaré le 09/08/1850 à midi et demi). Décédé la veille à 7 h du soir chez ses père et mère, rue Piscatoris n° 16, âgé de seize mois, fils de Charles Pierre Gustave Aimé Girard, layetier, et de Marie Anne Béatrix Guion, sans profession ; déclarants Joseph Bonillaume Colombe (?), 35 ans, fabricant de verre, boulevard du Musée n° 84, et François Daguillard (?), 39 ans, fabricant de verre, rue Neuve-de-l'Amandier n° 14. Table décennale des décès 1843-1852, lettre G (201 E, TD 33, vue 85) : « Girard, Marie Alexd. Albert Casr., f. Ch. P. Gustave Aimé, 9 [août] ».
+3 WWW https://www.archives13.fr/ark:/40700/vta73461cc86a77d3ae/daogrp/0/layout:table
+1 NOTE Premier enfant connu de Charles Girard et de Béatrix Guion. Mort à seize mois, le 08/08/1850, au domicile familial de la rue Piscatoris ; son frère né en 1857 reçoit à son tour le prénom d'Albert.
+2 CONT Inhumation non trouvée. En 1850, le cimetière de Marseille était le cimetière catholique Saint-Charles : le cimetière Saint-Pierre n'a ouvert qu'en 1855 et les registres d'inhumation en ligne aux AM Marseille ne commencent qu'en 1858. Il ne peut donc pas avoir été inhumé directement dans le tombeau familial de Saint-Pierre (Midi, carré 11, 2e rangée, n° 11, où sa mère est inhumée en 1895). Un transfert ultérieur de ses restes reste possible mais n'est pas documenté.
+2 CONT Aucune concession au nom de Girard dans le registre des concessions perpétuelles couvrant juin à novembre 1850 (AM Marseille, 2088 W 15, concessions n° 2707 à 2763, vues 901 à 1006, https://archives.marseille.fr/ark:/82766/3925870.3925964/dao/0/layout:linear) : il a probablement été inhumé en fosse temporaire.
+1 FAMC @F_Girard_1@
+0 @G_Baptistine@ INDI
+1 NAME Marie Anne Baptistine /GIRARD/
+2 GIVN Marie Anne Baptistine
+2 _RUFNAME Baptistine
+2 SURN GIRARD
+1 SEX F
+1 BIRT
+2 DATE 24/03/1851
+2 PLAC Marseille
+2 SOUR AD13, 201 E 3632, Marseille, naissances, mars 1851, registre 2, vue 30 (page de droite), acte n° 825 (déclaré le 25/03/1851 à midi). Née la veille à 5 h du matin rue Piscatoris n° 16, fille de Charles Pierre Gustave Aimé Girard, 33 ans, layetier, et de Marie Anne Béatrix Guion, 23 ans, sans profession ; témoins Jean Conte, 58 ans, et Jean Antoine Conte, 25 ans, layetiers. Table décennale 1843-1852 (201 E, TD 27, vue 64) : « Girard, Marie Anne Bapt., Ch. Gustave Aimé, 25 [mars] ».
+3 WWW https://www.archives13.fr/ark:/40700/vta924a59bdd3542ff3/daogrp/0/layout:table
+1 RESI
+2 DATE 1851
+2 PLAC Marseille
+2 ADDR 16 Rue Piscatoris
+3 CITY Marseille
+3 POST 13006
+3 CTRY France
+1 OCCU Religieuse de la Visitation
+1 NOTE Fille de Charles Girard et de Béatrix Guion : nommée parmi les enfants qui font dire les messes pour « leur mère », veuve Charles Girard, en 1895 (« Mlle Baptistine Girard ») et 1896 (« Mlle Baptistine Girard, religieuse à la Visitation »).
+2 CONT En 1898, « Mlle Baptistine Girard, religieuse au premier monastère de la Visitation » (Marseille) figure parmi les frères et sœurs dans l'avis de décès de sa sœur Elise.
+2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 1 FAMC @F_Girard_1@
 0 @G_Alice@ INDI
 1 NAME Alice /GAYDON/
@@ -976,6 +1029,8 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
+1 NOTE Probablement décédé avant novembre 1895 : absent de la liste des enfants qui font dire les messes pour leur mère, veuve Charles Girard, en 1895 et 1896, ainsi que de l'avis de décès de sa sœur Elise en 1898 (non vérifié dans l'état civil).
+2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item).
 1 FAMC @F_Girard_1@
 0 @G_Charles3@ INDI
 1 NAME Charles /GAYDON/
@@ -1302,6 +1357,7 @@
 0 @G_Victorine2@ INDI
 1 NAME Victorine Joséphine Marie Marguerite /GIRARD/
 2 GIVN Victorine Joséphine Marie Marguerite
+2 _RUFNAME Marguerite
 2 SURN GIRARD
 1 SEX F
 1 BIRT
@@ -1317,7 +1373,19 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
+1 NOTE Dite « Marguerite ». Encore « Mlle Marguerite Girard » le 08/11/1895, puis « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896 : mariée entre ces deux dates. En 1898, « Mme Marguerite Blanchard née Girard, M. Blanchard, huissier, et leur fille ».
+2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+1 FAMS @F_Blanchard_1@
 1 FAMC @F_Girard_1@
+0 @G_GBlanchard@ INDI
+1 NAME Georges /BLANCHARD/
+2 GIVN Georges
+2 SURN BLANCHARD
+1 SEX M
+1 OCCU Huissier
+1 NOTE Mari de Marguerite Girard, dit « M. Georges Blanchard » en 1896 et « M. Blanchard, huissier » en 1898 dans les avis de la famille Girard. Une fille connue en 1898, prénom inconnu.
+2 CONT Sources : Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+1 FAMS @F_Blanchard_1@
 0 @G_VRuau@ INDI
 1 NAME Victor /RUAU/
 2 GIVN Victor
@@ -1485,6 +1553,12 @@
 2 SOUR AD30, 5 E 7147, La Grand-Combe, décès 1898-1902, vue 11, acte n° 50 (enfant mort-né, déclaré le 06/03/1898).
 3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/LA_GRAND_COMBE/REGISTRES/FRAD030_132_00061?s=FRAD030_132_05MI380058_0744.jpg&e=FRAD030_132_05MI380058_1055.jpg&levelDescription=FRAD030_RPEC_LA_GRAND_COMBE_de-55
 2 OBJE @M_act_22@
+1 BURI
+2 DATE 08/03/1898
+2 PLAC Pont-Saint-Esprit
+2 NOTE Lieu et date déduits : très probablement inhumé avec sa mère, Elise Girard, morte en couches le même jour, dont les obsèques ont eu lieu à Pont-Saint-Esprit le 08/03/1898. Aucune source ne le mentionne directement.
+2 SOUR Le Journal du Midi (Nîmes), 08/03/1898, p. 3, rubrique Grand'Combe, nécrologie de sa mère : « Les obsèques auront lieu aujourd'hui à Pont-Saint-Esprit (Gard). »
+3 WWW https://gallica.bnf.fr/ark:/12148/bd6t510024910/f3.item
 1 FAMC @F_Imb_5@
 0 @I_G2@ INDI
 1 NAME Garçon-mort-né /IMBERTON/
@@ -1640,6 +1714,8 @@
 1 SEX M
 1 BIRT
 2 DATE 24/09/1844
+1 NOTE Décédé avant le 10/03/1898 : sa femme est alors dite « Mme veuve Pauline Argout, née Imberton » dans l'avis de décès de sa belle-sœur Elise Girard.
+2 CONT Source : Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 1 FAMS @F_Argout_1@
 0 @I_Karine@ INDI
 1 NAME Karine /IMBERTON/
@@ -1841,6 +1917,8 @@
 1 BIRT
 2 DATE 20/02/1865
 2 PLAC St Marcel d'Ardèche
+2 SOUR AD07, Saint-Marcel-d'Ardèche, naissances 1865, NC 17065, acte n° 7 (déclaré le 20/02/1865 à 10 h par le père, Paul Benoît Imberton ; né le même jour à 2 h du matin), vue 7.
+3 WWW https://archives.ardeche.fr/ark:/39673/vta7b9a7c3edca48eaf/daogrp/0/7
 2 OBJE @M_act_2@
 1 DEAT
 2 DATE 12/03/1945
@@ -1891,6 +1969,14 @@
 2 SOUR AD30, 5 E 7147, La Grand-Combe, décès 1898-1902, vue 12, acte n° 51 (déclaré le 06/03/1898). Décédée à 20 h 30 à la Clède, âgée de 30 ans.
 3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/LA_GRAND_COMBE/REGISTRES/FRAD030_132_00061?s=FRAD030_132_05MI380058_0744.jpg&e=FRAD030_132_05MI380058_1055.jpg&levelDescription=FRAD030_RPEC_LA_GRAND_COMBE_de-55
 2 OBJE @M_act_21@
+1 BURI
+2 DATE 08/03/1898
+2 PLAC Pont-Saint-Esprit
+2 NOTE Obsèques à Pont-Saint-Esprit le 08/03/1898 (« aujourd'hui » dans le Journal du Midi daté du mardi 8 mars) ; tombe exacte non vérifiée, probablement le caveau de la famille Imberton.
+3 CONT Messe de sortie de deuil le samedi 11/03/1898 à 10 h, église Saint-Adrien (Prado), Marseille : avis de décès et de messe, Le Petit Marseillais, 10/03/1898, p. 3 (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+3 CONT Absente du registre des inhumations du cimetière Saint-Pierre de Marseille (AM Marseille, 2049 W 41, mars 1898) et de sa table annuelle (2052 W 6, lettres G et I).
+2 SOUR Le Journal du Midi (Nîmes), 08/03/1898, p. 3, rubrique Grand'Combe, nécrologie : « Les obsèques auront lieu aujourd'hui à Pont-Saint-Esprit (Gard). »
+3 WWW https://gallica.bnf.fr/ark:/12148/bd6t510024910/f3.item
 1 RESI
 2 DATE 1867
 2 PLAC Marseille
@@ -1982,6 +2068,8 @@
 1 SEX F
 1 BIRT
 2 DATE 25/05/1855
+1 NOTE Toujours vivante le 10/03/1898 : « Mme veuve Pauline Argout, née Imberton, et ses enfants (de Pont-Saint-Esprit, Gard) » figurent parmi la famille qui fait part du décès de sa belle-sœur Elise Girard. Elle est donc décédée après mars 1898 et habitait alors Pont-Saint-Esprit.
+2 CONT Source : Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 1 FAMS @F_Argout_1@
 1 FAMC @F_Imb_3@
 0 @I_PaulJ@ INDI
@@ -2999,6 +3087,8 @@
 0 @F_Girard_1@ FAM
 1 HUSB @G_Charles@
 1 WIFE @G_MABeatrix@
+1 CHIL @G_AlexandreAlbert@
+1 CHIL @G_Baptistine@
 1 CHIL @G_Victor@
 1 CHIL @G_Albert@
 1 CHIL @G_Victorine1@
@@ -3010,6 +3100,13 @@
 2 SOUR AD13, 201 E 3239, Marseille, mariages, février 1848, registre 1, vue 38, acte n° 138.
 3 WWW https://www.archives13.fr/ark:/40700/vtaa55aacb1c8366631/daogrp/0/layout:table
 2 OBJE @M_act_10@
+0 @F_Blanchard_1@ FAM
+1 HUSB @G_GBlanchard@
+1 WIFE @G_Victorine2@
+1 MARR
+2 DATE BET 08/11/1895 AND 03/11/1896
+2 NOTE Mariage déduit des avis de messe pour Mme veuve Charles Girard : « Mlle Marguerite Girard » le 08/11/1895, « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896. Acte non trouvé.
+2 SOUR Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item)
 0 @F_Girard_2@ FAM
 1 HUSB @G_PGirard@
 1 WIFE @G_PSollier@
@@ -3060,6 +3157,8 @@
 1 MARR
 2 DATE 16/07/1900
 2 PLAC Pont Saint Esprit
+2 SOUR AD30, Pont-Saint-Esprit, publications de mariage et mariages 1893-1902, 5 E 8675, mariages 1900, acte n° 13 (16/07/1900), vue 404.
+3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/PONT_SAINT_ESPRIT/REGISTRES/FRAD030_202_00167?s=FRAD030_202_5E86750000_0404.jpg&e=FRAD030_202_5E86750000_0470.jpg&levelDescription=FRAD030_RPEC_PONT_SAINT_ESPRIT_de-100
 2 OBJE @M_act_7@
 0 @F_Imb_5@ FAM
 1 HUSB @I_MPierre@
@@ -3068,7 +3167,9 @@
 1 CHIL @I_G1@
 1 MARR
 2 DATE 29/01/1895
-2 PLAC Pont Saint Esprit
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 2038, mariages 1895, registre 2 (8 janvier - 25 mai), folio 75, vue 40 (acte du 29/01/1895 ; table annuelle 4 E 134). Publication de mariage à Pont-Saint-Esprit (AD30, 5 E 8675), image jointe.
+3 WWW https://archives.marseille.fr/ark:/82766/504975.3165699/daogrp/0/40
 2 OBJE @M_act_6@
 0 @F_Imb_6@ FAM
 1 HUSB @I_MNPaul@
