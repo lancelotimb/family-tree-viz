@@ -2,13 +2,17 @@ import type { BranchColor } from "./branchPalette";
 
 export type MemberGender = "male" | "female";
 
-/** A dated, optionally-placed life event (GEDCOM BIRT / DEAT / MARR …). */
+/** A dated, optionally-placed life event (GEDCOM BIRT / DEAT / BURI / MARR …). */
 export type LifeEvent = {
   /** Raw GEDCOM DATE value when present (e.g. `05/08/1743`). */
   date?: string;
   /** Parsed four-digit year, or null when the GEDCOM date is absent/unparseable. */
   year: number | null;
   place?: string;
+  /** Precise location lines (GEDCOM `ADDR` under the event — e.g. plot / grave). */
+  address?: string;
+  /** Free-form note under the event (GEDCOM `NOTE`). */
+  note?: string;
   /** Civil-registry act image (`OBJE` nested under the event in GEDCOM). */
   actMediaId?: string;
   /** Source citation text (GEDCOM `SOUR` under the event, inline or resolved). */
@@ -57,6 +61,8 @@ export type Individual = {
   gender: MemberGender;
   birth: LifeEvent;
   death: LifeEvent | null;
+  /** Burial / interment (GEDCOM `BURI`). */
+  burial: LifeEvent | null;
   /** Known residences / precise addresses (GEDCOM `RESI`). */
   residences: Residence[];
   /** Occupation / métier (GEDCOM `OCCU`). */

@@ -39,6 +39,7 @@ import {
   removeMediaFromGraph,
   removeUnionFromGraph,
   updateBirthCitationInGraph,
+  updateBurialCitationInGraph,
   updateDeathCitationInGraph,
   updateMarriageCitationInGraph,
   updateMediaInGraph,
@@ -71,6 +72,7 @@ type FamilyGraphContextValue = {
   setMarriageAct: (unionId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
   updateBirthCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
   updateDeathCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
+  updateBurialCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
   updateMarriageCitation: (unionId: string, citation: EventCitationData) => Promise<boolean>;
   removeEventAct: (mediaId: string) => Promise<boolean>;
   updateUnion: (unionId: string, data: UnionFormData) => Promise<{ ok: boolean; error?: string }>;
@@ -316,6 +318,15 @@ export function FamilyGraphProvider({
     [persistGraph],
   );
 
+  const updateBurialCitation = useCallback(
+    async (personId: string, citation: EventCitationData) => {
+      const next = updateBurialCitationInGraph(getFullGraph(), personId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
   const updateMarriageCitation = useCallback(
     async (unionId: string, citation: EventCitationData) => {
       const next = updateMarriageCitationInGraph(getFullGraph(), unionId, citation);
@@ -400,6 +411,7 @@ export function FamilyGraphProvider({
       setMarriageAct,
       updateBirthCitation,
       updateDeathCitation,
+      updateBurialCitation,
       updateMarriageCitation,
       removeEventAct,
       updateUnion,
@@ -429,6 +441,7 @@ export function FamilyGraphProvider({
       setMarriageAct,
       updateBirthCitation,
       updateDeathCitation,
+      updateBurialCitation,
       updateMarriageCitation,
       removeEventAct,
       updateUnion,
@@ -471,6 +484,7 @@ export function useFamilyGraphAdmin(): FamilyGraphContextValue {
       setMarriageAct: async () => false,
       updateBirthCitation: async () => false,
       updateDeathCitation: async () => false,
+      updateBurialCitation: async () => false,
       updateMarriageCitation: async () => false,
       removeEventAct: async () => false,
       updateUnion: async () => ({ ok: false }),

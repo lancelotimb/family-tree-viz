@@ -29,6 +29,10 @@ export type PersonFormData = {
   birthPlace: string;
   deathYear: string;
   deathPlace: string;
+  burialDate: string;
+  burialPlace: string;
+  burialAddress: string;
+  burialNote: string;
   residences: ResidenceFormData[];
   occupation: string;
   biography: string;
@@ -62,6 +66,27 @@ function buildLifeEvent(yearStr: string, placeStr: string): LifeEvent | null {
     year,
     place,
     date: dateInput || undefined,
+  };
+}
+
+function buildBurialEvent(
+  dateStr: string,
+  placeStr: string,
+  addressStr: string,
+  noteStr: string,
+): LifeEvent | null {
+  const dateInput = dateStr.trim();
+  const year = parseYearInput(dateInput);
+  const place = placeStr.trim();
+  const address = addressStr.trim();
+  const note = noteStr.trim();
+  if (!dateInput && !place && !address && !note) return null;
+  return {
+    year,
+    date: dateInput || undefined,
+    ...(place ? { place } : {}),
+    ...(address ? { address } : {}),
+    ...(note ? { note } : {}),
   };
 }
 
@@ -135,6 +160,7 @@ function splitFormGivenNames(givenNames: string): {
 export function individualToFormData(individual: Individual): PersonFormData {
   const birth = lifeEventToForm(individual.birth);
   const death = lifeEventToForm(individual.death);
+  const burial = lifeEventToForm(individual.burial);
   return {
     givenNames: allGivenNames(individual),
     usedGivenName: individual.usedGivenName,
@@ -144,6 +170,10 @@ export function individualToFormData(individual: Individual): PersonFormData {
     birthPlace: birth.place,
     deathYear: death.date,
     deathPlace: death.place,
+    burialDate: burial.date,
+    burialPlace: burial.place,
+    burialAddress: individual.burial?.address ?? "",
+    burialNote: individual.burial?.note ?? "",
     residences: individual.residences.map(residenceToForm),
     occupation: individual.occupation,
     biography: individual.biography,
@@ -157,6 +187,12 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
   const usedGivenName = data.usedGivenName.trim();
   const birth = buildLifeEvent(data.birthYear, data.birthPlace) ?? { year: null };
   const death = buildLifeEvent(data.deathYear, data.deathPlace);
+  const burial = buildBurialEvent(
+    data.burialDate,
+    data.burialPlace,
+    data.burialAddress,
+    data.burialNote,
+  );
   const residences = data.residences
     .map(buildResidence)
     .filter((residence): residence is Residence => residence !== null);
@@ -170,6 +206,7 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     gender: data.gender,
     birth,
     death,
+    burial,
     residences,
     occupation: data.occupation.trim(),
     biography: data.biography.trim(),
@@ -215,6 +252,7 @@ export function cloneGraph(graph: FamilyGraph): FamilyGraph {
           fams: [...person.fams],
           birth: { ...person.birth },
           death: person.death ? { ...person.death } : null,
+          burial: person.burial ? { ...person.burial } : null,
           residences: person.residences.map((residence) => ({ ...residence })),
         },
       ]),
@@ -260,6 +298,17 @@ export function updatePersonInGraph(
     } else {
       updated.death = { year: null };
       copyLifeEventExtras(updated.death, existing.death);
+    }
+  }
+  if (
+    existing.burial &&
+    (existing.burial.actMediaId || existing.burial.source || existing.burial.www)
+  ) {
+    if (updated.burial) {
+      copyLifeEventExtras(updated.burial, existing.burial);
+    } else {
+      updated.burial = { year: null };
+      copyLifeEventExtras(updated.burial, existing.burial);
     }
   }
 
@@ -844,6 +893,19 @@ export function updateDeathCitationInGraph(
   if (!person) return graph;
   person.death = person.death ?? { year: null };
   applyCitation(person.death, citation);
+  return next;
+}
+
+export function updateBurialCitationInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  person.burial = person.burial ?? { year: null };
+  applyCitation(person.burial, citation);
   return next;
 }
 

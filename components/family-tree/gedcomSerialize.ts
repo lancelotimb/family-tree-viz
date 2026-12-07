@@ -56,14 +56,18 @@ function writeLifeEvent(lines: string[], level: number, tag: string, event: Life
   const dateValue =
     event.date?.trim() || (event.year !== null ? String(event.year) : "");
   const hasPlace = Boolean(event.place?.trim());
+  const address = event.address?.trim() ?? "";
+  const note = event.note?.trim() ?? "";
   const actMediaId = event.actMediaId?.trim();
   const hasSource = Boolean(event.source?.trim() || event.www?.trim());
-  if (!dateValue && !hasPlace && !actMediaId && !hasSource) return;
+  if (!dateValue && !hasPlace && !address && !note && !actMediaId && !hasSource) return;
 
   lines.push(`${level} ${tag}`);
   if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
   if (hasPlace) lines.push(`${level + 1} PLAC ${event.place!.trim()}`);
+  if (address) writeMultilineText(lines, level + 1, "ADDR", address);
   writeEventSource(lines, level + 1, event.source, event.www);
+  if (note) writeMultilineText(lines, level + 1, "NOTE", note);
   if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);
 }
 
@@ -109,6 +113,7 @@ function writeIndividual(
   lines.push(`1 SEX ${individual.gender === "female" ? "F" : "M"}`);
   writeLifeEvent(lines, 1, "BIRT", individual.birth);
   writeLifeEvent(lines, 1, "DEAT", individual.death);
+  writeLifeEvent(lines, 1, "BURI", individual.burial);
   for (const residence of individual.residences) {
     writeResidence(lines, 1, residence);
   }

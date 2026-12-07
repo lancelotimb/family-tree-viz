@@ -129,6 +129,7 @@ export function ProfilePanel({
     setMarriageAct,
     updateBirthCitation,
     updateDeathCitation,
+    updateBurialCitation,
     updateMarriageCitation,
     removeEventAct,
     updateMedia,
@@ -609,7 +610,11 @@ export function ProfilePanel({
                   )}
                 </section>
 
-                <section>
+                <section
+                  className={
+                    hasBurialDetails(profile.burial) || adminMode ? "mb-8" : undefined
+                  }
+                >
                   {gallery.length > 0 ? (
                     <>
                       <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
@@ -661,6 +666,26 @@ export function ProfilePanel({
                     </>
                   ) : null}
                 </section>
+
+                {hasBurialDetails(profile.burial) || adminMode ? (
+                  <section>
+                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
+                      Inhumation
+                    </h3>
+                    <div className="flex flex-col gap-1.5">
+                      <BurialCard burial={profile.burial} />
+                      <EventSourceControls
+                        source={profile.burial?.source}
+                        www={profile.burial?.www}
+                        adminMode={adminMode}
+                        saving={saving}
+                        onSave={(source, www) =>
+                          updateBurialCitation(profile.id, { source, www })
+                        }
+                      />
+                    </div>
+                  </section>
+                ) : null}
               </div>
               </>
             )}
@@ -718,6 +743,56 @@ function LifeEventBox({ label, event }: { label: string; event: LifeEvent | null
       ) : (
         <p className="mt-1 text-sm text-[#c4b49a]">—</p>
       )}
+    </div>
+  );
+}
+
+function hasBurialDetails(burial: LifeEvent | null | undefined): boolean {
+  if (!burial) return false;
+  return Boolean(
+    formatLifeEventDate(burial) ||
+      burial.place?.trim() ||
+      burial.address?.trim() ||
+      burial.note?.trim() ||
+      burial.source?.trim() ||
+      burial.www?.trim(),
+  );
+}
+
+function BurialCard({ burial }: { burial: LifeEvent | null }) {
+  const date = burial ? formatLifeEventDate(burial) : null;
+  const place = burial?.place?.trim() || null;
+  const address = burial?.address?.trim() || null;
+  const note = burial?.note?.trim() || null;
+  const hasLocation = Boolean(place || address);
+
+  return (
+    <div className="rounded-lg border border-[#e8dfd0] bg-white px-3 py-2.5">
+      <div className="flex items-center justify-between gap-1">
+        <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+          {date ?? "Inhumation"}
+        </p>
+        <EventSourceInfoButton source={burial?.source} www={burial?.www} />
+      </div>
+      <div className="mt-1.5 flex items-start gap-1.5">
+        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a8957a]" aria-hidden />
+        <div className="min-w-0 space-y-0.5 text-sm leading-snug text-[#5c5244]">
+          {place ? <p>{place}</p> : null}
+          {address ? (
+            <p className={`whitespace-pre-line ${place ? "text-xs text-[#8b7d6b]" : ""}`}>
+              {address}
+            </p>
+          ) : null}
+          {!hasLocation ? (
+            <p className="text-[#c4b49a]">Lieu non précisé</p>
+          ) : null}
+        </div>
+      </div>
+      {note ? (
+        <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[#6b5f4f]">
+          {note}
+        </p>
+      ) : null}
     </div>
   );
 }

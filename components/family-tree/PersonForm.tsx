@@ -24,6 +24,10 @@ const emptyForm: PersonFormData = {
   birthPlace: "",
   deathYear: "",
   deathPlace: "",
+  burialDate: "",
+  burialPlace: "",
+  burialAddress: "",
+  burialNote: "",
   residences: [],
   occupation: "",
   biography: "",
@@ -175,6 +179,46 @@ function PersonForm({
             value={form.deathPlace}
             onChange={(e) => updateField("deathPlace", e.target.value)}
             className={inputClass}
+          />
+        </Field>
+      </div>
+
+      <div className="space-y-3 rounded-lg border border-[#e8dfd0] bg-[#fffef9] p-3">
+        <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+          Inhumation / cimetière (BURI)
+        </p>
+        <div className="grid grid-cols-2 gap-3">
+          <Field label="Date d'inhumation">
+            <input
+              value={form.burialDate}
+              onChange={(e) => updateField("burialDate", e.target.value)}
+              className={inputClass}
+              placeholder="ex. 15 JUN 1968"
+            />
+          </Field>
+          <Field label="Lieu / cimetière (PLAC)">
+            <input
+              value={form.burialPlace}
+              onChange={(e) => updateField("burialPlace", e.target.value)}
+              className={inputClass}
+              placeholder="ex. Cimetière de Loyasse, Lyon, France"
+            />
+          </Field>
+        </div>
+        <Field label="Emplacement précis (ADDR)">
+          <textarea
+            value={form.burialAddress}
+            onChange={(e) => updateField("burialAddress", e.target.value)}
+            className={`${inputClass} min-h-16 resize-y`}
+            placeholder="ex. Carré 12, allée B, tombe 45"
+          />
+        </Field>
+        <Field label="Note (NOTE)">
+          <textarea
+            value={form.burialNote}
+            onChange={(e) => updateField("burialNote", e.target.value)}
+            className={`${inputClass} min-h-16 resize-y`}
+            placeholder="ex. Concession perpétuelle n°1234"
           />
         </Field>
       </div>

@@ -163,13 +163,19 @@ function parseEvent(
   const date = child(node, "DATE")?.value?.trim();
   const actObje = child(node, "OBJE");
   const actMediaId = actObje?.value ? stripPointer(actObje.value) : undefined;
-  const hasPlace = Boolean(child(node, "PLAC")?.value?.trim());
+  const place = child(node, "PLAC")?.value?.trim();
+  const address = parseAddressLines(child(node, "ADDR"));
+  const note = parseMultilineText(child(node, "NOTE")).trim();
   const { source, www } = parseEventSource(node, lookup);
-  if (!date && !hasPlace && !actMediaId && !source && !www) return null;
+  if (!date && !place && !address && !note && !actMediaId && !source && !www) {
+    return null;
+  }
   return {
     date: date || undefined,
     year: parseYear(node),
-    place: child(node, "PLAC")?.value,
+    place: place || undefined,
+    ...(address ? { address } : {}),
+    ...(note ? { note } : {}),
     actMediaId,
     ...(source ? { source } : {}),
     ...(www ? { www } : {}),
@@ -348,6 +354,7 @@ function parseGender(node: GedcomNode): MemberGender {
 function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
   const birthNode = child(node, "BIRT");
   const deathNode = child(node, "DEAT");
+  const burialNode = child(node, "BURI");
   const { name, usedGivenName, displayName, middleNames, familyName } = parseName(node);
 
   return {
@@ -360,6 +367,7 @@ function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
     gender: parseGender(node),
     birth: parseEvent(birthNode, lookup) ?? { year: null },
     death: deathNode ? (parseEvent(deathNode, lookup) ?? { year: null }) : null,
+    burial: burialNode ? (parseEvent(burialNode, lookup) ?? { year: null }) : null,
     residences: parseResidences(node),
     occupation: childrenWith(node, "OCCU")
       .map((n) => parseMultilineText(n).trim())
