@@ -33,6 +33,8 @@ export type PersonFormData = {
   burialPlace: string;
   burialAddress: string;
   burialNote: string;
+  burialSource: string;
+  burialWww: string;
   residences: ResidenceFormData[];
   occupation: string;
   biography: string;
@@ -74,19 +76,25 @@ function buildBurialEvent(
   placeStr: string,
   addressStr: string,
   noteStr: string,
+  sourceStr: string,
+  wwwStr: string,
 ): LifeEvent | null {
   const dateInput = dateStr.trim();
   const year = parseYearInput(dateInput);
   const place = placeStr.trim();
   const address = addressStr.trim();
   const note = noteStr.trim();
-  if (!dateInput && !place && !address && !note) return null;
+  const source = sourceStr.trim();
+  const www = wwwStr.trim();
+  if (!dateInput && !place && !address && !note && !source && !www) return null;
   return {
     year,
     date: dateInput || undefined,
     ...(place ? { place } : {}),
     ...(address ? { address } : {}),
     ...(note ? { note } : {}),
+    ...(source ? { source } : {}),
+    ...(www ? { www } : {}),
   };
 }
 
@@ -174,6 +182,8 @@ export function individualToFormData(individual: Individual): PersonFormData {
     burialPlace: burial.place,
     burialAddress: individual.burial?.address ?? "",
     burialNote: individual.burial?.note ?? "",
+    burialSource: individual.burial?.source ?? "",
+    burialWww: individual.burial?.www ?? "",
     residences: individual.residences.map(residenceToForm),
     occupation: individual.occupation,
     biography: individual.biography,
@@ -192,6 +202,8 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     data.burialPlace,
     data.burialAddress,
     data.burialNote,
+    data.burialSource,
+    data.burialWww,
   );
   const residences = data.residences
     .map(buildResidence)
@@ -300,15 +312,12 @@ export function updatePersonInGraph(
       copyLifeEventExtras(updated.death, existing.death);
     }
   }
-  if (
-    existing.burial &&
-    (existing.burial.actMediaId || existing.burial.source || existing.burial.www)
-  ) {
+  // Burial source/www come from the person form; only preserve linked act media.
+  if (existing.burial?.actMediaId) {
     if (updated.burial) {
-      copyLifeEventExtras(updated.burial, existing.burial);
+      updated.burial.actMediaId = existing.burial.actMediaId;
     } else {
-      updated.burial = { year: null };
-      copyLifeEventExtras(updated.burial, existing.burial);
+      updated.burial = { year: null, actMediaId: existing.burial.actMediaId };
     }
   }
 
@@ -893,19 +902,6 @@ export function updateDeathCitationInGraph(
   if (!person) return graph;
   person.death = person.death ?? { year: null };
   applyCitation(person.death, citation);
-  return next;
-}
-
-export function updateBurialCitationInGraph(
-  graph: FamilyGraph,
-  personId: string,
-  citation: EventCitationData,
-): FamilyGraph {
-  const next = cloneGraph(graph);
-  const person = next.individuals[personId];
-  if (!person) return graph;
-  person.burial = person.burial ?? { year: null };
-  applyCitation(person.burial, citation);
   return next;
 }
 

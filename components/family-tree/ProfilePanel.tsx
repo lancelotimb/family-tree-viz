@@ -129,7 +129,6 @@ export function ProfilePanel({
     setMarriageAct,
     updateBirthCitation,
     updateDeathCitation,
-    updateBurialCitation,
     updateMarriageCitation,
     removeEventAct,
     updateMedia,
@@ -610,11 +609,7 @@ export function ProfilePanel({
                   )}
                 </section>
 
-                <section
-                  className={
-                    hasBurialDetails(profile.burial) || adminMode ? "mb-8" : undefined
-                  }
-                >
+                <section className={hasBurialDetails(profile.burial) ? "mb-8" : undefined}>
                   {gallery.length > 0 ? (
                     <>
                       <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
@@ -667,23 +662,12 @@ export function ProfilePanel({
                   ) : null}
                 </section>
 
-                {hasBurialDetails(profile.burial) || adminMode ? (
+                {hasBurialDetails(profile.burial) ? (
                   <section>
                     <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
                       Inhumation
                     </h3>
-                    <div className="flex flex-col gap-1.5">
-                      <BurialCard burial={profile.burial} />
-                      <EventSourceControls
-                        source={profile.burial?.source}
-                        www={profile.burial?.www}
-                        adminMode={adminMode}
-                        saving={saving}
-                        onSave={(source, www) =>
-                          updateBurialCitation(profile.id, { source, www })
-                        }
-                      />
-                    </div>
+                    <BurialCard burial={profile.burial} />
                   </section>
                 ) : null}
               </div>
@@ -747,7 +731,9 @@ function LifeEventBox({ label, event }: { label: string; event: LifeEvent | null
   );
 }
 
-function hasBurialDetails(burial: LifeEvent | null | undefined): boolean {
+function hasBurialDetails(
+  burial: LifeEvent | null | undefined,
+): burial is LifeEvent {
   if (!burial) return false;
   return Boolean(
     formatLifeEventDate(burial) ||

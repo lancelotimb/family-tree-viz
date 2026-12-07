@@ -1,11 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Loader2, Plus, Trash2 } from "lucide-react";
+import { useEffect, useId, useState } from "react";
+import { ChevronDown, Loader2, Plus, Trash2 } from "lucide-react";
 import type { PersonFormData, ResidenceFormData } from "./graphMutations";
 import { emptyResidenceForm, individualToFormData } from "./graphMutations";
 import type { Individual } from "./types";
 import { useUnionOptions } from "./FamilyGraphContext";
+
+function hasBurialFormData(data: PersonFormData): boolean {
+  return Boolean(
+    data.burialDate.trim() ||
+      data.burialPlace.trim() ||
+      data.burialAddress.trim() ||
+      data.burialNote.trim() ||
+      data.burialSource.trim() ||
+      data.burialWww.trim(),
+  );
+}
 
 type PersonFormProps = {
   initial: PersonFormData;
@@ -28,6 +39,8 @@ const emptyForm: PersonFormData = {
   burialPlace: "",
   burialAddress: "",
   burialNote: "",
+  burialSource: "",
+  burialWww: "",
   residences: [],
   occupation: "",
   biography: "",
@@ -50,12 +63,15 @@ function PersonForm({
   showBirthFamily = false,
 }: PersonFormProps) {
   const unionOptions = useUnionOptions();
+  const burialPanelId = useId();
   const [form, setForm] = useState<PersonFormData>(initial);
+  const [burialOpen, setBurialOpen] = useState(() => hasBurialFormData(initial));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     setForm(initial);
+    setBurialOpen(hasBurialFormData(initial));
     setError(null);
   }, [initial]);
 
@@ -183,44 +199,84 @@ function PersonForm({
         </Field>
       </div>
 
-      <div className="space-y-3 rounded-lg border border-[#e8dfd0] bg-[#fffef9] p-3">
-        <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
-          Inhumation / cimetière (BURI)
-        </p>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Date d'inhumation">
-            <input
-              value={form.burialDate}
-              onChange={(e) => updateField("burialDate", e.target.value)}
-              className={inputClass}
-              placeholder="ex. 15 JUN 1968"
+      <div className="rounded-lg border border-[#e8dfd0] bg-[#fffef9] p-3">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+            Inhumation / cimetière (BURI)
+          </p>
+          <button
+            type="button"
+            onClick={() => setBurialOpen((open) => !open)}
+            className="inline-flex rounded-md p-1 text-[#a8957a] transition-colors hover:bg-[#f0e8da] hover:text-[#6b5f4f]"
+            aria-expanded={burialOpen}
+            aria-controls={burialPanelId}
+            aria-label={
+              burialOpen
+                ? "Replier la section inhumation"
+                : "Déplier la section inhumation"
+            }
+          >
+            <ChevronDown
+              className={`h-4 w-4 transition-transform ${burialOpen ? "rotate-180" : ""}`}
+              aria-hidden
             />
-          </Field>
-          <Field label="Lieu / cimetière (PLAC)">
-            <input
-              value={form.burialPlace}
-              onChange={(e) => updateField("burialPlace", e.target.value)}
-              className={inputClass}
-              placeholder="ex. Cimetière de Loyasse, Lyon, France"
-            />
-          </Field>
+          </button>
         </div>
-        <Field label="Emplacement précis (ADDR)">
-          <textarea
-            value={form.burialAddress}
-            onChange={(e) => updateField("burialAddress", e.target.value)}
-            className={`${inputClass} min-h-16 resize-y`}
-            placeholder="ex. Carré 12, allée B, tombe 45"
-          />
-        </Field>
-        <Field label="Note (NOTE)">
-          <textarea
-            value={form.burialNote}
-            onChange={(e) => updateField("burialNote", e.target.value)}
-            className={`${inputClass} min-h-16 resize-y`}
-            placeholder="ex. Concession perpétuelle n°1234"
-          />
-        </Field>
+        {burialOpen ? (
+          <div id={burialPanelId} className="mt-3 space-y-3">
+            <div className="grid grid-cols-2 gap-3">
+              <Field label="Date d'inhumation">
+                <input
+                  value={form.burialDate}
+                  onChange={(e) => updateField("burialDate", e.target.value)}
+                  className={inputClass}
+                  placeholder="ex. 15 JUN 1968"
+                />
+              </Field>
+              <Field label="Lieu / cimetière (PLAC)">
+                <input
+                  value={form.burialPlace}
+                  onChange={(e) => updateField("burialPlace", e.target.value)}
+                  className={inputClass}
+                  placeholder="ex. Cimetière de Loyasse, Lyon, France"
+                />
+              </Field>
+            </div>
+            <Field label="Emplacement précis (ADDR)">
+              <textarea
+                value={form.burialAddress}
+                onChange={(e) => updateField("burialAddress", e.target.value)}
+                className={`${inputClass} min-h-16 resize-y`}
+                placeholder="ex. Carré 12, allée B, tombe 45"
+              />
+            </Field>
+            <Field label="Note (NOTE)">
+              <textarea
+                value={form.burialNote}
+                onChange={(e) => updateField("burialNote", e.target.value)}
+                className={`${inputClass} min-h-16 resize-y`}
+                placeholder="ex. Concession perpétuelle n°1234"
+              />
+            </Field>
+            <Field label="Source (SOUR)">
+              <textarea
+                value={form.burialSource}
+                onChange={(e) => updateField("burialSource", e.target.value)}
+                className={`${inputClass} min-h-16 resize-y`}
+                placeholder="ex. Registre d'inhumation, cimetière de Loyasse"
+              />
+            </Field>
+            <Field label="Lien (WWW)">
+              <input
+                type="url"
+                value={form.burialWww}
+                onChange={(e) => updateField("burialWww", e.target.value)}
+                className={inputClass}
+                placeholder="https://…"
+              />
+            </Field>
+          </div>
+        ) : null}
       </div>
 
       {showBirthFamily ? (
