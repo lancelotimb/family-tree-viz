@@ -1676,8 +1676,13 @@
 1 SEX M
 1 BIRT
 2 DATE 08/06/1901
+2 PLAC La Grand-Combe
 1 DEAT
 2 DATE 08/06/1901
+2 PLAC La Grand-Combe
+2 SOUR AD30, 5 E 7147, La Grand-Combe, décès 1898-1902, vue 224 (page de gauche), acte n° 125 (enfant mort-né, déclaré le 08/06/1901).
+3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/LA_GRAND_COMBE/REGISTRES/FRAD030_132_00061?s=FRAD030_132_05MI380058_0744.jpg&e=FRAD030_132_05MI380058_1055.jpg&levelDescription=FRAD030_RPEC_LA_GRAND_COMBE_de-55
+2 NOTE Enfant sans vie de sexe masculin, né vers 13 h chez ses parents, rue de la République (La Grand-Combe) ; déclaré à 16 h par son père, Hippolyte Imberton, notaire. Témoins : Lagagne, chargé de recouvrements, 31 ans, et Duchon (lecture à confirmer), employé aux mines, 24 ans.
 1 FAMC @F_Imb_4@
 0 @I_Geoffrey@ INDI
 1 NAME Geoffrey /IMBERTON/
@@ -1721,6 +1726,8 @@
 1 DEAT
 2 DATE 07/12/1945
 2 PLAC Pont Saint-Esprit
+2 SOUR AD30, Pont-Saint-Esprit, table décennale des décès 1943-1952 (TD 275), vue 54, « Imberton née Varenne Joséphine Antoinette », 07/12/1945, acte n° 102 (registre des décès 1945, 5 E 9052 ; acte lui-même non retrouvé).
+3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/PONT_SAINT_ESPRIT/TABLES_DECENNALES/FRAD030_202_TD275?s=FRAD030_202_TD02750000_0038.jpg&e=FRAD030_202_TD02750000_0108.jpg&levelDescription=FRAD030_RPEC_PONT_SAINT_ESPRIT_de-53
 1 NOTE Joséphine Antoinette IMBERTON née VARENNE, fille de Dominique Alexis VARENNE et de Claudine Lise Pierrette Joséphine ROLLET
 1 _AVATAR /api/media/serve/media/avatars/I_JAVarenne/65907c0b-3fb5-4bd0-a31d-05d81e021e48.webp
 1 OBJE @M_pdf_006aa657990734_40@
@@ -1995,10 +2002,16 @@
 1 BIRT
 2 DATE 25/12/1895
 2 PLAC La Grand Combe
+2 SOUR AD30, 5 E 7142, La Grand-Combe, naissances 1895-1897, vue 92 (page de gauche), acte n° 520 (déclaré le 26/12/1895).
+3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/LA_GRAND_COMBE/REGISTRES/FRAD030_132_00015?s=FRAD030_132_05MI380057_0205.jpg&e=FRAD030_132_05MI380057_0491.jpg&levelDescription=FRAD030_RPEC_LA_GRAND_COMBE_de-48
+2 NOTE Né à la Clède (La Grand-Combe) ; déclaré à 14 h par son père, Hippolyte Imberton, notaire (30 ans, demeurant à la Clède). Mention marginale du mariage à Lyon (3e arr.) le 05/11/1923 avec Berthe Gabrielle Darodes.
 2 OBJE @M_act_1@
 1 DEAT
 2 DATE 09/03/1932
 2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 2818658, décès 1932, acte n° 308 (dressé le 10/03/1932).
+3 WWW https://archives.marseille.fr/ark:/82766/2699971
+2 NOTE Décédé à 20 h, rue du Dr Heckel (numéro à confirmer) ; négociant domicilié à Salon-de-Provence, époux de Berthe Darodes, fils d'Hippolyte Imberton et d'Élisabeth Girard. Décès déclaré par Édouard Péré, employé, rue Pythéas 1.
 1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907, et il faut croire qu'ils ont entretenu cette relation puisque Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923.
 2 CONT 
 2 CONT Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE (un parent de sa belle-mère) un négoce d'huiles et de savons.
