@@ -11,7 +11,9 @@
     "lint": "eslint",
     "pdf-media:extract": "npx tsx scripts/extract-pdf-media.ts",
     "pdf-media:apply": "npx tsx scripts/apply-pdf-media-import.ts",
-    "seed-gedcom-blob": "npx tsx scripts/seed-gedcom-blob.ts"
+    "seed-gedcom-blob": "npx tsx scripts/seed-gedcom-blob.ts",
+    "pull-gedcom": "npx tsx scripts/pull-gedcom.ts",
+    "push-gedcom": "npx tsx scripts/push-gedcom.ts"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",
