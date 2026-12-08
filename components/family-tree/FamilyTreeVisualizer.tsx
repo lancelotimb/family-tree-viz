@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ReactFlow,
   ReactFlowProvider,
@@ -64,8 +65,31 @@ import type { FamilyTree3DControls } from "./FamilyTree3D";
 import type { FamilyNodeData } from "./types";
 import { VisibleStatsOverlay } from "./VisibleStatsOverlay";
 import { computeVisibleStats } from "./visibleStats";
+import {
+  loadViewPrefs,
+  restoreVisibleFamilyNames,
+  saveViewPrefs,
+} from "./viewPrefsStorage";
 
 const currentCalendarYear = new Date().getFullYear();
+
+/** Query param used to deep-link a lineage focus (person or union id). */
+const LINEAGE_SEARCH_PARAM = "lineage";
+
+function resolveLineageFocus(id: string | null): {
+  focusPersonId: string;
+  focusUnionId: string;
+} {
+  if (!id) return { focusPersonId: "", focusUnionId: "" };
+  if (individuals[id]) return { focusPersonId: id, focusUnionId: "" };
+  if (unions[id]) return { focusPersonId: "", focusUnionId: id };
+  return { focusPersonId: "", focusUnionId: "" };
+}
+
+function resolvePathPersonId(id: string | null | undefined): string {
+  if (!id) return "";
+  return individuals[id] ? id : "";
+}
 
 /**
  * The 3D view depends on three.js / WebGL, which only run in the browser, so it
@@ -153,6 +177,16 @@ function layoutPersonIdsKey(personIds: Set<string> | null): string {
 function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
   const graphRevision = useGraphRevision();
   const { adminMode, addPerson, addMarriage, updateUnion, removeUnion, saving } = useFamilyGraphAdmin();
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const storedViewPrefs = useMemo(() => loadViewPrefs(), []);
+  const initialLineageFocus = useMemo(() => {
+    if (searchParams.has(LINEAGE_SEARCH_PARAM)) {
+      return resolveLineageFocus(searchParams.get(LINEAGE_SEARCH_PARAM));
+    }
+    return resolveLineageFocus(storedViewPrefs?.lineageId ?? null);
+  }, [searchParams, storedViewPrefs]);
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [mediaManagerOpen, setMediaManagerOpen] = useState(false);
   const [editUnionId, setEditUnionId] = useState<string | null>(null);
@@ -173,28 +207,54 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
   } | null>(null);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
-  const [greyDeceased, setGreyDeceased] = useState(false);
-  const [colorByFamily, setColorByFamily] = useState(true);
-  const [centerParents, setCenterParents] = useState(false);
-  const [showNamesOnly2D, setShowNamesOnly2D] = useState(false);
-  const [showNamesOnly3D, setShowNamesOnly3D] = useState(true);
-  const [visibleFamilyNames, setVisibleFamilyNames] = useState<Set<string>>(
-    () => new Set(allFamilyNames),
+  const [greyDeceased, setGreyDeceased] = useState(
+    () => storedViewPrefs?.greyDeceased ?? false,
   );
-  const [pathFromId, setPathFromId] = useState("");
-  const [pathToId, setPathToId] = useState("");
-  const [focusPersonId, setFocusPersonId] = useState("");
-  const [focusUnionId, setFocusUnionId] = useState("");
+  const [colorByFamily, setColorByFamily] = useState(
+    () => storedViewPrefs?.colorByFamily ?? true,
+  );
+  const [centerParents, setCenterParents] = useState(
+    () => storedViewPrefs?.centerParents ?? false,
+  );
+  const [showNamesOnly2D, setShowNamesOnly2D] = useState(
+    () => storedViewPrefs?.showNamesOnly2D ?? false,
+  );
+  const [showNamesOnly3D, setShowNamesOnly3D] = useState(
+    () => storedViewPrefs?.showNamesOnly3D ?? true,
+  );
+  const [visibleFamilyNames, setVisibleFamilyNames] = useState<Set<string>>(() =>
+    restoreVisibleFamilyNames(allFamilyNames, storedViewPrefs),
+  );
+  const [pathFromId, setPathFromId] = useState(
+    () => resolvePathPersonId(storedViewPrefs?.pathFromId),
+  );
+  const [pathToId, setPathToId] = useState(
+    () => resolvePathPersonId(storedViewPrefs?.pathToId),
+  );
+  const [focusPersonId, setFocusPersonId] = useState(
+    () => initialLineageFocus.focusPersonId,
+  );
+  const [focusUnionId, setFocusUnionId] = useState(
+    () => initialLineageFocus.focusUnionId,
+  );
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [settingsSidebarExpanded, setSettingsSidebarExpanded] = useState(true);
+  const [settingsSidebarExpanded, setSettingsSidebarExpanded] = useState(
+    () => storedViewPrefs?.settingsSidebarExpanded ?? true,
+  );
   const [searchOpen, setSearchOpen] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [contextMenuTarget, setContextMenuTarget] =
     useState<NodeContextMenuTarget | null>(null);
   const [layoutRequestNonce, setLayoutRequestNonce] = useState(0);
-  const [timeTravelOpen, setTimeTravelOpen] = useState(false);
-  const [timeTravelYear, setTimeTravelYear] = useState(currentCalendarYear);
-  const [viewMode, setViewMode] = useState<ViewMode>("2d");
+  const [timeTravelOpen, setTimeTravelOpen] = useState(
+    () => storedViewPrefs?.timeTravelOpen ?? false,
+  );
+  const [timeTravelYear, setTimeTravelYear] = useState(
+    () => storedViewPrefs?.timeTravelYear ?? currentCalendarYear,
+  );
+  const [viewMode, setViewMode] = useState<ViewMode>(
+    () => storedViewPrefs?.viewMode ?? "2d",
+  );
   const controls3DRef = useRef<FamilyTree3DControls | null>(null);
   const suppressNextNodeClickRef = useRef(false);
   const instanceRef = useRef<ReactFlowInstance<Node<FamilyNodeData>, Edge> | null>(
@@ -404,6 +464,55 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
     },
     [bumpLayoutRequest],
   );
+
+  useEffect(() => {
+    const lineageId = focusPersonId || focusUnionId;
+    const params = new URLSearchParams(searchParams.toString());
+    if (lineageId) {
+      params.set(LINEAGE_SEARCH_PARAM, lineageId);
+    } else {
+      params.delete(LINEAGE_SEARCH_PARAM);
+    }
+    const nextQuery = params.toString();
+    const currentQuery = searchParams.toString();
+    if (nextQuery === currentQuery) return;
+    router.replace(nextQuery ? `${pathname}?${nextQuery}` : pathname, { scroll: false });
+  }, [focusPersonId, focusUnionId, pathname, router, searchParams]);
+
+  useEffect(() => {
+    saveViewPrefs({
+      greyDeceased,
+      colorByFamily,
+      centerParents,
+      showNamesOnly2D,
+      showNamesOnly3D,
+      visibleFamilyNames: [...visibleFamilyNames],
+      knownFamilyNames: allFamilyNames,
+      pathFromId,
+      pathToId,
+      lineageId: focusPersonId || focusUnionId,
+      viewMode,
+      timeTravelOpen,
+      timeTravelYear,
+      settingsSidebarExpanded,
+    });
+  }, [
+    greyDeceased,
+    colorByFamily,
+    centerParents,
+    showNamesOnly2D,
+    showNamesOnly3D,
+    visibleFamilyNames,
+    allFamilyNames,
+    pathFromId,
+    pathToId,
+    focusPersonId,
+    focusUnionId,
+    viewMode,
+    timeTravelOpen,
+    timeTravelYear,
+    settingsSidebarExpanded,
+  ]);
 
   const closeContextMenu = useCallback(() => {
     setContextMenuTarget(null);
@@ -792,6 +901,7 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
+      if (e.defaultPrevented) return;
       if (searchOpen) return;
 
       if (contextMenuTarget) {
@@ -1068,7 +1178,9 @@ export function FamilyTreeVisualizer({
 } = {}) {
   return (
     <ReactFlowProvider>
-      <FamilyTreeCanvas onAdminLogout={onAdminLogout} />
+      <Suspense fallback={null}>
+        <FamilyTreeCanvas onAdminLogout={onAdminLogout} />
+      </Suspense>
     </ReactFlowProvider>
   );
 }

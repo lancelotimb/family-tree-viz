@@ -1,4 +1,12 @@
-import type { FamilyGraph, Individual, LifeEvent, MediaItem, Union } from "./types";
+import type {
+  FamilyGraph,
+  Individual,
+  LifeEvent,
+  MediaItem,
+  OtherSource,
+  Residence,
+  Union,
+} from "./types";
 import { allGivenNames } from "./gedcomParser";
 import { writeMultilineText } from "./gedcomText";
 
@@ -25,18 +33,84 @@ function formatGedcomName(individual: Individual): string {
   return `${allGivenNames(individual)} /${individual.familyName}/`;
 }
 
+/** Emit inline `SOUR` (+ optional `WWW`) under a life event for interop. */
+function writeEventSource(
+  lines: string[],
+  level: number,
+  source?: string,
+  www?: string,
+) {
+  const sourceText = source?.trim() ?? "";
+  const wwwText = www?.trim() ?? "";
+  if (!sourceText && !wwwText) return;
+
+  if (sourceText) {
+    writeMultilineText(lines, level, "SOUR", sourceText);
+  } else {
+    lines.push(`${level} SOUR`);
+  }
+  if (wwwText) lines.push(`${level + 1} WWW ${wwwText}`);
+}
+
 function writeLifeEvent(lines: string[], level: number, tag: string, event: LifeEvent | null) {
   if (!event) return;
   const dateValue =
     event.date?.trim() || (event.year !== null ? String(event.year) : "");
   const hasPlace = Boolean(event.place?.trim());
+  const address = event.address?.trim() ?? "";
+  const note = event.note?.trim() ?? "";
   const actMediaId = event.actMediaId?.trim();
-  if (!dateValue && !hasPlace && !actMediaId) return;
+  const hasSource = Boolean(event.source?.trim() || event.www?.trim());
+  if (!dateValue && !hasPlace && !address && !note && !actMediaId && !hasSource) return;
 
   lines.push(`${level} ${tag}`);
   if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
   if (hasPlace) lines.push(`${level + 1} PLAC ${event.place!.trim()}`);
+  if (address) writeMultilineText(lines, level + 1, "ADDR", address);
+  writeEventSource(lines, level + 1, event.source, event.www);
+  if (note) writeMultilineText(lines, level + 1, "NOTE", note);
   if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);
+}
+
+function writeOtherSource(lines: string[], level: number, source: OtherSource) {
+  const description = source.description?.trim() ?? "";
+  const www = source.www?.trim() ?? "";
+  const mediaId = source.mediaId?.trim() ?? "";
+  if (!description && !www && !mediaId) return;
+
+  if (description) {
+    writeMultilineText(lines, level, "_OSRC", description);
+  } else {
+    lines.push(`${level} _OSRC`);
+  }
+  if (www) lines.push(`${level + 1} WWW ${www}`);
+  if (mediaId) lines.push(`${level + 1} OBJE ${pointer(mediaId)}`);
+}
+
+function writeResidence(lines: string[], level: number, residence: Residence) {
+  const dateValue =
+    residence.date?.trim() || (residence.year !== null ? String(residence.year) : "");
+  const place = residence.place?.trim() ?? "";
+  const address = residence.address?.trim() ?? "";
+  const city = residence.city?.trim() ?? "";
+  const postalCode = residence.postalCode?.trim() ?? "";
+  const country = residence.country?.trim() ?? "";
+  if (!dateValue && !place && !address && !city && !postalCode && !country) return;
+
+  lines.push(`${level} RESI`);
+  if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
+  if (place) lines.push(`${level + 1} PLAC ${place}`);
+
+  if (address || city || postalCode || country) {
+    if (address) {
+      writeMultilineText(lines, level + 1, "ADDR", address);
+    } else {
+      lines.push(`${level + 1} ADDR`);
+    }
+    if (city) lines.push(`${level + 2} CITY ${city}`);
+    if (postalCode) lines.push(`${level + 2} POST ${postalCode}`);
+    if (country) lines.push(`${level + 2} CTRY ${country}`);
+  }
 }
 
 function writeIndividual(
@@ -55,9 +129,17 @@ function writeIndividual(
   lines.push(`1 SEX ${individual.gender === "female" ? "F" : "M"}`);
   writeLifeEvent(lines, 1, "BIRT", individual.birth);
   writeLifeEvent(lines, 1, "DEAT", individual.death);
+  writeLifeEvent(lines, 1, "BURI", individual.burial);
+  for (const residence of individual.residences) {
+    writeResidence(lines, 1, residence);
+  }
+  writeMultilineText(lines, 1, "OCCU", individual.occupation);
   writeMultilineText(lines, 1, "NOTE", individual.biography);
   if (individual.avatarUrl.trim()) {
     lines.push(`1 _AVATAR ${individual.avatarUrl.trim()}`);
+  }
+  for (const otherSource of individual.otherSources ?? []) {
+    writeOtherSource(lines, 1, otherSource);
   }
   for (const item of Object.values(media)) {
     if (item.kind === "act") continue;
@@ -104,6 +186,9 @@ function writeMedia(lines: string[], item: MediaItem) {
   lines.push(`1 FILE ${item.url.trim()}`);
   lines.push(`2 FORM ${imageFormatFromUrl(item.url)}`);
   writeMultilineText(lines, 1, "NOTE", item.legend);
+  if (item.date?.trim()) {
+    lines.push(`1 DATE ${item.date.trim()}`);
+  }
   if (item.kind === "act") {
     lines.push(`1 _MEDIA_KIND ACTE`);
   }

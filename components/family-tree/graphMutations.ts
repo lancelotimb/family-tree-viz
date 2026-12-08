@@ -1,5 +1,23 @@
 import { allGivenNames, resolveDisplayName, splitGivenName } from "./gedcomParser";
-import type { FamilyGraph, Individual, LifeEvent, MediaItem, MemberGender, Union } from "./types";
+import type {
+  FamilyGraph,
+  Individual,
+  LifeEvent,
+  MediaItem,
+  MemberGender,
+  OtherSource,
+  Residence,
+  Union,
+} from "./types";
+
+export type ResidenceFormData = {
+  date: string;
+  place: string;
+  address: string;
+  city: string;
+  postalCode: string;
+  country: string;
+};
 
 export type PersonFormData = {
   /** All legal given names (civil registry order), space-separated. */
@@ -12,9 +30,28 @@ export type PersonFormData = {
   birthPlace: string;
   deathYear: string;
   deathPlace: string;
+  burialDate: string;
+  burialPlace: string;
+  burialAddress: string;
+  burialNote: string;
+  burialSource: string;
+  burialWww: string;
+  residences: ResidenceFormData[];
+  occupation: string;
   biography: string;
   famc: string | null;
 };
+
+export function emptyResidenceForm(): ResidenceFormData {
+  return {
+    date: "",
+    place: "",
+    address: "",
+    city: "",
+    postalCode: "",
+    country: "",
+  };
+}
 
 function parseYearInput(value: string): number | null {
   const trimmed = value.trim();
@@ -33,6 +70,84 @@ function buildLifeEvent(yearStr: string, placeStr: string): LifeEvent | null {
     place,
     date: dateInput || undefined,
   };
+}
+
+function buildBurialEvent(
+  dateStr: string,
+  placeStr: string,
+  addressStr: string,
+  noteStr: string,
+  sourceStr: string,
+  wwwStr: string,
+): LifeEvent | null {
+  const dateInput = dateStr.trim();
+  const year = parseYearInput(dateInput);
+  const place = placeStr.trim();
+  const address = addressStr.trim();
+  const note = noteStr.trim();
+  const source = sourceStr.trim();
+  const www = wwwStr.trim();
+  if (!dateInput && !place && !address && !note && !source && !www) return null;
+  return {
+    year,
+    date: dateInput || undefined,
+    ...(place ? { place } : {}),
+    ...(address ? { address } : {}),
+    ...(note ? { note } : {}),
+    ...(source ? { source } : {}),
+    ...(www ? { www } : {}),
+  };
+}
+
+function residenceToForm(residence: Residence): ResidenceFormData {
+  return {
+    date: residence.date ?? (residence.year !== null ? String(residence.year) : ""),
+    place: residence.place ?? "",
+    address: residence.address ?? "",
+    city: residence.city ?? "",
+    postalCode: residence.postalCode ?? "",
+    country: residence.country ?? "",
+  };
+}
+
+function buildResidence(data: ResidenceFormData): Residence | null {
+  const dateInput = data.date.trim();
+  const year = parseYearInput(dateInput);
+  const place = data.place.trim();
+  const address = data.address.trim();
+  const city = data.city.trim();
+  const postalCode = data.postalCode.trim();
+  const country = data.country.trim();
+  if (!dateInput && !place && !address && !city && !postalCode && !country) return null;
+  return {
+    year,
+    date: dateInput || undefined,
+    ...(place ? { place } : {}),
+    ...(address ? { address } : {}),
+    ...(city ? { city } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(country ? { country } : {}),
+  };
+}
+
+/** Preserve act media + SOUR/WWW citation across form rebuilds of a life event. */
+function copyLifeEventExtras(target: LifeEvent, source: LifeEvent | null | undefined): void {
+  if (!source) return;
+  if (source.actMediaId) target.actMediaId = source.actMediaId;
+  if (source.source?.trim()) target.source = source.source;
+  if (source.www?.trim()) target.www = source.www;
+}
+
+function applyCitation(
+  event: LifeEvent,
+  citation: { source: string; www: string },
+): void {
+  const source = citation.source.trim();
+  const www = citation.www.trim();
+  if (source) event.source = source;
+  else delete event.source;
+  if (www) event.www = www;
+  else delete event.www;
 }
 
 function buildName(givenNames: string, familyName: string): string {
@@ -54,6 +169,7 @@ function splitFormGivenNames(givenNames: string): {
 export function individualToFormData(individual: Individual): PersonFormData {
   const birth = lifeEventToForm(individual.birth);
   const death = lifeEventToForm(individual.death);
+  const burial = lifeEventToForm(individual.burial);
   return {
     givenNames: allGivenNames(individual),
     usedGivenName: individual.usedGivenName,
@@ -63,6 +179,14 @@ export function individualToFormData(individual: Individual): PersonFormData {
     birthPlace: birth.place,
     deathYear: death.date,
     deathPlace: death.place,
+    burialDate: burial.date,
+    burialPlace: burial.place,
+    burialAddress: individual.burial?.address ?? "",
+    burialNote: individual.burial?.note ?? "",
+    burialSource: individual.burial?.source ?? "",
+    burialWww: individual.burial?.www ?? "",
+    residences: individual.residences.map(residenceToForm),
+    occupation: individual.occupation,
     biography: individual.biography,
     famc: individual.famc,
   };
@@ -74,6 +198,17 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
   const usedGivenName = data.usedGivenName.trim();
   const birth = buildLifeEvent(data.birthYear, data.birthPlace) ?? { year: null };
   const death = buildLifeEvent(data.deathYear, data.deathPlace);
+  const burial = buildBurialEvent(
+    data.burialDate,
+    data.burialPlace,
+    data.burialAddress,
+    data.burialNote,
+    data.burialSource,
+    data.burialWww,
+  );
+  const residences = data.residences
+    .map(buildResidence)
+    .filter((residence): residence is Residence => residence !== null);
 
   const individual = {
     id,
@@ -84,7 +219,11 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     gender: data.gender,
     birth,
     death,
+    burial,
+    residences,
+    occupation: data.occupation.trim(),
     biography: data.biography.trim(),
+    otherSources: [] as OtherSource[],
     avatarUrl: "",
     fams: [] as string[],
     famc: data.famc,
@@ -127,6 +266,9 @@ export function cloneGraph(graph: FamilyGraph): FamilyGraph {
           fams: [...person.fams],
           birth: { ...person.birth },
           death: person.death ? { ...person.death } : null,
+          burial: person.burial ? { ...person.burial } : null,
+          residences: person.residences.map((residence) => ({ ...residence })),
+          otherSources: (person.otherSources ?? []).map((source) => ({ ...source })),
         },
       ]),
     ),
@@ -163,13 +305,23 @@ export function updatePersonInGraph(
   const updated = formDataToIndividual(personId, data);
   updated.fams = [...existing.fams];
   updated.avatarUrl = existing.avatarUrl;
+  updated.otherSources = (existing.otherSources ?? []).map((source) => ({ ...source }));
   updated.famc = data.famc;
-  updated.birth.actMediaId = existing.birth.actMediaId;
-  if (existing.death?.actMediaId) {
+  copyLifeEventExtras(updated.birth, existing.birth);
+  if (existing.death && (existing.death.actMediaId || existing.death.source || existing.death.www)) {
     if (updated.death) {
-      updated.death.actMediaId = existing.death.actMediaId;
+      copyLifeEventExtras(updated.death, existing.death);
     } else {
-      updated.death = { year: null, actMediaId: existing.death.actMediaId };
+      updated.death = { year: null };
+      copyLifeEventExtras(updated.death, existing.death);
+    }
+  }
+  // Burial source/www come from the person form; only preserve linked act media.
+  if (existing.burial?.actMediaId) {
+    if (updated.burial) {
+      updated.burial.actMediaId = existing.burial.actMediaId;
+    } else {
+      updated.burial = { year: null, actMediaId: existing.burial.actMediaId };
     }
   }
 
@@ -499,17 +651,17 @@ export function updateUnionInGraph(
     linkPartnerToUnion(next, unionId, added);
   }
 
+  const previousMarriage = graph.unions[unionId]?.marriage;
+  const previousDivorce = graph.unions[unionId]?.divorce;
   union.marriage = buildLifeEvent(data.marriageDate, data.marriagePlace);
   union.divorce = buildLifeEvent(data.divorceDate, data.divorcePlace);
-  const oldMarriageAct = graph.unions[unionId]?.marriage?.actMediaId;
-  const oldDivorceAct = graph.unions[unionId]?.divorce?.actMediaId;
-  if (oldMarriageAct) {
+  if (previousMarriage && (previousMarriage.actMediaId || previousMarriage.source || previousMarriage.www)) {
     union.marriage = union.marriage ?? { year: null };
-    union.marriage.actMediaId = oldMarriageAct;
+    copyLifeEventExtras(union.marriage, previousMarriage);
   }
-  if (oldDivorceAct) {
+  if (previousDivorce && (previousDivorce.actMediaId || previousDivorce.source || previousDivorce.www)) {
     union.divorce = union.divorce ?? { year: null };
-    union.divorce.actMediaId = oldDivorceAct;
+    copyLifeEventExtras(union.divorce, previousDivorce);
   }
   syncUnionChildren(next, unionId, childIdsForUnion);
   return next;
@@ -611,6 +763,7 @@ export function normalizeNameFields(
 export type MediaFormData = {
   url: string;
   legend: string;
+  date?: string;
   taggedPersonIds: string[];
 };
 
@@ -638,12 +791,30 @@ export const ACT_LEGENDS = {
   birth: "Acte de naissance",
   death: "Acte de décès",
   marriage: "Acte de mariage",
+  burial: "Registre d'inhumation",
+  otherSource: "Image de source",
 } as const;
+
+function lifeEventHasNonMediaData(event: LifeEvent): boolean {
+  return Boolean(
+    event.date?.trim() ||
+      event.place?.trim() ||
+      event.address?.trim() ||
+      event.note?.trim() ||
+      event.source?.trim() ||
+      event.www?.trim() ||
+      event.year !== null,
+  );
+}
 
 function isActMediaReferenced(graph: FamilyGraph, mediaId: string): boolean {
   for (const person of Object.values(graph.individuals)) {
     if (person.birth.actMediaId === mediaId) return true;
     if (person.death?.actMediaId === mediaId) return true;
+    if (person.burial?.actMediaId === mediaId) return true;
+    if ((person.otherSources ?? []).some((source) => source.mediaId === mediaId)) {
+      return true;
+    }
   }
   for (const union of Object.values(graph.unions)) {
     if (union.marriage?.actMediaId === mediaId) return true;
@@ -681,11 +852,7 @@ function clearActPointerFromEvents(graph: FamilyGraph, mediaId: string): void {
     }
     if (person.death?.actMediaId === mediaId) {
       const death = person.death;
-      const hasOtherData =
-        Boolean(death.date?.trim()) ||
-        Boolean(death.place?.trim()) ||
-        death.year !== null;
-      if (hasOtherData) {
+      if (lifeEventHasNonMediaData(death)) {
         const { actMediaId: _removed, ...rest } = death;
         void _removed;
         person.death = rest;
@@ -693,15 +860,27 @@ function clearActPointerFromEvents(graph: FamilyGraph, mediaId: string): void {
         person.death = null;
       }
     }
+    if (person.burial?.actMediaId === mediaId) {
+      const burial = person.burial;
+      if (lifeEventHasNonMediaData(burial)) {
+        const { actMediaId: _removed, ...rest } = burial;
+        void _removed;
+        person.burial = rest;
+      } else {
+        person.burial = null;
+      }
+    }
+    person.otherSources = person.otherSources ?? [];
+    for (const source of person.otherSources) {
+      if (source.mediaId === mediaId) {
+        delete source.mediaId;
+      }
+    }
   }
   for (const union of Object.values(graph.unions)) {
     if (union.marriage?.actMediaId === mediaId) {
       const marriage = union.marriage;
-      const hasOtherData =
-        Boolean(marriage.date?.trim()) ||
-        Boolean(marriage.place?.trim()) ||
-        marriage.year !== null;
-      if (hasOtherData) {
+      if (lifeEventHasNonMediaData(marriage)) {
         const { actMediaId: _removed, ...rest } = marriage;
         void _removed;
         union.marriage = rest;
@@ -724,6 +903,49 @@ function replaceActMedia(
     removeOrphanActMedia(graph, previousMediaId);
   }
   upsertActMedia(graph, mediaId, url, legend);
+}
+
+export type EventCitationData = {
+  source: string;
+  www: string;
+};
+
+export function updateBirthCitationInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  applyCitation(person.birth, citation);
+  return next;
+}
+
+export function updateDeathCitationInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  person.death = person.death ?? { year: null };
+  applyCitation(person.death, citation);
+  return next;
+}
+
+export function updateMarriageCitationInGraph(
+  graph: FamilyGraph,
+  unionId: string,
+  citation: EventCitationData,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const union = next.unions[unionId];
+  if (!union) return graph;
+  union.marriage = union.marriage ?? { year: null };
+  applyCitation(union.marriage, citation);
+  return next;
 }
 
 export function setBirthActInGraph(
@@ -774,9 +996,138 @@ export function setMarriageActInGraph(
   return next;
 }
 
+export function setBurialActInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  mediaId: string,
+  url: string,
+  legend: string = ACT_LEGENDS.burial,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const previousMediaId = person.burial?.actMediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
+  person.burial = { ...(person.burial ?? { year: null }), actMediaId: mediaId };
+  return next;
+}
+
+export type OtherSourceFormData = {
+  description: string;
+  www: string;
+};
+
+function normalizeOtherSource(
+  data: OtherSourceFormData,
+  mediaId?: string,
+): OtherSource | null {
+  const description = data.description.trim();
+  const www = data.www.trim();
+  const linkedMediaId = mediaId?.trim() || undefined;
+  if (!description && !www && !linkedMediaId) return null;
+  return {
+    ...(description ? { description } : {}),
+    ...(www ? { www } : {}),
+    ...(linkedMediaId ? { mediaId: linkedMediaId } : {}),
+  };
+}
+
+function otherSourceHasContent(source: OtherSource): boolean {
+  return Boolean(
+    source.description?.trim() || source.www?.trim() || source.mediaId?.trim(),
+  );
+}
+
+export function addOtherSourceInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  data: OtherSourceFormData,
+  media?: { mediaId: string; url: string; legend?: string },
+): FamilyGraph | { error: string } {
+  const entry = normalizeOtherSource(data, media?.mediaId);
+  if (!entry) {
+    return { error: "Renseignez au moins une description, un lien ou une image." };
+  }
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return { error: "Personne introuvable." };
+  person.otherSources = person.otherSources ?? [];
+  if (media?.mediaId && media.url) {
+    upsertActMedia(
+      next,
+      media.mediaId,
+      media.url,
+      media.legend?.trim() || ACT_LEGENDS.otherSource,
+    );
+    entry.mediaId = media.mediaId;
+  }
+  person.otherSources.push(entry);
+  return next;
+}
+
+export function updateOtherSourceInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  index: number,
+  data: OtherSourceFormData,
+): FamilyGraph | { error: string } {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return { error: "Personne introuvable." };
+  const existing = person.otherSources[index];
+  if (!existing) return { error: "Source introuvable." };
+
+  const entry = normalizeOtherSource(data, existing.mediaId);
+  if (!entry) {
+    return { error: "Renseignez au moins une description, un lien ou une image." };
+  }
+  person.otherSources[index] = entry;
+  return next;
+}
+
+export function removeOtherSourceInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  index: number,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const existing = person.otherSources[index];
+  if (!existing) return graph;
+  const mediaId = existing.mediaId;
+  person.otherSources.splice(index, 1);
+  if (mediaId) {
+    removeOrphanActMedia(next, mediaId);
+  }
+  return next;
+}
+
+export function setOtherSourceMediaInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  index: number,
+  mediaId: string,
+  url: string,
+  legend: string = ACT_LEGENDS.otherSource,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const existing = person.otherSources[index];
+  if (!existing) return graph;
+  const previousMediaId = existing.mediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
+  existing.mediaId = mediaId;
+  return next;
+}
+
 export function removeEventActFromGraph(graph: FamilyGraph, mediaId: string): FamilyGraph {
   const next = cloneGraph(graph);
   clearActPointerFromEvents(next, mediaId);
+  for (const person of Object.values(next.individuals)) {
+    person.otherSources = (person.otherSources ?? []).filter(otherSourceHasContent);
+  }
   removeOrphanActMedia(next, mediaId);
   return next;
 }
@@ -799,10 +1150,12 @@ export function addMediaToGraph(
   data: MediaFormData,
 ): FamilyGraph {
   const next = cloneGraph(graph);
+  const date = data.date?.trim();
   next.media[mediaId] = {
     id: mediaId,
     url: data.url.trim(),
     legend: data.legend,
+    ...(date ? { date } : {}),
     taggedPersonIds: [...new Set(data.taggedPersonIds)],
     kind: "gallery",
   };
@@ -819,6 +1172,11 @@ export function updateMediaInGraph(
   if (!existing) return graph;
   if (data.url !== undefined) existing.url = data.url.trim();
   if (data.legend !== undefined) existing.legend = data.legend;
+  if (data.date !== undefined) {
+    const date = data.date.trim();
+    if (date) existing.date = date;
+    else delete existing.date;
+  }
   if (data.taggedPersonIds !== undefined) {
     existing.taggedPersonIds = [...new Set(data.taggedPersonIds)];
   }

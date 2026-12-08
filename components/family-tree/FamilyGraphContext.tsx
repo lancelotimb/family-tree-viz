@@ -23,21 +23,31 @@ import {
   addPersonToGraph,
   addMarriageToGraph,
   addMediaToGraph,
+  addOtherSourceInGraph,
   cloneGraph,
   generateActMediaId,
   generateMediaId,
   removeEventActFromGraph,
+  removeOtherSourceInGraph,
   setBirthActInGraph,
+  setBurialActInGraph,
   setDeathActInGraph,
   setMarriageActInGraph,
+  setOtherSourceMediaInGraph,
   type AddMarriageFormData,
+  type EventCitationData,
   type MediaFormData,
+  type OtherSourceFormData,
   type PersonFormData,
   type RemoveUnionFormData,
   type UnionFormData,
   removeMediaFromGraph,
   removeUnionFromGraph,
+  updateBirthCitationInGraph,
+  updateDeathCitationInGraph,
+  updateMarriageCitationInGraph,
   updateMediaInGraph,
+  updateOtherSourceInGraph,
   updatePersonAvatarInGraph,
   updatePersonInGraph,
   updateUnionInGraph,
@@ -65,6 +75,28 @@ type FamilyGraphContextValue = {
   setBirthAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
   setDeathAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
   setMarriageAct: (unionId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
+  setBurialAct: (personId: string, mediaId: string, url: string, legend: string) => Promise<boolean>;
+  updateBirthCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
+  updateDeathCitation: (personId: string, citation: EventCitationData) => Promise<boolean>;
+  updateMarriageCitation: (unionId: string, citation: EventCitationData) => Promise<boolean>;
+  addOtherSource: (
+    personId: string,
+    data: OtherSourceFormData,
+    media?: { mediaId: string; url: string; legend?: string },
+  ) => Promise<{ ok: boolean; error?: string }>;
+  updateOtherSource: (
+    personId: string,
+    index: number,
+    data: OtherSourceFormData,
+  ) => Promise<{ ok: boolean; error?: string }>;
+  removeOtherSource: (personId: string, index: number) => Promise<boolean>;
+  setOtherSourceMedia: (
+    personId: string,
+    index: number,
+    mediaId: string,
+    url: string,
+    legend: string,
+  ) => Promise<boolean>;
   removeEventAct: (mediaId: string) => Promise<boolean>;
   updateUnion: (unionId: string, data: UnionFormData) => Promise<{ ok: boolean; error?: string }>;
   removeUnion: (unionId: string, data: RemoveUnionFormData) => Promise<{ ok: boolean; error?: string }>;
@@ -291,6 +323,107 @@ export function FamilyGraphProvider({
     [persistGraph],
   );
 
+  const setBurialAct = useCallback(
+    async (personId: string, mediaId: string, url: string, legend: string) => {
+      const next = setBurialActInGraph(getFullGraph(), personId, mediaId, url, legend);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const updateBirthCitation = useCallback(
+    async (personId: string, citation: EventCitationData) => {
+      const next = updateBirthCitationInGraph(getFullGraph(), personId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const updateDeathCitation = useCallback(
+    async (personId: string, citation: EventCitationData) => {
+      const next = updateDeathCitationInGraph(getFullGraph(), personId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const updateMarriageCitation = useCallback(
+    async (unionId: string, citation: EventCitationData) => {
+      const next = updateMarriageCitationInGraph(getFullGraph(), unionId, citation);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const addOtherSource = useCallback(
+    async (
+      personId: string,
+      data: OtherSourceFormData,
+      media?: { mediaId: string; url: string; legend?: string },
+    ) => {
+      const result = addOtherSourceInGraph(getFullGraph(), personId, data, media);
+      if ("error" in result) {
+        return { ok: false, error: result.error };
+      }
+      replaceGraph(result);
+      const ok = await persistGraph();
+      return ok
+        ? { ok: true }
+        : { ok: false, error: "Échec de l'enregistrement du fichier GEDCOM." };
+    },
+    [persistGraph],
+  );
+
+  const updateOtherSource = useCallback(
+    async (personId: string, index: number, data: OtherSourceFormData) => {
+      const result = updateOtherSourceInGraph(getFullGraph(), personId, index, data);
+      if ("error" in result) {
+        return { ok: false, error: result.error };
+      }
+      replaceGraph(result);
+      const ok = await persistGraph();
+      return ok
+        ? { ok: true }
+        : { ok: false, error: "Échec de l'enregistrement du fichier GEDCOM." };
+    },
+    [persistGraph],
+  );
+
+  const removeOtherSource = useCallback(
+    async (personId: string, index: number) => {
+      const next = removeOtherSourceInGraph(getFullGraph(), personId, index);
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
+  const setOtherSourceMedia = useCallback(
+    async (
+      personId: string,
+      index: number,
+      mediaId: string,
+      url: string,
+      legend: string,
+    ) => {
+      const next = setOtherSourceMediaInGraph(
+        getFullGraph(),
+        personId,
+        index,
+        mediaId,
+        url,
+        legend,
+      );
+      replaceGraph(next);
+      return persistGraph();
+    },
+    [persistGraph],
+  );
+
   const removeEventAct = useCallback(
     async (mediaId: string) => {
       const next = removeEventActFromGraph(getFullGraph(), mediaId);
@@ -364,6 +497,14 @@ export function FamilyGraphProvider({
       setBirthAct,
       setDeathAct,
       setMarriageAct,
+      setBurialAct,
+      updateBirthCitation,
+      updateDeathCitation,
+      updateMarriageCitation,
+      addOtherSource,
+      updateOtherSource,
+      removeOtherSource,
+      setOtherSourceMedia,
       removeEventAct,
       updateUnion,
       removeUnion,
@@ -390,6 +531,14 @@ export function FamilyGraphProvider({
       setBirthAct,
       setDeathAct,
       setMarriageAct,
+      setBurialAct,
+      updateBirthCitation,
+      updateDeathCitation,
+      updateMarriageCitation,
+      addOtherSource,
+      updateOtherSource,
+      removeOtherSource,
+      setOtherSourceMedia,
       removeEventAct,
       updateUnion,
       removeUnion,
@@ -429,6 +578,14 @@ export function useFamilyGraphAdmin(): FamilyGraphContextValue {
       setBirthAct: async () => false,
       setDeathAct: async () => false,
       setMarriageAct: async () => false,
+      setBurialAct: async () => false,
+      updateBirthCitation: async () => false,
+      updateDeathCitation: async () => false,
+      updateMarriageCitation: async () => false,
+      addOtherSource: async () => ({ ok: false }),
+      updateOtherSource: async () => ({ ok: false }),
+      removeOtherSource: async () => false,
+      setOtherSourceMedia: async () => false,
       removeEventAct: async () => false,
       updateUnion: async () => ({ ok: false }),
       removeUnion: async () => ({ ok: false }),

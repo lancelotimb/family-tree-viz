@@ -2,10 +2,12 @@
 
 import { useCallback } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
+import { EventActCheck } from "./EventActCheck";
 import { useFamilyTreeActions } from "./familyTreeActionsContext";
 import { familyHighlight } from "./familyHighlightColors";
-import { unionSearchIndex } from "./familyGraph";
+import { getUnion, unionSearchIndex } from "./familyGraph";
 import type { UnionNodeData } from "./types";
+import { useGraphRevision } from "./useGraphRevision";
 import { useLongPress } from "./useLongPress";
 
 function unionTooltip(union: UnionNodeData): string | undefined {
@@ -19,9 +21,12 @@ function unionTooltip(union: UnionNodeData): string | undefined {
  */
 export function MarriageNode({ id, data }: NodeProps) {
   const union = data as UnionNodeData;
+  const graphRevision = useGraphRevision();
+  void graphRevision;
   const { openNodeContextMenu, suppressNextNodeClick } = useFamilyTreeActions();
   const showNamesOnly = union.showNamesOnly ?? false;
   const showYear = !showNamesOnly && union.marriageYear != null;
+  const marriageEvent = getUnion(id)?.marriage;
 
   const unionLabel =
     unionSearchIndex.find((entry) => entry.id === id)?.label ?? "Union";
@@ -101,8 +106,13 @@ export function MarriageNode({ id, data }: NodeProps) {
         } ${dotSize}`}
       />
       {showYear ? (
-        <span className="shrink-0 text-[10px] font-medium tabular-nums leading-none text-[#8b7d6b]">
+        <span className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-medium tabular-nums leading-none text-[#8b7d6b]">
           {union.marriageYear}
+          <EventActCheck
+            event={marriageEvent}
+            label="Acte de mariage documenté"
+            className="h-2.5 w-2.5 shrink-0"
+          />
         </span>
       ) : null}
       <Handle

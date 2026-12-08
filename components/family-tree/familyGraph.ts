@@ -191,13 +191,18 @@ export function getFullGraph(): FamilyGraph {
   return { individuals, unions, media };
 }
 
-/** Unions where this person is a partner (GEDCOM FAMS), in file order. */
+/** Unions where this person is a partner (GEDCOM FAMS), oldest marriage first. */
 export function getPersonUnions(id: string): Union[] {
   const person = individuals[id];
   if (!person) return [];
   return person.fams
     .map((unionId) => unions[unionId])
-    .filter((union): union is Union => union !== undefined);
+    .filter((union): union is Union => union !== undefined)
+    .sort(
+      (a, b) =>
+        (a.marriage?.year ?? Number.POSITIVE_INFINITY) -
+        (b.marriage?.year ?? Number.POSITIVE_INFINITY),
+    );
 }
 
 /** The other partner(s) in a union for a given person. */
@@ -298,6 +303,79 @@ export const familyColorMap = graphDerived.familyColorMap;
 
 export let maxGeneration = 0;
 
+/**
+ * Surnames that sit against each other in the tree: spouses, a parent and a
+ * child who don't share a name, remarriage partners, and the in-laws of one
+ * sibling group (their couples are laid out side by side).
+ */
+function linkedFamilyNames(): Map<string, Set<string>> {
+  const links = new Map<string, Set<string>>();
+
+  const link = (a: string | undefined, b: string | undefined) => {
+    if (!a || !b || a === b) return;
+    let setA = links.get(a);
+    if (!setA) links.set(a, (setA = new Set()));
+    let setB = links.get(b);
+    if (!setB) links.set(b, (setB = new Set()));
+    setA.add(b);
+    setB.add(a);
+  };
+
+  const linkAll = (names: string[]) => {
+    for (let i = 0; i < names.length; i++) {
+      for (let j = i + 1; j < names.length; j++) link(names[i], names[j]);
+    }
+  };
+
+  for (const union of Object.values(unions)) {
+    const partnerNames = [
+      ...new Set(
+        union.partnerIds
+          .map((id) => individuals[id]?.familyName)
+          .filter((name): name is string => Boolean(name)),
+      ),
+    ];
+    linkAll(partnerNames);
+
+    for (const childId of union.childIds) {
+      const childName = individuals[childId]?.familyName;
+      for (const partnerName of partnerNames) link(childName, partnerName);
+    }
+
+    const inLawNames = new Set<string>();
+    for (const childId of union.childIds) {
+      const child = individuals[childId];
+      if (!child) continue;
+      for (const famId of child.fams) {
+        const marriage = unions[famId];
+        if (!marriage) continue;
+        for (const partnerId of marriage.partnerIds) {
+          if (partnerId === childId) continue;
+          const spouseName = individuals[partnerId]?.familyName;
+          if (spouseName && spouseName !== child.familyName) inLawNames.add(spouseName);
+        }
+      }
+    }
+    linkAll([...inLawNames]);
+  }
+
+  for (const person of Object.values(individuals)) {
+    const spouseNames = new Set<string>();
+    for (const famId of person.fams) {
+      const union = unions[famId];
+      if (!union) continue;
+      for (const partnerId of union.partnerIds) {
+        if (partnerId === person.id) continue;
+        const spouseName = individuals[partnerId]?.familyName;
+        if (spouseName && spouseName !== person.familyName) spouseNames.add(spouseName);
+      }
+    }
+    linkAll([...spouseNames]);
+  }
+
+  return links;
+}
+
 function refreshDerived(): void {
   graphDerived.searchIndex.length = 0;
   graphDerived.searchIndex.push(
@@ -323,7 +401,10 @@ function refreshDerived(): void {
   ).map(([familyName, count]) => ({ familyName, count }));
 
   graphDerived.familyColorMap.clear();
-  for (const [name, color] of assignDistinctFamilyColors(familyCountEntries)) {
+  for (const [name, color] of assignDistinctFamilyColors(
+    familyCountEntries,
+    linkedFamilyNames(),
+  )) {
     graphDerived.familyColorMap.set(name, color);
   }
 

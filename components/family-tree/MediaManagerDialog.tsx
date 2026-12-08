@@ -1,21 +1,42 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ImagePlus, Loader2, Pencil, Trash2, X } from "lucide-react";
+import { ImagePlus, Loader2, Pencil, Search, Trash2, X } from "lucide-react";
 import { PersonTagPicker } from "./PersonTagPicker";
-import { media as mediaRegistry, getGalleryMedia } from "./familyGraph";
+import { individuals, media as mediaRegistry, getGalleryMedia } from "./familyGraph";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
+import { matchesPersonNameSearch, normalizeSearchText } from "./personUtils";
 import { useGraphRevision } from "./useGraphRevision";
 import { uploadMediaFile } from "@/lib/uploadMediaClient";
 import type { MediaItem } from "./types";
+
+function mediaMatchesSearch(item: MediaItem, query: string): boolean {
+  const trimmed = query.trim();
+  if (!trimmed) return true;
+
+  const normalized = normalizeSearchText(trimmed);
+  if (normalizeSearchText(item.legend).includes(normalized)) {
+    return true;
+  }
+  if (item.date && normalizeSearchText(item.date).includes(normalized)) {
+    return true;
+  }
+
+  return item.taggedPersonIds.some((personId) => {
+    const person = individuals[personId];
+    return person ? matchesPersonNameSearch(person.name, trimmed) : false;
+  });
+}
 
 type MediaManagerDialogProps = {
   open: boolean;
   onClose: () => void;
 };
 
-const textareaClass =
+const inputClass =
   "mt-1 w-full rounded-lg border border-[#e8dfd0] bg-white px-3 py-2 text-sm text-[#3d3428] placeholder:text-[#c4b49a] focus:border-[#a8957a] focus:outline-none focus:ring-1 focus:ring-[#a8957a]";
+
+const textareaClass = inputClass;
 
 function MediaEditor({
   item,
@@ -30,6 +51,7 @@ function MediaEditor({
   const isNew = item === null;
   const [mediaId] = useState(() => item?.id ?? generateMediaId());
   const [legend, setLegend] = useState(item?.legend ?? "");
+  const [date, setDate] = useState(item?.date ?? "");
   const [taggedPersonIds, setTaggedPersonIds] = useState<string[]>(item?.taggedPersonIds ?? []);
   const [url, setUrl] = useState(item?.url ?? "");
   const [uploading, setUploading] = useState(false);
@@ -60,7 +82,7 @@ function MediaEditor({
       return;
     }
     setError(null);
-    const payload = { url, legend, taggedPersonIds };
+    const payload = { url, legend, date, taggedPersonIds };
     const ok = isNew
       ? await addMedia(mediaId, payload)
       : await updateMedia(mediaId, payload);
@@ -124,6 +146,16 @@ function MediaEditor({
             />
           </label>
 
+          <label className="block text-xs font-medium uppercase tracking-wide text-[#8b7d6b]">
+            Date
+            <input
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={inputClass}
+              placeholder="ex. 05/11/1923 ou 1923"
+            />
+          </label>
+
           <div>
             <p className="mb-2 text-xs font-medium uppercase tracking-wide text-[#8b7d6b]">
               Personnes identifiées
@@ -181,16 +213,22 @@ function MediaEditor({
 export function MediaManagerDialog({ open, onClose }: MediaManagerDialogProps) {
   const graphRevision = useGraphRevision();
   const [editingId, setEditingId] = useState<string | "new" | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
   void graphRevision;
 
   const items = useMemo(() => getGalleryMedia(), [graphRevision]);
+  const filteredItems = useMemo(
+    () => items.filter((item) => mediaMatchesSearch(item, searchQuery)),
+    [items, searchQuery],
+  );
 
   const editingItem =
     editingId === "new" ? null : editingId ? (mediaRegistry[editingId] ?? null) : null;
 
   const handleClose = () => {
     setEditingId(null);
+    setSearchQuery("");
     onClose();
   };
 
@@ -235,20 +273,50 @@ export function MediaManagerDialog({ open, onClose }: MediaManagerDialogProps) {
             />
           ) : (
             <>
-              <button
-                type="button"
-                onClick={() => setEditingId("new")}
-                className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#5a7a5a] px-4 py-2 text-sm font-medium text-white hover:bg-[#4a6a4a]"
-              >
-                <ImagePlus className="h-4 w-4" />
-                Ajouter une image
-              </button>
+              <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={() => setEditingId("new")}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#5a7a5a] px-4 py-2 text-sm font-medium text-white hover:bg-[#4a6a4a]"
+                >
+                  <ImagePlus className="h-4 w-4" />
+                  Ajouter une image
+                </button>
+
+                {items.length > 0 ? (
+                  <div className="flex items-center gap-2 rounded-xl border border-[#e8dfd0] bg-white px-3 py-2 shadow-sm sm:min-w-[16rem] sm:flex-1 sm:max-w-xs">
+                    <Search className="h-3.5 w-3.5 shrink-0 text-[#a8957a]" aria-hidden />
+                    <input
+                      type="search"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Rechercher une photo..."
+                      className="min-w-0 flex-1 bg-transparent text-sm text-[#3d3428] outline-none placeholder:text-[#a8957a]/70"
+                      aria-label="Rechercher dans la galerie"
+                    />
+                    {searchQuery ? (
+                      <button
+                        type="button"
+                        onClick={() => setSearchQuery("")}
+                        className="rounded-full p-0.5 text-[#a8957a] hover:bg-[#f5efe4] hover:text-[#3d3428]"
+                        aria-label="Effacer la recherche"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
+              </div>
 
               {items.length === 0 ? (
                 <p className="text-sm text-[#8b7d6b]">Aucune image dans la galerie pour le moment.</p>
+              ) : filteredItems.length === 0 ? (
+                <p className="text-sm text-[#8b7d6b]">
+                  Aucune image ne correspond à « {searchQuery.trim()} ».
+                </p>
               ) : (
                 <ul className="space-y-3">
-                  {items.map((item) => (
+                  {filteredItems.map((item) => (
                     <li
                       key={item.id}
                       className="flex gap-3 rounded-xl border border-[#e8dfd0] bg-[#faf6ef] p-3"
@@ -269,6 +337,7 @@ export function MediaManagerDialog({ open, onClose }: MediaManagerDialogProps) {
                           {item.legend.trim() || "Aucune légende"}
                         </p>
                         <p className="mt-1 text-xs text-[#8b7d6b]">
+                          {item.date?.trim() ? `${item.date.trim()} · ` : null}
                           {item.taggedPersonIds.length} identifié(s)
                         </p>
                       </div>

@@ -2,15 +2,57 @@ import type { BranchColor } from "./branchPalette";
 
 export type MemberGender = "male" | "female";
 
-/** A dated, optionally-placed life event (GEDCOM BIRT / DEAT / MARR …). */
+/** A dated, optionally-placed life event (GEDCOM BIRT / DEAT / BURI / MARR …). */
 export type LifeEvent = {
   /** Raw GEDCOM DATE value when present (e.g. `05/08/1743`). */
   date?: string;
   /** Parsed four-digit year, or null when the GEDCOM date is absent/unparseable. */
   year: number | null;
   place?: string;
-  /** Civil-registry act image (`OBJE` nested under the event in GEDCOM). */
+  /** Precise location lines (GEDCOM `ADDR` under the event — e.g. plot / grave). */
+  address?: string;
+  /** Free-form note under the event (GEDCOM `NOTE`). */
+  note?: string;
+  /** Linked image (`OBJE` under the event): civil-registry act, or burial photo. */
   actMediaId?: string;
+  /** Source citation text (GEDCOM `SOUR` under the event, inline or resolved). */
+  source?: string;
+  /** Digitized-register URL (GEDCOM `WWW` under the event `SOUR`). */
+  www?: string;
+};
+
+/**
+ * Extra citation attached to a person (custom GEDCOM `_OSRC`).
+ * Description, link, and image are all optional — at least one must be set.
+ */
+export type OtherSource = {
+  /** Free-form description / citation text. */
+  description?: string;
+  /** External URL (GEDCOM `WWW` under `_OSRC`). */
+  www?: string;
+  /** Optional linked image (`OBJE` under `_OSRC`). */
+  mediaId?: string;
+};
+
+/**
+ * Known residence / postal address for an individual (GEDCOM `RESI` + `ADDR`).
+ * Multiple entries are allowed — one per residence period.
+ */
+export type Residence = {
+  /** Raw GEDCOM DATE value when present. */
+  date?: string;
+  /** Parsed four-digit year, or null when the GEDCOM date is absent/unparseable. */
+  year: number | null;
+  /** Genealogical place name (GEDCOM `PLAC`). */
+  place?: string;
+  /** Street / free-form address lines (GEDCOM `ADDR` + `CONT` / `ADR1`…). */
+  address?: string;
+  /** GEDCOM `CITY`. */
+  city?: string;
+  /** GEDCOM `POST`. */
+  postalCode?: string;
+  /** GEDCOM `CTRY`. */
+  country?: string;
 };
 
 /**
@@ -32,7 +74,15 @@ export type Individual = {
   gender: MemberGender;
   birth: LifeEvent;
   death: LifeEvent | null;
+  /** Burial / interment (GEDCOM `BURI`). */
+  burial: LifeEvent | null;
+  /** Known residences / precise addresses (GEDCOM `RESI`). */
+  residences: Residence[];
+  /** Occupation / métier (GEDCOM `OCCU`). */
+  occupation: string;
   biography: string;
+  /** Extra citations beyond vital events (custom GEDCOM `_OSRC`). */
+  otherSources: OtherSource[];
   avatarUrl: string;
   /** Unions where this person is a partner (GEDCOM `FAMS`). */
   fams: string[];
@@ -63,6 +113,8 @@ export type MediaItem = {
   id: string;
   url: string;
   legend: string;
+  /** Raw GEDCOM `DATE` when present (e.g. `05/08/1743` or `1923`). */
+  date?: string;
   taggedPersonIds: string[];
   /** `gallery` for archive photos; `act` for birth/death/marriage certificates. */
   kind: "gallery" | "act";

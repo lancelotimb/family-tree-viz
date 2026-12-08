@@ -4,6 +4,8 @@ import type {
   LifeEvent,
   MediaItem,
   MemberGender,
+  OtherSource,
+  Residence,
   Union,
 } from "./types";
 import { parseMultilineText } from "./gedcomText";
@@ -81,19 +83,200 @@ function parseYear(node: GedcomNode | undefined): number | null {
   return matches ? Number(matches[matches.length - 1]) : null;
 }
 
-function parseEvent(node: GedcomNode | undefined): LifeEvent | null {
+function pointerId(value: string | undefined): string | null {
+  const trimmed = value?.trim();
+  if (!trimmed) return null;
+  if (!trimmed.startsWith("@") || !trimmed.endsWith("@") || trimmed.length < 3) {
+    return null;
+  }
+  return stripPointer(trimmed);
+}
+
+type SourceLookup = {
+  sources: Record<string, GedcomNode>;
+  repos: Record<string, GedcomNode>;
+};
+
+/** Resolve GEDCOM event `SOUR` (+ `WWW`) — inline text or `@Sour@` pointer. */
+function parseEventSource(
+  eventNode: GedcomNode,
+  lookup: SourceLookup,
+): { source?: string; www?: string } {
+  const citation = child(eventNode, "SOUR");
+  if (!citation) return {};
+
+  const xref = pointerId(citation.value);
+  if (xref) {
+    const record = lookup.sources[xref];
+    const auth = record?.children.find((c) => c.tag === "AUTH")?.value?.trim() ?? "";
+    const titl = record ? parseMultilineText(child(record, "TITL")).trim() : "";
+    const abbr = record?.children.find((c) => c.tag === "ABBR")?.value?.trim() ?? "";
+    const page = child(citation, "PAGE")?.value?.trim() ?? "";
+    const citeNote = parseMultilineText(child(citation, "NOTE")).trim();
+    const recordNote = record ? parseMultilineText(child(record, "NOTE")).trim() : "";
+    const text = record ? parseMultilineText(child(record, "TEXT")).trim() : "";
+
+    const parts = [
+      auth,
+      titl || abbr,
+      page,
+      citeNote || recordNote || text,
+    ].filter(Boolean);
+    const source = parts.join(", ") || undefined;
+
+    let www =
+      child(citation, "WWW")?.value?.trim() ||
+      (record ? child(record, "WWW")?.value?.trim() : undefined) ||
+      undefined;
+    if (!www && record) {
+      const repoNode = child(record, "REPO");
+      if (repoNode) {
+        const repoId = pointerId(repoNode.value);
+        const repo = repoId ? lookup.repos[repoId] : undefined;
+        www =
+          (repo ? child(repo, "WWW")?.value?.trim() : undefined) ||
+          child(repoNode, "WWW")?.value?.trim() ||
+          undefined;
+      }
+    }
+
+    return {
+      ...(source ? { source } : {}),
+      ...(www ? { www } : {}),
+    };
+  }
+
+  const inline = parseMultilineText(citation).trim();
+  const textChild = parseMultilineText(child(citation, "TEXT")).trim();
+  const source = inline || textChild || undefined;
+  const www = child(citation, "WWW")?.value?.trim() || undefined;
+  return {
+    ...(source ? { source } : {}),
+    ...(www ? { www } : {}),
+  };
+}
+
+function parseEvent(
+  node: GedcomNode | undefined,
+  lookup: SourceLookup,
+): LifeEvent | null {
   if (!node) return null;
   const date = child(node, "DATE")?.value?.trim();
   const actObje = child(node, "OBJE");
   const actMediaId = actObje?.value ? stripPointer(actObje.value) : undefined;
-  const hasPlace = Boolean(child(node, "PLAC")?.value?.trim());
-  if (!date && !hasPlace && !actMediaId) return null;
+  const place = child(node, "PLAC")?.value?.trim();
+  const address = parseAddressLines(child(node, "ADDR"));
+  const note = parseMultilineText(child(node, "NOTE")).trim();
+  const { source, www } = parseEventSource(node, lookup);
+  if (!date && !place && !address && !note && !actMediaId && !source && !www) {
+    return null;
+  }
   return {
     date: date || undefined,
     year: parseYear(node),
-    place: child(node, "PLAC")?.value,
+    place: place || undefined,
+    ...(address ? { address } : {}),
+    ...(note ? { note } : {}),
     actMediaId,
+    ...(source ? { source } : {}),
+    ...(www ? { www } : {}),
   };
+}
+
+function parseOtherSources(node: GedcomNode): OtherSource[] {
+  return childrenWith(node, "_OSRC")
+    .map((sourceNode): OtherSource | null => {
+      const description = parseMultilineText(sourceNode).trim();
+      const www = child(sourceNode, "WWW")?.value?.trim() || undefined;
+      const obje = child(sourceNode, "OBJE");
+      const mediaId = obje?.value ? stripPointer(obje.value) : undefined;
+      if (!description && !www && !mediaId) return null;
+      return {
+        ...(description ? { description } : {}),
+        ...(www ? { www } : {}),
+        ...(mediaId ? { mediaId } : {}),
+      };
+    })
+    .filter((entry): entry is OtherSource => entry !== null);
+}
+
+/** Collect street lines from ADDR value + CONT / ADR1–ADR3 children. */
+function parseAddressLines(addrNode: GedcomNode | undefined): string {
+  if (!addrNode) return "";
+  const lines: string[] = [];
+  const primary = addrNode.value?.trim();
+  if (primary) lines.push(primary);
+
+  for (const childNode of addrNode.children) {
+    if (childNode.tag === "CONT") {
+      lines.push(childNode.value?.trim() ?? "");
+      continue;
+    }
+    if (childNode.tag === "ADR1" || childNode.tag === "ADR2" || childNode.tag === "ADR3") {
+      const part = childNode.value?.trim();
+      if (part) lines.push(part);
+    }
+  }
+
+  return lines.filter(Boolean).join("\n");
+}
+
+function parseResidenceFromNode(node: GedcomNode): Residence | null {
+  const date = child(node, "DATE")?.value?.trim();
+  const place = child(node, "PLAC")?.value?.trim();
+  const addrNode = child(node, "ADDR");
+  const address = parseAddressLines(addrNode);
+  const city =
+    (addrNode ? child(addrNode, "CITY")?.value?.trim() : undefined) ||
+    child(node, "CITY")?.value?.trim();
+  const postalCode =
+    (addrNode ? child(addrNode, "POST")?.value?.trim() : undefined) ||
+    child(node, "POST")?.value?.trim();
+  const country =
+    (addrNode ? child(addrNode, "CTRY")?.value?.trim() : undefined) ||
+    child(node, "CTRY")?.value?.trim();
+  const descriptor = node.value?.trim();
+
+  if (!date && !place && !address && !city && !postalCode && !country && !descriptor) {
+    return null;
+  }
+
+  return {
+    date: date || undefined,
+    year: parseYear(node),
+    place: place || descriptor || undefined,
+    ...(address ? { address } : {}),
+    ...(city ? { city } : {}),
+    ...(postalCode ? { postalCode } : {}),
+    ...(country ? { country } : {}),
+  };
+}
+
+/** Parse `RESI` events, plus non-standard level-1 `ADDR` under INDI. */
+function parseResidences(node: GedcomNode): Residence[] {
+  const residences: Residence[] = [];
+
+  for (const resi of childrenWith(node, "RESI")) {
+    const residence = parseResidenceFromNode(resi);
+    if (residence) residences.push(residence);
+  }
+
+  for (const addr of childrenWith(node, "ADDR")) {
+    const address = parseAddressLines(addr);
+    const city = child(addr, "CITY")?.value?.trim();
+    const postalCode = child(addr, "POST")?.value?.trim();
+    const country = child(addr, "CTRY")?.value?.trim();
+    if (!address && !city && !postalCode && !country) continue;
+    residences.push({
+      year: null,
+      ...(address ? { address } : {}),
+      ...(city ? { city } : {}),
+      ...(postalCode ? { postalCode } : {}),
+      ...(country ? { country } : {}),
+    });
+  }
+
+  return residences;
 }
 
 function fallbackFamilyName(name: string): string {
@@ -186,9 +369,10 @@ function parseGender(node: GedcomNode): MemberGender {
   return child(node, "SEX")?.value?.toUpperCase() === "F" ? "female" : "male";
 }
 
-function parseIndividual(node: GedcomNode): Individual {
+function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
   const birthNode = child(node, "BIRT");
   const deathNode = child(node, "DEAT");
+  const burialNode = child(node, "BURI");
   const { name, usedGivenName, displayName, middleNames, familyName } = parseName(node);
 
   return {
@@ -199,12 +383,19 @@ function parseIndividual(node: GedcomNode): Individual {
     middleNames,
     familyName,
     gender: parseGender(node),
-    birth: parseEvent(birthNode) ?? { year: null },
-    death: deathNode ? (parseEvent(deathNode) ?? { year: null }) : null,
+    birth: parseEvent(birthNode, lookup) ?? { year: null },
+    death: deathNode ? (parseEvent(deathNode, lookup) ?? { year: null }) : null,
+    burial: burialNode ? (parseEvent(burialNode, lookup) ?? { year: null }) : null,
+    residences: parseResidences(node),
+    occupation: childrenWith(node, "OCCU")
+      .map((n) => parseMultilineText(n).trim())
+      .filter(Boolean)
+      .join(", "),
     biography: childrenWith(node, "NOTE")
       .map((n) => parseMultilineText(n))
       .join(" ")
       .trim(),
+    otherSources: parseOtherSources(node),
     avatarUrl: child(node, "_AVATAR")?.value ?? "",
     fams: childrenWith(node, "FAMS").map((c) => stripPointer(c.value ?? "")),
     famc: child(node, "FAMC")?.value
@@ -214,7 +405,7 @@ function parseIndividual(node: GedcomNode): Individual {
   };
 }
 
-function parseUnion(node: GedcomNode): Union {
+function parseUnion(node: GedcomNode, lookup: SourceLookup): Union {
   const partnerIds = [
     ...childrenWith(node, "HUSB"),
     ...childrenWith(node, "WIFE"),
@@ -224,8 +415,8 @@ function parseUnion(node: GedcomNode): Union {
     id: node.xref!,
     partnerIds,
     childIds: childrenWith(node, "CHIL").map((c) => stripPointer(c.value ?? "")),
-    marriage: parseEvent(child(node, "MARR")),
-    divorce: parseEvent(child(node, "DIV")),
+    marriage: parseEvent(child(node, "MARR"), lookup),
+    divorce: parseEvent(child(node, "DIV"), lookup),
     generation: 0,
   };
 }
@@ -233,10 +424,12 @@ function parseUnion(node: GedcomNode): Union {
 function parseMedia(node: GedcomNode): MediaItem {
   const fileNode = child(node, "FILE");
   const mediaKind = child(node, "_MEDIA_KIND")?.value?.trim().toUpperCase();
+  const date = child(node, "DATE")?.value?.trim();
   return {
     id: node.xref!,
     url: fileNode?.value?.trim() ?? "",
     legend: parseMultilineText(child(node, "NOTE")),
+    ...(date ? { date } : {}),
     taggedPersonIds: childrenWith(node, "_TAG").map((tag) =>
       stripPointer(tag.value ?? ""),
     ),
@@ -324,14 +517,21 @@ export function parseGedcom(text: string): FamilyGraph {
   const media: Record<string, MediaItem> = {};
   const indiNodes: Record<string, GedcomNode> = {};
   const records = parseRecords(text);
+  const lookup: SourceLookup = { sources: {}, repos: {} };
+
+  for (const record of records) {
+    if (!record.xref) continue;
+    if (record.tag === "SOUR") lookup.sources[record.xref] = record;
+    else if (record.tag === "REPO") lookup.repos[record.xref] = record;
+  }
 
   for (const record of records) {
     if (!record.xref) continue;
     if (record.tag === "INDI") {
       indiNodes[record.xref] = record;
-      individuals[record.xref] = parseIndividual(record);
+      individuals[record.xref] = parseIndividual(record, lookup);
     } else if (record.tag === "FAM") {
-      unions[record.xref] = parseUnion(record);
+      unions[record.xref] = parseUnion(record, lookup);
     } else if (record.tag === "OBJE") {
       media[record.xref] = parseMedia(record);
     }

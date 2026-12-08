@@ -704,6 +704,133 @@ function alignSingleChildParents(
 }
 
 /**
+ * Seat a married-in spouse who has no layout edges beside their partner.
+ *
+ * ELK only receives downward child edges, and a remarriage is not merged into
+ * the couple box (that box already belongs to the earlier marriage). A second
+ * spouse with no children is therefore a disconnected node: ELK drops them at
+ * the origin, on the wrong row, at the far end of the tree. Place each one on
+ * the partner's outer side — away from the partner's grouped spouse — and
+ * slide everything already on that side just enough to open the slot.
+ */
+function placeDisconnectedSpouses(
+  positions: Map<string, LayoutPosition>,
+  edges: ElkEdgeInput[],
+  couples: CoupleGroup[],
+  metrics: LayoutMetrics,
+): void {
+  const connected = new Set<string>();
+  for (const edge of edges) {
+    connected.add(edge.source);
+    connected.add(edge.target);
+  }
+
+  const coupleByPerson = new Map<string, CoupleGroup>();
+  for (const couple of couples) {
+    coupleByPerson.set(couple.leftId, couple);
+    coupleByPerson.set(couple.rightId, couple);
+    if (connected.has(couple.nodeId)) {
+      connected.add(couple.leftId);
+      connected.add(couple.rightId);
+    }
+  }
+
+  const widthOf = (id: string) => (individuals[id] ? metrics.nodeWidth : UNION_SIZE);
+
+  const parentsLaidOut = (personId: string) => {
+    const famc = individuals[personId]?.famc;
+    if (!famc) return false;
+    if (positions.has(famc)) return true;
+    return (unions[famc]?.partnerIds ?? []).some((id) => positions.has(id));
+  };
+
+  type Seat = { spouseId: string; partnerId: string; year: number };
+  const seats: Seat[] = [];
+  for (const person of Object.values(individuals)) {
+    if (!positions.has(person.id)) continue;
+    if (coupleByPerson.has(person.id)) continue;
+    if (connected.has(person.id)) continue;
+    if (parentsLaidOut(person.id)) continue;
+
+    let best: Seat | null = null;
+    for (const unionId of person.fams ?? []) {
+      const union = unions[unionId];
+      if (!union) continue;
+      for (const partnerId of union.partnerIds) {
+        if (partnerId === person.id || !positions.has(partnerId)) continue;
+        if (!connected.has(partnerId)) continue;
+        const year = union.marriage?.year ?? Number.POSITIVE_INFINITY;
+        if (!best || year < best.year) {
+          best = { spouseId: person.id, partnerId, year };
+        }
+      }
+    }
+    if (best) seats.push(best);
+  }
+
+  // Later marriages are seated first, then pushed outward by the earlier ones,
+  // so the earliest remarriage ends up closest to the partner.
+  seats.sort((a, b) => b.year - a.year || a.spouseId.localeCompare(b.spouseId));
+
+  const spouseGap = metrics.coupleInnerGap;
+  const neighborGap = H_GAP;
+
+  for (const seat of seats) {
+    const partner = positions.get(seat.partnerId);
+    const spouse = positions.get(seat.spouseId);
+    if (!partner || !spouse) continue;
+
+    const couple = coupleByPerson.get(seat.partnerId);
+    const exclude = new Set<string>([seat.spouseId, seat.partnerId]);
+    if (couple) {
+      exclude.add(couple.leftId);
+      exclude.add(couple.rightId);
+      exclude.add(couple.unionId);
+    }
+
+    const otherId = couple
+      ? couple.leftId === seat.partnerId
+        ? couple.rightId
+        : couple.leftId
+      : null;
+    const other = otherId ? positions.get(otherId) : undefined;
+    const side: "left" | "right" = other && other.x < partner.x ? "right" : "left";
+
+    const desired =
+      side === "left"
+        ? partner.x - spouseGap - metrics.nodeWidth
+        : partner.x + metrics.nodeWidth + spouseGap;
+
+    const onSide = (id: string, pos: LayoutPosition) => {
+      if (exclude.has(id)) return false;
+      if (side === "left") return pos.x + widthOf(id) <= partner.x + 0.5;
+      return pos.x >= partner.x + metrics.nodeWidth - 0.5;
+    };
+
+    let need = 0;
+    for (const [id, pos] of positions) {
+      if (!individuals[id] || !onSide(id, pos)) continue;
+      if (Math.abs(pos.y - partner.y) > 1) continue;
+      const intrusion =
+        side === "left"
+          ? pos.x + metrics.nodeWidth + neighborGap - desired
+          : desired + metrics.nodeWidth + neighborGap - pos.x;
+      if (intrusion > need) need = intrusion;
+    }
+
+    if (need > 0) {
+      const delta = side === "left" ? -need : need;
+      for (const [id, pos] of positions) {
+        if (onSide(id, pos)) pos.x += delta;
+      }
+    }
+
+    spouse.x = desired;
+    spouse.y = partner.y;
+  }
+}
+
+/**
  * Run ELK's layered algorithm. Generations become layers (DOWN direction) via
  * partitioning. Each couple is handed to ELK as a single combined node so
  * spouses can never be pulled apart by crossing minimization; afterwards we
@@ -865,6 +992,11 @@ export async function computeLayout(
     // Drop the placeholder combined node now that the real cards exist.
     positions.delete(couple.nodeId);
   }
+
+  // Childless remarriage spouses have no ELK edges, so they were parked at the
+  // origin. Seat them beside their partner before the loose-union dots are
+  // placed, so each second marriage anchors in the gap between the two cards.
+  placeDisconnectedSpouses(positions, edges, couples, metrics);
 
   // Loose unions (remarriages, single parents) were omitted from the ELK graph,
   // so they have no computed position yet. Synthesize their marriage dot here:

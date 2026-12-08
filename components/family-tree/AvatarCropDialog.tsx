@@ -113,7 +113,7 @@ export function AvatarCropDialog({
           <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[#e8dfd0] bg-[#faf6ef] px-6 py-12 text-center transition-colors hover:border-[#c4b49a]">
             <Upload className="h-8 w-8 text-[#a8957a]" />
             <span className="text-sm font-medium text-[#3d3428]">Choisir une photo</span>
-            <span className="text-xs text-[#8b7d6b]">JPEG, PNG ou WebP jusqu&apos;à 5 Mo</span>
+            <span className="text-xs text-[#8b7d6b]">JPEG, PNG ou WebP jusqu&apos;à 7 Mo</span>
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"

@@ -1,0 +1,36 @@
+---
+description: Workflow obligatoire pour toute modification de l'arbre généalogique (GEDCOM)
+globs: data/family-tree.ged,scripts/*gedcom*,lib/gedcomStore.ts
+alwaysApply: true
+---
+
+# Édition GEDCOM — source de vérité en ligne
+
+La version **canonique** de l'arbre est le fichier Vercel Blob `gedcom/family-tree.ged`.
+`data/family-tree.ged` n'est qu'une copie locale / seed / backup.
+
+Dès qu'on demande une modification de l'arbre (personne, union, dates, médias liés au GEDCOM, etc.), **ne jamais** éditer uniquement le fichier local ni uploader une copie locale obsolète.
+
+## Workflow obligatoire
+
+1. **Télécharger** la version en ligne (bypass cache) :
+   ```bash
+   npm run pull-gedcom
+   ```
+2. **Éditer** `data/family-tree.ged` (ou via un script qui lit ce fichier déjà pullé).
+3. **Uploader** la version éditée :
+   ```bash
+   npm run push-gedcom
+   ```
+4. **Commit** le changement local (`data/family-tree.ged`) dans git, avec un message qui décrit la modification généalogique. Ce commit est attendu pour toute édition GEDCOM (pas besoin de re-demander confirmation), sauf si l'utilisateur dit explicitement de ne pas committer.
+
+## Interdits
+
+- ❌ Modifier `data/family-tree.ged` sans `pull-gedcom` juste avant
+- ❌ Faire un `seed-gedcom-blob` pour « pousser » une édition (ça écrase le Blob avec un seed local potentiellement périmé)
+- ❌ Laisser le Blob et le repo désynchronisés après une édition agent
+
+## Conflit de version
+
+Si `push-gedcom` échoue (GEDCOM modifié ailleurs) : `pull-gedcom` → rejouer l'édition → `push-gedcom`.
+Utiliser `npm run push-gedcom -- --force` seulement si l'utilisateur l'autorise explicitement.

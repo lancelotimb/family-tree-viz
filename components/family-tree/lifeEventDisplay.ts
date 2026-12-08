@@ -20,6 +20,22 @@ export function formatGedcomDate(raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return trimmed;
 
+  const fromTo = trimmed.match(/^FROM\s+(.+?)\s+TO\s+(.+)$/i);
+  if (fromTo) {
+    return `${formatGedcomDate(fromTo[1]!)} → ${formatGedcomDate(fromTo[2]!)}`;
+  }
+
+  const fromOnly = trimmed.match(/^FROM\s+(.+)$/i);
+  if (fromOnly) return `${formatGedcomDate(fromOnly[1]!)} → …`;
+
+  const toOnly = trimmed.match(/^TO\s+(.+)$/i);
+  if (toOnly) return `… → ${formatGedcomDate(toOnly[1]!)}`;
+
+  const betAnd = trimmed.match(/^BET\s+(.+?)\s+AND\s+(.+)$/i);
+  if (betAnd) {
+    return `${formatGedcomDate(betAnd[1]!)} → ${formatGedcomDate(betAnd[2]!)}`;
+  }
+
   const abt = trimmed.match(/^ABT\s+(.+)$/i);
   if (abt) return `vers ${formatGedcomDate(abt[1]!)}`;
 
@@ -61,29 +77,52 @@ type DateParts = {
   day?: number;
 };
 
+/** Parse a raw GEDCOM-style date string into year/month/day parts when possible. */
+export function parseGedcomDateParts(raw: string | null | undefined): DateParts | null {
+  if (!raw?.trim()) return null;
+
+  const trimmed = raw.trim().replace(/^ABT\s+/i, "");
+  const dmy = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return {
+      day: Number(dmy[1]),
+      month: Number(dmy[2]),
+      year: Number(dmy[3]),
+    };
+  }
+  const my = trimmed.match(/^(\d{1,2})\/(\d{4})$/);
+  if (my) {
+    return { month: Number(my[1]), year: Number(my[2]) };
+  }
+  const yearOnly = trimmed.match(/^(\d{4})$/);
+  if (yearOnly) return { year: Number(yearOnly[1]) };
+
+  const looseYear = trimmed.match(/\d{4}/g);
+  if (looseYear) return { year: Number(looseYear[looseYear.length - 1]) };
+
+  return null;
+}
+
 function parseLifeEventDateParts(event: LifeEvent | null | undefined): DateParts | null {
   if (!event) return null;
 
   if (event.date?.trim()) {
-    const trimmed = event.date.trim().replace(/^ABT\s+/i, "");
-    const dmy = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
-    if (dmy) {
-      return {
-        day: Number(dmy[1]),
-        month: Number(dmy[2]),
-        year: Number(dmy[3]),
-      };
-    }
-    const my = trimmed.match(/^(\d{1,2})\/(\d{4})$/);
-    if (my) {
-      return { month: Number(my[1]), year: Number(my[2]) };
-    }
-    const yearOnly = trimmed.match(/^(\d{4})$/);
-    if (yearOnly) return { year: Number(yearOnly[1]) };
+    const parts = parseGedcomDateParts(event.date);
+    if (parts) return parts;
   }
 
   if (event.year !== null) return { year: event.year };
   return null;
+}
+
+/** True when `a` is clearly earlier than `b` (year-only compares years). */
+function isClearlyBefore(a: DateParts, b: DateParts): boolean {
+  if (hasFullDate(a) && hasFullDate(b)) {
+    if (a.year !== b.year) return a.year < b.year;
+    if (a.month !== b.month) return a.month! < b.month!;
+    return a.day! < b.day!;
+  }
+  return a.year < b.year;
 }
 
 function hasFullDate(parts: DateParts): boolean {
@@ -120,6 +159,12 @@ function ageBetween(birth: DateParts, end: DateParts | Date): number {
   return end.year - birth.year;
 }
 
+/**
+ * Living ages above this are almost certainly missing a death date — hide them
+ * rather than show an implausible current age in the profile.
+ */
+export const MAX_PLAUSIBLE_LIVING_AGE_YEARS = 120;
+
 /** Age in full years at death, or current age when still living. */
 export function computePersonAge(
   birth: LifeEvent,
@@ -135,7 +180,9 @@ export function computePersonAge(
     return ageBetween(birthParts, deathParts);
   }
 
-  return ageBetween(birthParts, referenceDate);
+  const age = ageBetween(birthParts, referenceDate);
+  if (age > MAX_PLAUSIBLE_LIVING_AGE_YEARS) return null;
+  return age;
 }
 
 export function formatPersonAge(
@@ -148,6 +195,67 @@ export function formatPersonAge(
   return age === 1 ? "1 an" : `${age} ans`;
 }
 
+/**
+ * Age in full years at a historical date (e.g. photo date).
+ * Returns null when birth/date are unknown, the person was not yet born,
+ * or they were already deceased by that date.
+ */
+export function computeAgeAtDate(
+  birth: LifeEvent,
+  atDateRaw: string,
+  death?: LifeEvent | null,
+): number | null {
+  const birthParts = parseLifeEventDateParts(birth);
+  const atParts = parseGedcomDateParts(atDateRaw);
+  if (!birthParts || !atParts) return null;
+
+  if (death) {
+    const deathParts = parseLifeEventDateParts(death);
+    if (deathParts && isClearlyBefore(deathParts, atParts)) return null;
+  }
+
+  if (isClearlyBefore(atParts, birthParts)) return null;
+
+  return ageBetween(birthParts, atParts);
+}
+
+export function formatAgeAtDate(
+  birth: LifeEvent,
+  atDateRaw: string,
+  death?: LifeEvent | null,
+): string | null {
+  const age = computeAgeAtDate(birth, atDateRaw, death);
+  if (age === null) return null;
+  return age === 1 ? "1 an" : `${age} ans`;
+}
+
+/**
+ * True when birth and death share the same exact calendar day
+ * (day + month + year). Year-only or month/year matches do not count.
+ */
+export function isSameExactLifeDate(
+  birth: LifeEvent | null | undefined,
+  death: LifeEvent | null | undefined,
+): boolean {
+  const a = parseLifeEventDateParts(birth);
+  const b = parseLifeEventDateParts(death);
+  if (!a || !b || !hasFullDate(a) || !hasFullDate(b)) return false;
+  return a.year === b.year && a.month === b.month && a.day === b.day;
+}
+
+/** Compact birth–death years for tree cards (collapses identical exact dates). */
+export function formatCardLifeSpanYears(
+  birthYear: number | null | undefined,
+  deathYear: number | null | undefined,
+  birth?: LifeEvent | null,
+  death?: LifeEvent | null,
+): string {
+  const birthLabel = birthYear ?? "?";
+  if (deathYear == null) return `${birthLabel} –`;
+  if (isSameExactLifeDate(birth, death)) return String(deathYear);
+  return `${birthLabel} – ${deathYear}`;
+}
+
 /** Birth–death year range for compact subtitles. */
 export function formatLifeSpanYears(
   birth: LifeEvent,
@@ -155,7 +263,10 @@ export function formatLifeSpanYears(
 ): string {
   const birthYear = birth.year ?? "?";
   const deathYear = death?.year ?? null;
-  if (deathYear !== null) return `${birthYear} – ${deathYear}`;
+  if (deathYear !== null) {
+    if (isSameExactLifeDate(birth, death)) return String(deathYear);
+    return `${birthYear} – ${deathYear}`;
+  }
   return `n. ${birthYear}`;
 }
 
@@ -179,7 +290,10 @@ export function formatLifeSpan(
   const birthLabel = formatLifeEventDate(birth);
   const deathLabel = formatLifeEventDate(death);
 
-  if (birthLabel && deathLabel) return `${birthLabel} – ${deathLabel}`;
+  if (birthLabel && deathLabel) {
+    if (isSameExactLifeDate(birth, death)) return birthLabel;
+    return `${birthLabel} – ${deathLabel}`;
+  }
   if (birthLabel) return `n. ${birthLabel}`;
   if (deathLabel) return `† ${deathLabel}`;
   return "Dates inconnues";

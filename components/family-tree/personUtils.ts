@@ -14,7 +14,7 @@ export function isDeceased(
   return referenceYear - birthYear > DECEASED_AGE_THRESHOLD_YEARS;
 }
 
-function normalizeSearchText(text: string): string {
+export function normalizeSearchText(text: string): string {
   return text
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")

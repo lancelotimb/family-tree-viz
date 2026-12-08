@@ -54,7 +54,7 @@ const ALLOWED_IMAGE_TYPES = new Set([
   "image/gif",
 ]);
 
-export const MAX_MEDIA_BYTES = 5 * 1024 * 1024;
+export const MAX_MEDIA_BYTES = 7 * 1024 * 1024;
 
 export function validateImageMimeType(contentType: string): boolean {
   return ALLOWED_IMAGE_TYPES.has(contentType);

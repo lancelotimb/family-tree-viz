@@ -2,17 +2,80 @@
 
 import { useCallback } from "react";
 import { Handle, Position, type NodeProps } from "@xyflow/react";
+import { EventActCheck } from "./EventActCheck";
+import { getIndividual } from "./familyGraph";
 import { useFamilyTreeActions } from "./familyTreeActionsContext";
 import { familyHighlight } from "./familyHighlightColors";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { getLayoutMetrics } from "./layoutConstants";
 import { treeCardName } from "./gedcom";
+import {
+  formatCardLifeSpanYears,
+  isSameExactLifeDate,
+} from "./lifeEventDisplay";
 import type { PersonNodeData } from "./types";
+import { useGraphRevision } from "./useGraphRevision";
 import { useLongPress } from "./useLongPress";
 
-function formatLifespan(birthYear: number | null, deathYear: number | null) {
+function LifespanWithActChecks({
+  personId,
+  birthYear,
+  deathYear,
+}: {
+  personId: string;
+  birthYear: number | null;
+  deathYear: number | null;
+}) {
+  const graphRevision = useGraphRevision();
+  void graphRevision;
+  const person = getIndividual(personId);
+  const lifespan = formatCardLifeSpanYears(
+    birthYear,
+    deathYear,
+    person?.birth,
+    person?.death,
+  );
+  const sameExactDate = isSameExactLifeDate(person?.birth, person?.death);
   const birth = birthYear ?? "?";
-  return deathYear ? `${birth} – ${deathYear}` : `${birth} –`;
+  const death = deathYear != null ? String(deathYear) : null;
+
+  if (sameExactDate) {
+    return (
+      <span className="inline-flex items-center gap-0.5">
+        {lifespan}
+        <EventActCheck
+          event={person?.birth}
+          altEvent={person?.death}
+          label="Acte documenté"
+          className="h-2.5 w-2.5 shrink-0"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex items-center gap-0.5">
+      <span className="inline-flex items-center gap-0.5">
+        {birth}
+        <EventActCheck
+          event={person?.birth}
+          label="Acte de naissance documenté"
+          className="h-2.5 w-2.5 shrink-0"
+        />
+      </span>
+      <span aria-hidden>–</span>
+      {death ? (
+        <span className="inline-flex items-center gap-0.5">
+          {death}
+          <EventActCheck
+            event={person?.death}
+            label="Acte de décès documenté"
+            className="h-2.5 w-2.5 shrink-0"
+          />
+        </span>
+      ) : null}
+    </span>
+  );
 }
 
 function nodeHighlightClasses(
@@ -108,10 +171,16 @@ export function FamilyMemberNode({ id, data, selected }: NodeProps) {
       ? `color-mix(in srgb, ${branchColor.background} 45%, #fffef9)`
       : "#fffef9";
 
-  const lifespan = formatLifespan(member.birthYear, member.deathYear);
+  const person = getIndividual(id);
+  const lifespanText = formatCardLifeSpanYears(
+    member.birthYear,
+    member.deathYear,
+    person?.birth,
+    person?.death,
+  );
   const cardLabel = treeCardName(member.displayName, member.familyName);
   const tooltip = showNamesOnly
-    ? `${member.name} (${member.familyName}) · ${lifespan}`
+    ? `${member.name} (${member.familyName}) · ${lifespanText}`
     : `${member.name} (${member.familyName})`;
 
   if (showNamesOnly) {
@@ -218,7 +287,11 @@ export function FamilyMemberNode({ id, data, selected }: NodeProps) {
         </p>
       </div>
       <p className="mt-1 shrink-0 text-center text-xs tracking-wide text-[#8b7d6b]">
-        {lifespan}
+        <LifespanWithActChecks
+          personId={id}
+          birthYear={member.birthYear}
+          deathYear={member.deathYear}
+        />
       </p>
     </div>
   );
