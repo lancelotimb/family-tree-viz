@@ -2,19 +2,23 @@
 
 import { useEffect, useId, useState } from "react";
 import { ChevronDown, Loader2, Plus, Trash2 } from "lucide-react";
+import { EventActButton } from "./EventActButton";
+import { FullscreenImageViewer } from "./FullscreenImageViewer";
 import type { PersonFormData, ResidenceFormData } from "./graphMutations";
-import { emptyResidenceForm, individualToFormData } from "./graphMutations";
+import { ACT_LEGENDS, emptyResidenceForm, individualToFormData } from "./graphMutations";
 import type { Individual } from "./types";
-import { useUnionOptions } from "./FamilyGraphContext";
+import { useFamilyGraphAdmin, useUnionOptions } from "./FamilyGraphContext";
+import { useGraphRevision } from "./useGraphRevision";
 
-function hasBurialFormData(data: PersonFormData): boolean {
+function hasBurialFormData(data: PersonFormData, hasBurialImage = false): boolean {
   return Boolean(
     data.burialDate.trim() ||
       data.burialPlace.trim() ||
       data.burialAddress.trim() ||
       data.burialNote.trim() ||
       data.burialSource.trim() ||
-      data.burialWww.trim(),
+      data.burialWww.trim() ||
+      hasBurialImage,
   );
 }
 
@@ -24,6 +28,10 @@ type PersonFormProps = {
   onCancel: () => void;
   submitLabel: string;
   showBirthFamily?: boolean;
+  /** When set, burial source image can be managed in this form. */
+  personId?: string;
+  personName?: string;
+  burialActMediaId?: string;
 };
 
 const emptyForm: PersonFormData = {
@@ -61,19 +69,39 @@ function PersonForm({
   onCancel,
   submitLabel,
   showBirthFamily = false,
+  personId,
+  personName = "",
+  burialActMediaId,
 }: PersonFormProps) {
   const unionOptions = useUnionOptions();
+  const graphRevision = useGraphRevision();
+  const {
+    setBurialAct,
+    removeEventAct,
+    updateMedia,
+    generateActMediaId,
+    saving: graphSaving,
+  } = useFamilyGraphAdmin();
   const burialPanelId = useId();
   const [form, setForm] = useState<PersonFormData>(initial);
-  const [burialOpen, setBurialOpen] = useState(() => hasBurialFormData(initial));
+  const [burialOpen, setBurialOpen] = useState(() =>
+    hasBurialFormData(initial, Boolean(burialActMediaId)),
+  );
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [fullscreenImage, setFullscreenImage] = useState<{
+    url: string;
+    legend: string;
+    downloadName: string;
+  } | null>(null);
+
+  void graphRevision;
 
   useEffect(() => {
     setForm(initial);
-    setBurialOpen(hasBurialFormData(initial));
+    setBurialOpen(hasBurialFormData(initial, Boolean(burialActMediaId)));
     setError(null);
-  }, [initial]);
+  }, [initial, burialActMediaId]);
 
   const updateField = <K extends keyof PersonFormData>(key: K, value: PersonFormData[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -275,6 +303,45 @@ function PersonForm({
                 placeholder="https://…"
               />
             </Field>
+            {personId ? (
+              <div>
+                <span className="mb-1 block text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
+                  Image source
+                </span>
+                <EventActButton
+                  actMediaId={burialActMediaId}
+                  viewLabel="Voir la source"
+                  addLabel="Ajouter une image"
+                  defaultLegend={ACT_LEGENDS.burial}
+                  adminMode
+                  saving={saving || graphSaving}
+                  generateActMediaId={generateActMediaId}
+                  onView={(url, legend) => {
+                    const label = legend.trim() || ACT_LEGENDS.burial;
+                    setFullscreenImage({
+                      url,
+                      legend,
+                      downloadName: personName.trim()
+                        ? `${label} - ${personName.trim()}`
+                        : label,
+                    });
+                  }}
+                  onUpload={(mediaId, url, legend) =>
+                    setBurialAct(personId, mediaId, url, legend)
+                  }
+                  onLegendChange={
+                    burialActMediaId
+                      ? (legend) => updateMedia(burialActMediaId, { legend })
+                      : undefined
+                  }
+                  onRemove={() =>
+                    burialActMediaId
+                      ? removeEventAct(burialActMediaId)
+                      : Promise.resolve(false)
+                  }
+                />
+              </div>
+            ) : null}
           </div>
         ) : null}
       </div>
@@ -427,6 +494,15 @@ function PersonForm({
           Annuler
         </button>
       </div>
+
+      {fullscreenImage ? (
+        <FullscreenImageViewer
+          url={fullscreenImage.url}
+          legend={fullscreenImage.legend}
+          downloadName={fullscreenImage.downloadName}
+          onClose={() => setFullscreenImage(null)}
+        />
+      ) : null}
     </form>
   );
 }
@@ -459,6 +535,9 @@ export function EditPersonForm({ person, onSubmit, onCancel }: EditPersonFormPro
       onCancel={onCancel}
       submitLabel="Enregistrer les changements"
       showBirthFamily
+      personId={person.id}
+      personName={person.name}
+      burialActMediaId={person.burial?.actMediaId}
     />
   );
 }

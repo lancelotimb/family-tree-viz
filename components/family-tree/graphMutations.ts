@@ -5,6 +5,7 @@ import type {
   LifeEvent,
   MediaItem,
   MemberGender,
+  OtherSource,
   Residence,
   Union,
 } from "./types";
@@ -222,6 +223,7 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     residences,
     occupation: data.occupation.trim(),
     biography: data.biography.trim(),
+    otherSources: [] as OtherSource[],
     avatarUrl: "",
     fams: [] as string[],
     famc: data.famc,
@@ -266,6 +268,7 @@ export function cloneGraph(graph: FamilyGraph): FamilyGraph {
           death: person.death ? { ...person.death } : null,
           burial: person.burial ? { ...person.burial } : null,
           residences: person.residences.map((residence) => ({ ...residence })),
+          otherSources: (person.otherSources ?? []).map((source) => ({ ...source })),
         },
       ]),
     ),
@@ -302,6 +305,7 @@ export function updatePersonInGraph(
   const updated = formDataToIndividual(personId, data);
   updated.fams = [...existing.fams];
   updated.avatarUrl = existing.avatarUrl;
+  updated.otherSources = (existing.otherSources ?? []).map((source) => ({ ...source }));
   updated.famc = data.famc;
   copyLifeEventExtras(updated.birth, existing.birth);
   if (existing.death && (existing.death.actMediaId || existing.death.source || existing.death.www)) {
@@ -787,12 +791,30 @@ export const ACT_LEGENDS = {
   birth: "Acte de naissance",
   death: "Acte de décès",
   marriage: "Acte de mariage",
+  burial: "Registre d'inhumation",
+  otherSource: "Image de source",
 } as const;
+
+function lifeEventHasNonMediaData(event: LifeEvent): boolean {
+  return Boolean(
+    event.date?.trim() ||
+      event.place?.trim() ||
+      event.address?.trim() ||
+      event.note?.trim() ||
+      event.source?.trim() ||
+      event.www?.trim() ||
+      event.year !== null,
+  );
+}
 
 function isActMediaReferenced(graph: FamilyGraph, mediaId: string): boolean {
   for (const person of Object.values(graph.individuals)) {
     if (person.birth.actMediaId === mediaId) return true;
     if (person.death?.actMediaId === mediaId) return true;
+    if (person.burial?.actMediaId === mediaId) return true;
+    if ((person.otherSources ?? []).some((source) => source.mediaId === mediaId)) {
+      return true;
+    }
   }
   for (const union of Object.values(graph.unions)) {
     if (union.marriage?.actMediaId === mediaId) return true;
@@ -830,11 +852,7 @@ function clearActPointerFromEvents(graph: FamilyGraph, mediaId: string): void {
     }
     if (person.death?.actMediaId === mediaId) {
       const death = person.death;
-      const hasOtherData =
-        Boolean(death.date?.trim()) ||
-        Boolean(death.place?.trim()) ||
-        death.year !== null;
-      if (hasOtherData) {
+      if (lifeEventHasNonMediaData(death)) {
         const { actMediaId: _removed, ...rest } = death;
         void _removed;
         person.death = rest;
@@ -842,15 +860,27 @@ function clearActPointerFromEvents(graph: FamilyGraph, mediaId: string): void {
         person.death = null;
       }
     }
+    if (person.burial?.actMediaId === mediaId) {
+      const burial = person.burial;
+      if (lifeEventHasNonMediaData(burial)) {
+        const { actMediaId: _removed, ...rest } = burial;
+        void _removed;
+        person.burial = rest;
+      } else {
+        person.burial = null;
+      }
+    }
+    person.otherSources = person.otherSources ?? [];
+    for (const source of person.otherSources) {
+      if (source.mediaId === mediaId) {
+        delete source.mediaId;
+      }
+    }
   }
   for (const union of Object.values(graph.unions)) {
     if (union.marriage?.actMediaId === mediaId) {
       const marriage = union.marriage;
-      const hasOtherData =
-        Boolean(marriage.date?.trim()) ||
-        Boolean(marriage.place?.trim()) ||
-        marriage.year !== null;
-      if (hasOtherData) {
+      if (lifeEventHasNonMediaData(marriage)) {
         const { actMediaId: _removed, ...rest } = marriage;
         void _removed;
         union.marriage = rest;
@@ -966,9 +996,138 @@ export function setMarriageActInGraph(
   return next;
 }
 
+export function setBurialActInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  mediaId: string,
+  url: string,
+  legend: string = ACT_LEGENDS.burial,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const previousMediaId = person.burial?.actMediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
+  person.burial = { ...(person.burial ?? { year: null }), actMediaId: mediaId };
+  return next;
+}
+
+export type OtherSourceFormData = {
+  description: string;
+  www: string;
+};
+
+function normalizeOtherSource(
+  data: OtherSourceFormData,
+  mediaId?: string,
+): OtherSource | null {
+  const description = data.description.trim();
+  const www = data.www.trim();
+  const linkedMediaId = mediaId?.trim() || undefined;
+  if (!description && !www && !linkedMediaId) return null;
+  return {
+    ...(description ? { description } : {}),
+    ...(www ? { www } : {}),
+    ...(linkedMediaId ? { mediaId: linkedMediaId } : {}),
+  };
+}
+
+function otherSourceHasContent(source: OtherSource): boolean {
+  return Boolean(
+    source.description?.trim() || source.www?.trim() || source.mediaId?.trim(),
+  );
+}
+
+export function addOtherSourceInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  data: OtherSourceFormData,
+  media?: { mediaId: string; url: string; legend?: string },
+): FamilyGraph | { error: string } {
+  const entry = normalizeOtherSource(data, media?.mediaId);
+  if (!entry) {
+    return { error: "Renseignez au moins une description, un lien ou une image." };
+  }
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return { error: "Personne introuvable." };
+  person.otherSources = person.otherSources ?? [];
+  if (media?.mediaId && media.url) {
+    upsertActMedia(
+      next,
+      media.mediaId,
+      media.url,
+      media.legend?.trim() || ACT_LEGENDS.otherSource,
+    );
+    entry.mediaId = media.mediaId;
+  }
+  person.otherSources.push(entry);
+  return next;
+}
+
+export function updateOtherSourceInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  index: number,
+  data: OtherSourceFormData,
+): FamilyGraph | { error: string } {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return { error: "Personne introuvable." };
+  const existing = person.otherSources[index];
+  if (!existing) return { error: "Source introuvable." };
+
+  const entry = normalizeOtherSource(data, existing.mediaId);
+  if (!entry) {
+    return { error: "Renseignez au moins une description, un lien ou une image." };
+  }
+  person.otherSources[index] = entry;
+  return next;
+}
+
+export function removeOtherSourceInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  index: number,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const existing = person.otherSources[index];
+  if (!existing) return graph;
+  const mediaId = existing.mediaId;
+  person.otherSources.splice(index, 1);
+  if (mediaId) {
+    removeOrphanActMedia(next, mediaId);
+  }
+  return next;
+}
+
+export function setOtherSourceMediaInGraph(
+  graph: FamilyGraph,
+  personId: string,
+  index: number,
+  mediaId: string,
+  url: string,
+  legend: string = ACT_LEGENDS.otherSource,
+): FamilyGraph {
+  const next = cloneGraph(graph);
+  const person = next.individuals[personId];
+  if (!person) return graph;
+  const existing = person.otherSources[index];
+  if (!existing) return graph;
+  const previousMediaId = existing.mediaId;
+  replaceActMedia(next, previousMediaId, mediaId, url, legend);
+  existing.mediaId = mediaId;
+  return next;
+}
+
 export function removeEventActFromGraph(graph: FamilyGraph, mediaId: string): FamilyGraph {
   const next = cloneGraph(graph);
   clearActPointerFromEvents(next, mediaId);
+  for (const person of Object.values(next.individuals)) {
+    person.otherSources = (person.otherSources ?? []).filter(otherSourceHasContent);
+  }
   removeOrphanActMedia(next, mediaId);
   return next;
 }

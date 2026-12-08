@@ -13,12 +13,25 @@ export type LifeEvent = {
   address?: string;
   /** Free-form note under the event (GEDCOM `NOTE`). */
   note?: string;
-  /** Civil-registry act image (`OBJE` nested under the event in GEDCOM). */
+  /** Linked image (`OBJE` under the event): civil-registry act, or burial photo. */
   actMediaId?: string;
   /** Source citation text (GEDCOM `SOUR` under the event, inline or resolved). */
   source?: string;
   /** Digitized-register URL (GEDCOM `WWW` under the event `SOUR`). */
   www?: string;
+};
+
+/**
+ * Extra citation attached to a person (custom GEDCOM `_OSRC`).
+ * Description, link, and image are all optional — at least one must be set.
+ */
+export type OtherSource = {
+  /** Free-form description / citation text. */
+  description?: string;
+  /** External URL (GEDCOM `WWW` under `_OSRC`). */
+  www?: string;
+  /** Optional linked image (`OBJE` under `_OSRC`). */
+  mediaId?: string;
 };
 
 /**
@@ -68,6 +81,8 @@ export type Individual = {
   /** Occupation / métier (GEDCOM `OCCU`). */
   occupation: string;
   biography: string;
+  /** Extra citations beyond vital events (custom GEDCOM `_OSRC`). */
+  otherSources: OtherSource[];
   avatarUrl: string;
   /** Unions where this person is a partner (GEDCOM `FAMS`). */
   fams: string[];

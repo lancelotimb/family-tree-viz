@@ -1,15 +1,17 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useState, type ReactNode } from "react";
 import { Heart, MapPin, Pencil, Plus, Users, X, type LucideIcon } from "lucide-react";
 import { AvatarCropDialog } from "./AvatarCropDialog";
 import { FullscreenImageViewer } from "./FullscreenImageViewer";
 import { EventActButton } from "./EventActButton";
 import { EventSourceControls, EventSourceInfoButton } from "./EventSourceControls";
 import { ACT_LEGENDS } from "./graphMutations";
+import { OtherSourcesSection } from "./OtherSourcesSection";
 import { ProfileAvatar } from "./ProfileAvatar";
 import type { Individual, LifeEvent, MediaItem, MemberGender, Residence } from "./types";
 import {
+  getActMedia,
   getChildren,
   getIndividual,
   getParents,
@@ -160,6 +162,10 @@ export function ProfilePanel({
     updateBirthCitation,
     updateDeathCitation,
     updateMarriageCitation,
+    addOtherSource,
+    updateOtherSource,
+    removeOtherSource,
+    setOtherSourceMedia,
     removeEventAct,
     updateMedia,
     generateActMediaId,
@@ -660,7 +666,9 @@ export function ProfilePanel({
 
                 <section
                   className={
-                    profile.residences.length > 0 || hasBurialDetails(profile.burial)
+                    profile.residences.length > 0 ||
+                    hasBurialDetails(profile.burial) ||
+                    adminMode
                       ? "mb-8"
                       : undefined
                   }
@@ -719,7 +727,15 @@ export function ProfilePanel({
                 </section>
 
                 {profile.residences.length > 0 ? (
-                  <section className={hasBurialDetails(profile.burial) ? "mb-8" : undefined}>
+                  <section
+                    className={
+                      hasBurialDetails(profile.burial) ||
+                      profile.otherSources.length > 0 ||
+                      adminMode
+                        ? "mb-8"
+                        : undefined
+                    }
+                  >
                     <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
                       Adresses
                     </h3>
@@ -734,13 +750,51 @@ export function ProfilePanel({
                 ) : null}
 
                 {hasBurialDetails(profile.burial) ? (
-                  <section>
+                  <section
+                    className={
+                      profile.otherSources.length > 0 || adminMode
+                        ? "mb-8"
+                        : undefined
+                    }
+                  >
                     <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
                       Inhumation
                     </h3>
-                    <BurialCard burial={profile.burial} />
+                    <BurialCard burial={profile.burial}>
+                      <BurialSourceViewButton
+                        personName={profile.name}
+                        actMediaId={profile.burial?.actMediaId}
+                        onView={(url, legend, downloadName) =>
+                          setFullscreenImage({ url, legend, downloadName })
+                        }
+                      />
+                    </BurialCard>
                   </section>
                 ) : null}
+
+                <OtherSourcesSection
+                  personId={profile.id}
+                  personName={profile.name}
+                  sources={profile.otherSources}
+                  adminMode={adminMode}
+                  saving={saving}
+                  generateActMediaId={generateActMediaId}
+                  onViewImage={(url, legend, downloadName) =>
+                    setFullscreenImage({ url, legend, downloadName })
+                  }
+                  onAdd={(data, media) => addOtherSource(profile.id, data, media)}
+                  onUpdate={(index, data) =>
+                    updateOtherSource(profile.id, index, data)
+                  }
+                  onRemove={(index) => removeOtherSource(profile.id, index)}
+                  onSetMedia={(index, mediaId, url, legend) =>
+                    setOtherSourceMedia(profile.id, index, mediaId, url, legend)
+                  }
+                  onUpdateMediaLegend={(mediaId, legend) =>
+                    updateMedia(mediaId, { legend })
+                  }
+                  onRemoveMedia={(mediaId) => removeEventAct(mediaId)}
+                />
               </div>
               </>
             )}
@@ -803,9 +857,7 @@ function LifeEventBox({ label, event }: { label: string; event: LifeEvent | null
   );
 }
 
-function hasBurialDetails(
-  burial: LifeEvent | null | undefined,
-): burial is LifeEvent {
+function hasBurialDetails(burial: LifeEvent | null | undefined): boolean {
   if (!burial) return false;
   return Boolean(
     formatLifeEventDate(burial) ||
@@ -813,11 +865,48 @@ function hasBurialDetails(
       burial.address?.trim() ||
       burial.note?.trim() ||
       burial.source?.trim() ||
-      burial.www?.trim(),
+      burial.www?.trim() ||
+      getActMedia(burial.actMediaId),
   );
 }
 
-function BurialCard({ burial }: { burial: LifeEvent | null }) {
+function BurialSourceViewButton({
+  personName,
+  actMediaId,
+  onView,
+}: {
+  personName: string;
+  actMediaId?: string;
+  onView: (url: string, legend: string, downloadName: string) => void;
+}) {
+  return (
+    <EventActButton
+      actMediaId={actMediaId}
+      viewLabel="Voir la source"
+      addLabel="Ajouter une image"
+      defaultLegend={ACT_LEGENDS.burial}
+      adminMode={false}
+      generateActMediaId={() => ""}
+      onView={(url, legend) =>
+        onView(
+          url,
+          legend,
+          actDownloadName(legend.trim() || ACT_LEGENDS.burial, [personName]),
+        )
+      }
+      onUpload={async () => false}
+      onRemove={async () => false}
+    />
+  );
+}
+
+function BurialCard({
+  burial,
+  children,
+}: {
+  burial: LifeEvent | null;
+  children?: ReactNode;
+}) {
   const date = burial ? formatLifeEventDate(burial) : null;
   const place = burial?.place?.trim() || null;
   const address = burial?.address?.trim() || null;
@@ -851,6 +940,7 @@ function BurialCard({ burial }: { burial: LifeEvent | null }) {
           {note}
         </p>
       ) : null}
+      {children ? <div className="mt-2.5">{children}</div> : null}
     </div>
   );
 }

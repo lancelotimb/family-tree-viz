@@ -3,6 +3,7 @@ import type {
   Individual,
   LifeEvent,
   MediaItem,
+  OtherSource,
   Residence,
   Union,
 } from "./types";
@@ -71,6 +72,21 @@ function writeLifeEvent(lines: string[], level: number, tag: string, event: Life
   if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);
 }
 
+function writeOtherSource(lines: string[], level: number, source: OtherSource) {
+  const description = source.description?.trim() ?? "";
+  const www = source.www?.trim() ?? "";
+  const mediaId = source.mediaId?.trim() ?? "";
+  if (!description && !www && !mediaId) return;
+
+  if (description) {
+    writeMultilineText(lines, level, "_OSRC", description);
+  } else {
+    lines.push(`${level} _OSRC`);
+  }
+  if (www) lines.push(`${level + 1} WWW ${www}`);
+  if (mediaId) lines.push(`${level + 1} OBJE ${pointer(mediaId)}`);
+}
+
 function writeResidence(lines: string[], level: number, residence: Residence) {
   const dateValue =
     residence.date?.trim() || (residence.year !== null ? String(residence.year) : "");
@@ -121,6 +137,9 @@ function writeIndividual(
   writeMultilineText(lines, 1, "NOTE", individual.biography);
   if (individual.avatarUrl.trim()) {
     lines.push(`1 _AVATAR ${individual.avatarUrl.trim()}`);
+  }
+  for (const otherSource of individual.otherSources ?? []) {
+    writeOtherSource(lines, 1, otherSource);
   }
   for (const item of Object.values(media)) {
     if (item.kind === "act") continue;

@@ -4,6 +4,7 @@ import type {
   LifeEvent,
   MediaItem,
   MemberGender,
+  OtherSource,
   Residence,
   Union,
 } from "./types";
@@ -180,6 +181,23 @@ function parseEvent(
     ...(source ? { source } : {}),
     ...(www ? { www } : {}),
   };
+}
+
+function parseOtherSources(node: GedcomNode): OtherSource[] {
+  return childrenWith(node, "_OSRC")
+    .map((sourceNode): OtherSource | null => {
+      const description = parseMultilineText(sourceNode).trim();
+      const www = child(sourceNode, "WWW")?.value?.trim() || undefined;
+      const obje = child(sourceNode, "OBJE");
+      const mediaId = obje?.value ? stripPointer(obje.value) : undefined;
+      if (!description && !www && !mediaId) return null;
+      return {
+        ...(description ? { description } : {}),
+        ...(www ? { www } : {}),
+        ...(mediaId ? { mediaId } : {}),
+      };
+    })
+    .filter((entry): entry is OtherSource => entry !== null);
 }
 
 /** Collect street lines from ADDR value + CONT / ADR1–ADR3 children. */
@@ -377,6 +395,7 @@ function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
       .map((n) => parseMultilineText(n))
       .join(" ")
       .trim(),
+    otherSources: parseOtherSources(node),
     avatarUrl: child(node, "_AVATAR")?.value ?? "",
     fams: childrenWith(node, "FAMS").map((c) => stripPointer(c.value ?? "")),
     famc: child(node, "FAMC")?.value
