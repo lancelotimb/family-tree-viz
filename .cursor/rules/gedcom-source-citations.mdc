@@ -1,0 +1,31 @@
+---
+description: Format bref des citations de sources / actes dans le GEDCOM
+globs: data/family-tree.ged,scripts/*gedcom*,lib/gedcomStore.ts
+alwaysApply: true
+---
+
+# Citations de sources (actes, liens)
+
+Quand on ajoute ou met à jour une source (`SOUR`) pour un acte (naissance, mariage, décès, inhumation, etc.) ou une autre référence avec lien (`WWW`) :
+
+## Description courte uniquement
+
+Le champ source doit rester **bref** : cote / dépôt, lieu, type d’acte, période, registre, vue, côté de page si utile, n° d’acte, date de déclaration si connue.
+
+**Exemple :**
+```
+AD13, 201 E 4256, Marseille, naissances, octobre 1860, registre 7, vue 11 (page de droite), acte n° 878 (déclaré le 03/10/1860).
+```
+
+## Ne pas coller la transcription
+
+- ❌ Pas de transcription complète de l’acte dans `SOUR`
+- ❌ Pas de détail narratif long (témoins, professions, adresse, tables décennales…) dans la citation
+- ✅ Le lien (`WWW`) pointe vers la vue / l’image ; la cote courte suffit à retrouver l’acte
+
+## Infos importantes → biographie ou notes
+
+Si des éléments tirés de l’acte sont utiles (filiation, profession, adresse, témoins, mentions marginales, incohérences, pistes de recherche…), les mettre de façon concise hors du champ source, pour pouvoir les retrier ensuite :
+
+- dans la **biographie** de la personne quand c’est le bon endroit ;
+- ou dans le champ **notes** de l’événement s’il en a un — notamment pour l’**inhumation** (tombeau, cercueil, observations du registre, etc.).
