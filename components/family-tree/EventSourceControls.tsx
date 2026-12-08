@@ -179,7 +179,7 @@ export function EventSourceControls({
           rows={2}
           disabled={saving}
           placeholder="ex. AD 33, BMS Langon 1740–1755, vue 42"
-          className="min-w-0 resize-none rounded-md border border-[#e8dfd0] bg-white px-2 py-1 text-[10px] text-[#3d3428] placeholder:text-[#c9b896] focus:border-[#c9b896] focus:outline-none disabled:opacity-60"
+          className="min-w-0 resize-y rounded-md border border-[#e8dfd0] bg-white px-2 py-1 text-[10px] text-[#3d3428] placeholder:text-[#c9b896] focus:border-[#c9b896] focus:outline-none disabled:opacity-60"
         />
       </div>
       <div className="flex flex-col gap-0.5">
