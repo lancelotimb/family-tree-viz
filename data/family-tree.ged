@@ -847,10 +847,32 @@
 3 CITY Marseille
 3 POST 13006
 3 CTRY France
-1 OCCU Prêtre
+1 RESI
+2 DATE FROM 1895 TO 1931
+2 PLAC Marseille
+2 ADDR 22 Rue Barthélemy (pensionnat du Sacré-Cœur)
+3 CITY Marseille
+3 POST 13001
+3 CTRY France
+1 DEAT
+2 DATE 11/11/1931
+2 PLAC Marseille
+2 ADDR 22 Rue Barthélemy
+2 SOUR AM Marseille, décès 1931, acte n° 1191 (décédé à 20 h ; déclaré le 12/11/1931).
+3 WWW https://archives.marseille.fr/ark:/82766/2696125
+2 OBJE @M_act_45@
+2 NOTE Obsèques le vendredi 13/11/1931 (avis de l'Association des anciens élèves du Sacré-Cœur de la rue Barthélemy, Le Petit Marseillais, 13/11/1931).
+1 OCCU Prêtre, chanoine ; directeur du pensionnat du Sacré-Cœur
 1 NOTE Prêtre : « M. l'abbé Albert Girard » figure parmi les enfants qui font dire les messes pour leur mère, veuve Charles Girard, en 1895 et 1896. C'est le seul abbé de la fratrie.
 2 CONT Très probablement « l'abbé Girard, directeur du pensionnat du Sacré-Cœur » cité parmi les frères et sœurs dans l'avis de décès d'Elise (1898) : l'Indicateur marseillais de 1895 à 1903 donne « Girard (l'abbé), directeur du Sacré-Cœur, rue Barthélemy 22 », sous l'abbé Sicard, supérieur, sans prénom (ex. 1900, p. 415 : https://gallica.bnf.fr/ark:/12148/bpt6k9750909q/f415.item). À ne pas confondre avec Albert Girard, avocat, chemin de la Corniche 14, cité dans les mêmes annuaires.
 2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+2 CONT Identité confirmée en 1931 : devenu chanoine, il meurt « directeur honoraire du Pensionnat du Sacré-Cœur ». L'acte de décès (n° 1191 de 1931) le dit ecclésiastique, célibataire, décédé en son domicile rue Barthélemy 22 ; déclarant Joseph Puy, employé, rue Audimar 13.
+2 CONT Avis de décès dans Le Petit Marseillais du 12/11/1931, p. 9 : l'un au nom de Mme veuve Victor Girard (sa belle-sœur) et de la famille, l'autre au nom des professeurs, élèves et anciens élèves du pensionnat. Le 13/11/1931, l'Association des anciens élèves du Sacré-Cœur de la rue Barthélemy invite aux obsèques, le jour même.
+2 CONT Déjà « M. le chanoine Albert Girard » dans l'avis de décès de son frère Victor (21/01/1920) et dans les remerciements après le décès de sa sœur Marguerite (18/02/1926).
+1 _OSRC Avis de décès du chanoine Albert Girard (famille ; professeurs et élèves du Sacré-Cœur), Le Petit Marseillais, 12/11/1931, p. 9
+2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4917705w/f9.item
+1 _OSRC Avis de l'Association des anciens élèves du Sacré-Cœur (obsèques), Le Petit Marseillais, 13/11/1931
+2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49177069
 1 FAMC @F_Girard_1@
 0 @G_AlexandreAlbert@ INDI
 1 NAME Marie Alexandre Marie Albert Casimir /GIRARD/
@@ -929,6 +951,9 @@
 2 CONT Née le 24/03/1851 à 5 h du matin, rue Piscatoris n° 16 ; témoins Jean Conte et Jean Antoine Conte, layetiers.
 2 CONT En 1898, « Mlle Baptistine Girard, religieuse au premier monastère de la Visitation » (Marseille) figure parmi les frères et sœurs dans l'avis de décès de sa sœur Elise.
 2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+2 CONT En religion sœur Marie-Joseph, de la Visitation ; encore vivante en février 1926 (remerciements après le décès de sa sœur Marguerite, Le Petit Marseillais, 18/02/1926, p. 4).
+1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard (nom de religion), Le Petit Marseillais, 18/02/1926, p. 4
+2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 1 FAMC @F_Girard_1@
 0 @G_Bea@ INDI
 1 NAME Béatrice /GAYDON/
@@ -1090,6 +1115,7 @@
 3 CTRY France
 1 OCCU Sans profession
 1 NOTE Épouse de Victor Girard (mariage à Marseille, acte n° 343 de 1899). Nom Oddo confirmé par l'acte de mariage, qui la dit fille de Jean François Noël Oddo (lecture du nom du père sur l'image) ; nom de la mère (Thérèse Euphrosine Perron d'après un arbre Geneanet) non relu avec certitude sur l'acte.
+2 CONT Nom Oddo également confirmé par l'acte de décès de son mari (n° 433 de 1920). Veuve en 1920 ; « Mme veuve Victor Girard » signe encore les avis de 1926 et de 1931 (décès de Marguerite Blanchard et du chanoine Albert Girard).
 1 FAMS @F_Girard_Oddo@
 0 @G_FHermitte@ INDI
 1 NAME Françoise /HERMITTE/
@@ -1433,8 +1459,19 @@
 3 CITY Marseille
 3 POST 13006
 3 CTRY France
+1 DEAT
+2 DATE 21/01/1920
+2 PLAC Marseille
+2 ADDR 31 Rue Barthélemy
+2 SOUR AM Marseille, décès 1920, acte n° 433 (décédé à 9 h ; déclaré le 21/01/1920).
+3 WWW https://archives.marseille.fr/ark:/82766/2566512
+2 OBJE @M_act_43@
 1 NOTE Courtier de commerce en 1890 (déclarant du décès de sa sœur Victoire, acte n° 549 du 18/09/1890, AD13 201 E 5628). Marié à Marseille le 18/03/1899 (d'après la mention marginale de son acte de naissance ; acte de mariage à retrouver : AM Marseille, 1 E 2171 ou 1 E 2172, mariages 1899 ; table annuelle 4 E 149). Absent des avis de 1895, 1896 et 1898 concernant sa famille.
 2 CONT Mention marginale de l'acte de naissance (mars 1899) : mariage le 18/03/1899 avec Eudoxie Honorine Marie [Oddo ?], nom lu « Ordo/Oddo » (à confirmer).
+2 CONT Acte de décès (n° 433 de 1920) : courtier, époux d'Eudoxie Honorine Marie Oddo (ce qui confirme le nom de l'épouse), décédé en son domicile rue Barthélemy 31 (numéro lu « 31 », comme l'adresse de son épouse en 1899) ; déclarants Marius Jourdan et Joseph Puy, employés, rue Audimar 13.
+2 CONT L'avis de décès paraît dans Le Petit Marseillais daté du même jour (21/01/1920, p. 3) : date à recouper. L'avis nomme notamment « Mme Blanchard, née Girard, M. Blanchard et leurs enfants ».
+1 _OSRC Avis de décès de Victor Girard, Le Petit Marseillais, 21/01/1920, p. 3
+2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4913400j/f3.item
 1 FAMS @F_Girard_Oddo@
 1 FAMC @F_Girard_1@
 0 @G_Victorine1@ INDI
@@ -1490,9 +1527,20 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
+1 DEAT
+2 DATE 07/02/1926
+2 PLAC Marseille
+2 ADDR 26 Boulevard Perrier
+2 SOUR AM Marseille, décès 1926, acte n° 300 (décédée à 7 h ; déclaré le 08/02/1926).
+3 WWW https://archives.marseille.fr/ark:/82766/2634343
+2 OBJE @M_act_44@
 1 NOTE Dite « Marguerite ». Encore « Mlle Marguerite Girard » le 08/11/1895, puis « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896 : mariée entre ces deux dates. En 1898, « Mme Marguerite Blanchard née Girard, M. Blanchard, huissier, et leur fille ».
 2 CONT Un arbre Geneanet la marie en 1884 à Amédée Marius Mathieu : c'est une confusion avec sa sœur Marie Victoire Angéline (acte n° 306 du 03/06/1884). Le mariage avec Georges Camille Marius Blanchard le 05/06/1896, donné par ce même arbre, est en revanche exact (acte n° 388).
 2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+2 CONT Acte de décès (n° 300 de 1926) : sans profession, épouse de Georges Camille Marius Blanchard, décédée en son domicile boulevard Perrier 26 ; déclarant Raoul Domergue, employé, rue Audimar 13.
+2 CONT Remerciements de la famille dans Le Petit Marseillais du 18/02/1926, p. 4 : y figurent notamment sa sœur Baptistine (sœur Marie-Joseph, de la Visitation), son frère le chanoine Albert Girard, Mme veuve Victor Girard et Mlle Marie Mathieu.
+1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
+2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 1 FAMS @F_Blanchard_1@
 1 FAMC @F_Girard_1@
 0 @G_VRuau@ INDI
@@ -2762,6 +2810,7 @@
 1 SEX F
 1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née après leur mariage (1884) et au plus tard en 1890. « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme. Acte de naissance non trouvé.
 2 CONT Source : Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+2 CONT Encore « Mlle Marie Mathieu » en février 1926, aux côtés de Mme veuve Victor Girard, dans les remerciements après le décès de sa tante Marguerite Blanchard (Le Petit Marseillais, 18/02/1926, p. 4 : https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item).
 1 OBJE @M_pdf_006aa657990734_40@
 1 FAMC @F_Mathieu_1@
 0 @O_Armelle@ INDI
@@ -3868,6 +3917,21 @@
 1 FILE /api/media/serve/media/acts/M_act_42/aa16abb9-a5c0-44d7-a685-b1b6f81e74ce.png
 2 FORM png
 1 NOTE Avis de décès d'Elise
+1 _MEDIA_KIND ACTE
+0 @M_act_43@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_43/4b6a66bc-d41b-424f-a6d0-b6b2bed53841.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_44@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_44/97168f92-35a0-4e78-931f-1a494ba0f44a.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_45@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_45/637c36c8-75e7-458a-bc0d-910493e96e61.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
 1 _MEDIA_KIND ACTE
 0 @M_act_5@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_5/fbdccfa6-fc05-488d-9e15-91ba56faf03c.jpg
