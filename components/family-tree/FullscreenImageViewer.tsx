@@ -34,6 +34,8 @@ type Gesture = PanGesture | PinchGesture;
 type FullscreenImageViewerProps = {
   url: string;
   legend: string;
+  /** Preferred download stem (without extension). Falls back to the legend. */
+  downloadName?: string;
   onClose: () => void;
   onPrevious?: () => void;
   onNext?: () => void;
@@ -112,32 +114,41 @@ function toCenterPoint(clientX: number, clientY: number, viewport: HTMLElement):
   };
 }
 
-function filenameFromUrl(url: string, legend: string) {
-  let ext = ".jpg";
+function extensionFromUrl(url: string) {
   try {
-    const base = decodeURIComponent(new URL(url, window.location.origin).pathname.split("/").pop() || "");
+    const base = decodeURIComponent(
+      new URL(url, window.location.origin).pathname.split("/").pop() || "",
+    );
     const match = base.match(/\.(jpe?g|png|gif|webp)$/i);
-    if (match) ext = match[0].toLowerCase();
+    if (match) return match[0].toLowerCase();
   } catch {
-    ext = ".jpg";
+    // Fall through to the default extension.
   }
-  const fromLegend = legend
+  return ".jpg";
+}
+
+function slugifyFilename(value: string) {
+  return value
     .trim()
     .split("\n")[0]
     .replace(/[^\p{L}\p{N}]+/gu, "-")
     .replace(/^-+|-+$/g, "")
-    .slice(0, 60);
-  return `${fromLegend || "image"}${ext}`;
+    .slice(0, 80);
 }
 
-async function downloadImage(url: string, legend: string) {
+function filenameFromUrl(url: string, legend: string, downloadName?: string) {
+  const stem = slugifyFilename(downloadName || legend) || "image";
+  return `${stem}${extensionFromUrl(url)}`;
+}
+
+async function downloadImage(url: string, legend: string, downloadName?: string) {
   const response = await fetch(url);
   if (!response.ok) throw new Error("download failed");
   const blob = await response.blob();
   const objectUrl = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = objectUrl;
-  anchor.download = filenameFromUrl(url, legend);
+  anchor.download = filenameFromUrl(url, legend, downloadName);
   document.body.appendChild(anchor);
   anchor.click();
   anchor.remove();
@@ -150,6 +161,7 @@ const roundButtonClass =
 export function FullscreenImageViewer({
   url,
   legend,
+  downloadName,
   onClose,
   onPrevious,
   onNext,
@@ -414,7 +426,7 @@ export function FullscreenImageViewer({
     setDownloading(true);
     setDownloadError(null);
     try {
-      await downloadImage(url, legend);
+      await downloadImage(url, legend, downloadName);
     } catch {
       setDownloadError("Impossible de télécharger l'image.");
     } finally {

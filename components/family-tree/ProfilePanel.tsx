@@ -59,6 +59,36 @@ function getGalleryTaggedPeople(item: MediaItem): Individual[] {
     .filter((person): person is Individual => person !== null);
 }
 
+function joinDownloadParts(parts: Array<string | null | undefined>) {
+  return parts
+    .map((part) => part?.trim())
+    .filter((part): part is string => Boolean(part))
+    .join(" - ");
+}
+
+/** Descriptive download stem for civil-registry acts. */
+function actDownloadName(actLabel: string, names: string[]) {
+  const uniqueNames = [
+    ...new Set(names.map((name) => name.trim()).filter(Boolean)),
+  ];
+  if (uniqueNames.length === 0) return actLabel;
+  return `${actLabel} - ${uniqueNames.join(" et ")}`;
+}
+
+/** Descriptive download stem for gallery photos (legend, tags, date, profile). */
+function galleryDownloadName(item: MediaItem, profileName: string) {
+  const legend = item.legend.trim().split("\n")[0] || "";
+  const date = item.date?.trim() || "";
+  const taggedNames = getGalleryTaggedPeople(item).map((person) => person.name);
+  const descriptive = legend
+    ? joinDownloadParts([legend, date])
+    : taggedNames.length > 0
+      ? joinDownloadParts([`Photo - ${taggedNames.join(" et ")}`, date])
+      : joinDownloadParts([`Photo - ${profileName}`, date]);
+  // Media id keeps filenames unique when several photos share the same caption.
+  return joinDownloadParts([descriptive, item.id]);
+}
+
 function GalleryMediaCaption({
   item,
   onSelectPerson,
@@ -139,6 +169,7 @@ export function ProfilePanel({
   const [fullscreenImage, setFullscreenImage] = useState<{
     url: string;
     legend: string;
+    downloadName: string;
     galleryIndex?: number;
   } | null>(null);
   const profile = getIndividual(memberId);
@@ -165,10 +196,16 @@ export function ProfilePanel({
         const nextIndex =
           (current.galleryIndex + direction + viewableGallery.length) % viewableGallery.length;
         const item = viewableGallery[nextIndex];
-        return { url: item.url, legend: item.legend, galleryIndex: nextIndex };
+        const profileName = profile?.name ?? "archive";
+        return {
+          url: item.url,
+          legend: item.legend,
+          downloadName: galleryDownloadName(item, profileName),
+          galleryIndex: nextIndex,
+        };
       });
     },
-    [viewableGallery],
+    [profile?.name, viewableGallery],
   );
 
   const galleryNavigationEnabled =
@@ -294,7 +331,16 @@ export function ProfilePanel({
                     adminMode={adminMode}
                     saving={saving}
                     generateActMediaId={generateActMediaId}
-                    onView={(url, legend) => setFullscreenImage({ url, legend })}
+                    onView={(url, legend) =>
+                      setFullscreenImage({
+                        url,
+                        legend,
+                        downloadName: actDownloadName(
+                          legend.trim() || ACT_LEGENDS.birth,
+                          [profile.name],
+                        ),
+                      })
+                    }
                     onUpload={(mediaId, url, legend) => setBirthAct(profile.id, mediaId, url, legend)}
                     onLegendChange={
                       profile.birth.actMediaId
@@ -327,7 +373,16 @@ export function ProfilePanel({
                     adminMode={adminMode}
                     saving={saving}
                     generateActMediaId={generateActMediaId}
-                    onView={(url, legend) => setFullscreenImage({ url, legend })}
+                    onView={(url, legend) =>
+                      setFullscreenImage({
+                        url,
+                        legend,
+                        downloadName: actDownloadName(
+                          legend.trim() || ACT_LEGENDS.death,
+                          [profile.name],
+                        ),
+                      })
+                    }
                     onUpload={(mediaId, url, legend) => setDeathAct(profile.id, mediaId, url, legend)}
                     onLegendChange={
                       profile.death?.actMediaId
@@ -535,7 +590,16 @@ export function ProfilePanel({
                                     adminMode={adminMode}
                                     saving={saving}
                                     generateActMediaId={generateActMediaId}
-                                    onView={(url, legend) => setFullscreenImage({ url, legend })}
+                                    onView={(url, legend) =>
+                                      setFullscreenImage({
+                                        url,
+                                        legend,
+                                        downloadName: actDownloadName(
+                                          legend.trim() || ACT_LEGENDS.marriage,
+                                          [profile.name, ...partners.map((partner) => partner.name)],
+                                        ),
+                                      })
+                                    }
                                     onUpload={(mediaId, url, legend) =>
                                       setMarriageAct(union.id, mediaId, url, legend)
                                     }
@@ -619,6 +683,7 @@ export function ProfilePanel({
                                   setFullscreenImage({
                                     url: item.url,
                                     legend: item.legend,
+                                    downloadName: galleryDownloadName(item, profile.name),
                                     galleryIndex: viewableGallery.findIndex(
                                       (viewableItem) => viewableItem.id === item.id,
                                     ),
@@ -696,6 +761,7 @@ export function ProfilePanel({
         <FullscreenImageViewer
           url={fullscreenImage.url}
           legend={fullscreenImage.legend}
+          downloadName={fullscreenImage.downloadName}
           onClose={() => setFullscreenImage(null)}
           onPrevious={galleryNavigationEnabled ? () => navigateGallery(-1) : undefined}
           onNext={galleryNavigationEnabled ? () => navigateGallery(1) : undefined}
