@@ -953,12 +953,26 @@
 3 CITY Marseille
 3 POST 13006
 3 CTRY France
+1 DEAT
+2 DATE 27/10/1929
+2 PLAC Marseille
+2 ADDR 80 Boulevard de la Blancarde
+2 SOUR AM Marseille, décès 1929, acte n° 208 (décédée à 11 h ; déclaré le 28/10/1929).
+3 WWW https://archives.marseille.fr/ark:/82766/2675473
+2 NOTE Acte dactylographié : religieuse, célibataire, décédée en son domicile boulevard de la Blancarde 80 (vraisemblablement le monastère de la Visitation, à vérifier). Fille de Charles Pierre Gustave Aimé Girard ; le nom de la mère est laissé en blanc (« et de ..... »). Déclarant : Gabriel Blanc, employé, rue Audimar 13 (même adresse que le déclarant du décès d'Albert en 1931).
+1 BURI
+2 DATE 29/10/1929
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Est Carré 13, 3e Rangée, Numéro 7
+2 SOUR AM Marseille, 2049 W 104, Saint-Pierre, registre des inhumations 07/1929-12/1929, folio 131, vue 68 (page de droite), cercueil n° 9924.
+2 NOTE « Girard Marie », 80 boulevard Blancarde ; 78 ans ; inhumée le mardi 29/10/1929 ; observation « Est c. 13 – 3 R. – n° 7 » : ni le tombeau familial Girard (Midi c. 11) ni le caveau du clergé ; peut-être une sépulture de la communauté de la Visitation (à vérifier). Table : 2052 W 13, vue 30 (tombeaux, folio 131).
+3 WWW https://archives.marseille.fr/ark:/82766/3598187.3598324/daogrp/0/68
 1 OCCU Religieuse de la Visitation
 1 NOTE Fille de Charles Girard et de Béatrix Guion : nommée parmi les enfants qui font dire les messes pour « leur mère », veuve Charles Girard, en 1895 (« Mlle Baptistine Girard ») et 1896 (« Mlle Baptistine Girard, religieuse à la Visitation »).
 2 CONT Née le 24/03/1851 à 5 h du matin, rue Piscatoris n° 16 ; témoins Jean Conte et Jean Antoine Conte, layetiers.
 2 CONT En 1898, « Mlle Baptistine Girard, religieuse au premier monastère de la Visitation » (Marseille) figure parmi les frères et sœurs dans l'avis de décès de sa sœur Elise.
 2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
-2 CONT En religion sœur Marie-Joseph, de la Visitation ; encore vivante en février 1926 (remerciements après le décès de sa sœur Marguerite, Le Petit Marseillais, 18/02/1926, p. 4).
+2 CONT En religion sœur Marie-Joseph, de la Visitation ; encore vivante en février 1926 (remerciements après le décès de sa sœur Marguerite, Le Petit Marseillais, 18/02/1926, p. 4). Morte le 27/10/1929 : elle n'apparaît donc plus dans les avis de décès de son frère Albert (1931).
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard (nom de religion), Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 1 FAMC @F_Girard_1@
