@@ -2000,8 +2000,12 @@
 1 SEX F
 1 BIRT
 2 DATE 05/03/1762
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37245, vue 123/350 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 1 DEAT
 2 DATE 11/12/1800
+2 PLAC Pont St Esprit
+2 SOUR AD30, 5 E 4277, vue 472/527 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 2 OBJE @M_act_4@
 1 FAMS @F_Imb_1@
 1 FAMC @F_CHARMASSON_Anne_Esprit@
@@ -2086,9 +2090,11 @@
 1 BIRT
 2 DATE 09/01/1824
 2 PLAC Pont St Esprit
+2 SOUR Acte n° 7, en possession de Marie-Christine.
 1 DEAT
 2 DATE 26/12/1884
 2 PLAC Nîmes
+2 SOUR Acte n° 2099, en possession de Marie-Christine.
 2 OBJE @M_act_8@
 1 RESI
 2 DATE 1884
@@ -2365,8 +2371,12 @@
 1 SEX F
 1 BIRT
 2 DATE 08/09/1801
+2 PLAC Pont St Esprit
+2 SOUR AD30, 5 E 4275, vue 78/84 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 1 DEAT
 2 DATE 11/09/1853
+2 PLAC Pont St Esprit
+2 SOUR AD30, 5 E 4299, vue 23/457 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 2 OBJE @M_act_9@
 1 RESI
 2 DATE 1853
@@ -2375,6 +2385,7 @@
 3 CITY Pont-Saint-Esprit
 3 CTRY France
 1 NOTE Décédée à son domicile, 1 place du Plan à Pont-Saint-Esprit (acte n° 77 de 1853), épouse de Paul Joachim Imberton.
+1 FAMC @F_Massot_Aubert@
 1 FAMS @F_Imb_2@
 0 @I_Martine@ INDI
 1 NAME Martine /IMBERTON/
@@ -2472,6 +2483,7 @@
 2 DATE FROM 1865 TO 1885
 2 PLAC Pont-Saint-Esprit
 1 OCCU Rentière (1865)
+1 FAMC @F_Prioron_Clap@
 1 FAMS @F_Imb_3@
 0 @I_MNPaul@ INDI
 1 NAME Marie Noël Paul /IMBERTON/
@@ -2786,11 +2798,15 @@
 1 NAME Philomène Marie-Madeleine /IMBERTON/
 2 GIVN Philomène Marie-Madeleine
 2 SURN IMBERTON
-1 SEX M
+1 SEX F
 1 BIRT
 2 DATE 22/07/1862
+2 PLAC Pont St Esprit
+2 SOUR Acte n° 79, en possession de Marie-Christine.
 1 DEAT
 2 DATE 08/09/1862
+2 PLAC Pont St Esprit
+2 SOUR Acte n° 99, en possession de Marie-Christine.
 1 FAMC @F_Imb_3@
 0 @I_PLouis@ INDI
 1 NAME Paul-Louis /IMBERTON/
@@ -4019,6 +4035,8 @@
 1 HUSB @P_Franois_IMBERTON@
 1 WIFE @P_Jeanne_MERCIER@
 1 CHIL @I_Paul1@
+1 CHIL @I_Anne_Imberton@
+1 CHIL @I_Eloy@
 1 MARR
 2 DATE 1747
 0 @F_Isa_JC@ FAM
@@ -5082,4 +5100,72 @@
 1 _TAG @G_Charles@
 1 _TAG @G_Victorine1@
 1 _TAG @G_MABeatrix@
+0 @I_EPrioron@ INDI
+1 NAME Étienne /PRIORON/
+2 GIVN Étienne
+2 SURN PRIORON
+1 SEX M
+1 FAMS @F_Prioron_Clap@
+0 @I_MClap@ INDI
+1 NAME Madeleine /CLAP/
+2 GIVN Madeleine
+2 SURN CLAP
+1 SEX F
+1 FAMS @F_Prioron_Clap@
+0 @F_Prioron_Clap@ FAM
+1 HUSB @I_EPrioron@
+1 WIFE @I_MClap@
+1 CHIL @I_MMPrioron@
+0 @I_LMassot@ INDI
+1 NAME Louis /MASSOT/
+2 GIVN Louis
+2 SURN MASSOT
+1 SEX M
+1 OCCU Coutelier
+1 NOTE Orthographe « Massote » dans l'arbre Geneanet de Marie-Christine Imberton.
+1 FAMS @F_Massot_Aubert@
+0 @I_MAubert@ INDI
+1 NAME Marie /AUBERT/
+2 GIVN Marie
+2 SURN AUBERT
+1 SEX F
+1 FAMS @F_Massot_Aubert@
+0 @F_Massot_Aubert@ FAM
+1 HUSB @I_LMassot@
+1 WIFE @I_MAubert@
+1 CHIL @I_MAReine@
+0 @I_Anne_Imberton@ INDI
+1 NAME Anne /IMBERTON/
+2 GIVN Anne
+2 SURN IMBERTON
+1 SEX F
+1 FAMS @F_Raoux_Imberton@
+1 FAMC @F_IMBERTON_Franois_Jeanne@
+0 @I_JRaoux@ INDI
+1 NAME Joseph /RAOUX/
+2 GIVN Joseph
+2 SURN RAOUX
+1 SEX M
+1 FAMS @F_Raoux_Imberton@
+0 @F_Raoux_Imberton@ FAM
+1 HUSB @I_JRaoux@
+1 WIFE @I_Anne_Imberton@
+1 MARR
+2 DATE 05/11/1782
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37248, vue 182/287 (d'après l'arbre Geneanet de Marie-Christine Imberton).
+0 @I_Eloy@ INDI
+1 NAME Éloy François /IMBERTON/
+2 GIVN Éloy François
+2 SURN IMBERTON
+1 SEX M
+1 BIRT
+2 DATE 26/03/1748
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37243, vue 8/293 (d'après l'arbre Geneanet de Marie-Christine Imberton).
+1 DEAT
+2 DATE 01/04/1748
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37244, vue 25/136 (d'après l'arbre Geneanet de Marie-Christine Imberton).
+1 FAMC @F_IMBERTON_Franois_Jeanne@
 0 TRLR
