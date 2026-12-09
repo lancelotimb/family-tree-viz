@@ -47,3 +47,13 @@ Whenever an address or domicile appears in an act, newspaper notice, matricule, 
 - Fill `PLAC`, `ADDR`, and when known `CITY` / `POST` / `CTRY`.
 - **Propagate to household members when justified**: if a child lived at the parents’ home (birth, death « au domicile familial », marriage « domicilié chez ses père et mère », etc.), also add or extend that address on the **parents** (and vice versa for co-resident children / spouse when the source implies a shared domicile). Only do this when the source supports co-residence; do not invent household links.
 - Do **not** create duplicate `RESI` rows for the same street address when extending the period is enough.
+
+# Occupations / professions (`OCCU`)
+
+Whenever an occupation or trade appears in an act, newspaper notice, matricule, or other source being worked on, **update `OCCU` for the people concerned** as part of the same edit — do not leave the occupation only in the biography or event note.
+
+- **Add** the occupation to `OCCU` if it is not already recorded for the person.
+- **Add / extend attestation years** when known (e.g. `Avocat` → `Avocat (1896)`, or `Avocat (1896)` → `Avocat (1896, 1898)`).
+- Keep distinct occupations on the **same** `OCCU` line, comma-separated (e.g. `Caissier (1814, 1817), Layetier (1837)`), rather than multiple `OCCU` tags.
+- Propagate to **parents, spouse, witnesses, informants**, etc. when the source also states their occupation — not only the main person of the act.
+- Do **not** invent occupations absent from the source; do **not** duplicate the same occupation without a useful new year.
