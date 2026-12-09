@@ -190,6 +190,7 @@ export function formatPersonAge(
   death: LifeEvent | null | undefined,
   referenceDate: Date = new Date(),
 ): string | null {
+  if (isSameExactLifeDate(birth, death)) return "mort-né";
   const age = computePersonAge(birth, death, referenceDate);
   if (age === null) return null;
   return age === 1 ? "1 an" : `${age} ans`;

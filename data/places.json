@@ -1,0 +1,57 @@
+{
+  "places": {
+    "P1": {
+      "id": "P1",
+      "kind": "tombeau",
+      "name": "Tombeau familial Girard",
+      "cemetery": "Cimetière Saint-Pierre, Marseille",
+      "address": "Midi Carré 11, 2e Rangée, Numéro 11",
+      "notes": "Tombeau familial Girard au cimetière Saint-Pierre (Midi, carré 11, 2e rangée, n° 11). Plusieurs générations Girard / Guion / Oddo y sont inhumées.",
+      "buriedPersonIds": [
+        "G_Victorine1",
+        "G_Charles2",
+        "G_Charles",
+        "G_MABeatrix",
+        "G_Victor",
+        "G_EOddo"
+      ]
+    },
+    "P2": {
+      "id": "P2",
+      "kind": "tombeau",
+      "name": "Caveau Imberton",
+      "cemetery": "Cimetière de Pont-Saint-Esprit",
+      "address": "Caveau Imberton",
+      "notes": "Caveau familial Imberton au cimetière de Pont-Saint-Esprit.",
+      "buriedPersonIds": [
+        "I_JAVarenne",
+        "I_MNPaul",
+        "I_MPierre"
+      ]
+    },
+    "P3": {
+      "id": "P3",
+      "kind": "tombeau",
+      "name": "Tombeau Blanchard",
+      "cemetery": "Cimetière Saint-Pierre, Marseille",
+      "address": "Midi Carré 11, Numéro 36",
+      "notes": "Sépulture Blanchard / Girard (Midi, carré 11, n° 36), distincte du tombeau familial Girard (n° 11).",
+      "buriedPersonIds": [
+        "G_GBlanchard",
+        "G_Victorine2"
+      ]
+    },
+    "P4": {
+      "id": "P4",
+      "kind": "tombeau",
+      "name": "Tombeau Mathieu",
+      "cemetery": "Cimetière Saint-Pierre, Marseille",
+      "address": "Sud carré 14, ouest, 3e rangée, n° 10",
+      "notes": "Sépulture d'Amédée Mathieu et de son épouse Marie Victoire Angéline Girard, distincte du tombeau Girard (Midi carré 11).",
+      "buriedPersonIds": [
+        "MT_Amedee",
+        "G_Victoire"
+      ]
+    }
+  }
+}

@@ -8,7 +8,7 @@ import type {
   Residence,
   Union,
 } from "./types";
-import { parseMultilineText } from "./gedcomText";
+import { parseMultilineText, splitPersonNote } from "./gedcomText";
 
 type GedcomNode = {
   level: number;
@@ -166,9 +166,11 @@ function parseEvent(
   const actMediaId = actObje?.value ? stripPointer(actObje.value) : undefined;
   const place = child(node, "PLAC")?.value?.trim();
   const address = parseAddressLines(child(node, "ADDR"));
+  const placePointer = child(node, "_PLC")?.value?.trim();
+  const placeId = placePointer ? stripPointer(placePointer) : undefined;
   const note = parseMultilineText(child(node, "NOTE")).trim();
   const { source, www } = parseEventSource(node, lookup);
-  if (!date && !place && !address && !note && !actMediaId && !source && !www) {
+  if (!date && !place && !address && !placeId && !note && !actMediaId && !source && !www) {
     return null;
   }
   return {
@@ -176,6 +178,7 @@ function parseEvent(
     year: parseYear(node),
     place: place || undefined,
     ...(address ? { address } : {}),
+    ...(placeId ? { placeId } : {}),
     ...(note ? { note } : {}),
     actMediaId,
     ...(source ? { source } : {}),
@@ -391,10 +394,12 @@ function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
       .map((n) => parseMultilineText(n).trim())
       .filter(Boolean)
       .join(", "),
-    biography: childrenWith(node, "NOTE")
-      .map((n) => parseMultilineText(n))
-      .join(" ")
-      .trim(),
+    ...splitPersonNote(
+      childrenWith(node, "NOTE")
+        .map((n) => parseMultilineText(n))
+        .join("\n\n")
+        .trim(),
+    ),
     otherSources: parseOtherSources(node),
     avatarUrl: child(node, "_AVATAR")?.value ?? "",
     fams: childrenWith(node, "FAMS").map((c) => stripPointer(c.value ?? "")),

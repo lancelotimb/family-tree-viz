@@ -1,0 +1,24 @@
+---
+description: Mettre à jour les professions (OCCU) dès qu’un métier apparaît dans un acte ou une source
+globs: data/family-tree.ged,scripts/*gedcom*,lib/gedcomStore.ts
+alwaysApply: true
+---
+
+# Professions / métiers (`OCCU`)
+
+Dès qu’une profession ou un métier apparaît dans un acte, un avis de journal, un matricule ou une autre source en cours de traitement, **mettre à jour le `OCCU` des personnes concernées** dans la même édition — ne pas laisser le métier uniquement dans la biographie ou la note d’événement.
+
+## Règles
+
+- **Ajouter** le métier dans `OCCU` s’il n’y figure pas déjà pour la personne.
+- **Compléter avec l’année** (ou les années) d’attestation quand elle est connue : ex. `Avocat` → `Avocat (1896)`, ou `Avocat (1896)` → `Avocat (1896, 1898)`.
+- **Empiler les métiers distincts** sur la même ligne `OCCU`, séparés par des virgules, plutôt que créer plusieurs tags `OCCU` : ex. `Caissier (1814, 1817), Layetier (1837)`.
+- Si l’acte indique **« sans profession »** (ou équivalent), l’enregistrer aussi dans `OCCU` (ex. `Sans profession` / `Sans profession (1896)`) — cela montre que la profession a été cherchée / relevée, pas oubliée.
+- Propager aux **parents, conjoint, témoins, déclarants**, etc. quand l’acte donne aussi leur profession — pas seulement à la personne principale de l’acte.
+- ❌ Ne pas inventer un métier absent de la source ; ❌ ne pas dupliquer le même métier sans nouvelle date utile.
+
+## Exemple
+
+```
+1 OCCU Avocat (1896), huissier (1898)
+```

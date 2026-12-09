@@ -17,15 +17,43 @@ Le champ source doit rester **bref** : cote / dépôt, lieu, type d’acte, pér
 AD13, 201 E 4256, Marseille, naissances, octobre 1860, registre 7, vue 11 (page de droite), acte n° 878 (déclaré le 03/10/1860).
 ```
 
+## Lien vers le registre en ligne (`WWW`)
+
+Si possible, **ajouter aussi un lien** (`WWW`) vers les archives en ligne :
+
+- au minimum vers le **registre** (ou le dossier / série) consultable ;
+- et si possible, pointer directement la **bonne vue / image** de l’acte.
+
+✅ Le lien (`WWW`) pointe vers la vue / l’image quand on l’a ; sinon vers le registre. La cote courte dans `SOUR` reste obligatoire pour retrouver l’acte.
+
 ## Ne pas coller la transcription
 
 - ❌ Pas de transcription complète de l’acte dans `SOUR`
 - ❌ Pas de détail narratif long (témoins, professions, adresse, tables décennales…) dans la citation
-- ✅ Le lien (`WWW`) pointe vers la vue / l’image ; la cote courte suffit à retrouver l’acte
 
-## Infos importantes → biographie ou notes
+## Témoins (naissance, mariage, décès)
 
-Si des éléments tirés de l’acte sont utiles (filiation, profession, adresse, témoins, mentions marginales, incohérences, pistes de recherche…), les mettre de façon concise hors du champ source, pour pouvoir les retrier ensuite :
+Par défaut, **ne pas** recopier la liste / transcription des témoins dans la biographie ni dans les sources (ni dans les notes d’événement) pour les actes de naissance, mariage ou décès.
 
-- dans la **biographie** de la personne quand c’est le bon endroit ;
-- ou dans le champ **notes** de l’événement s’il en a un — notamment pour l’**inhumation** (tombeau, cercueil, observations du registre, etc.).
+- ❌ Ne pas énumérer systématiquement les témoins (noms, âges, professions, domiciles) « pour information ».
+- ✅ Les mentionner seulement s’ils apportent un **contexte spécifique** pour l’individu (parenté, voisinage récurrent, même métier / réseau social, piste généalogique utile, etc.).
+- Les professions ou adresses des témoins peuvent toujours servir à mettre à jour `OCCU` / `RESI` **des témoins eux-mêmes** s’ils sont déjà dans l’arbre — ce n’est pas une raison pour les coller dans la biographie de la personne de l’acte.
+
+## Infos importantes hors de `SOUR`
+
+Si des éléments tirés de l’acte sont utiles, les mettre de façon concise hors du champ source :
+
+- dans le champ **notes** de l’événement s’il en a un — notamment pour l’**inhumation** (tombeau, cercueil, observations du registre, etc.) ;
+- sinon dans la **biographie** ou les **notes de recherche** de la personne (voir ci-dessous).
+
+## Biographie vs notes de recherche (`NOTE` individu)
+
+Le `NOTE` au niveau de la personne a **deux parties**, séparées par `-- NOTES DE RECHERCHE --`. Ne pas les mélanger.
+
+- **Biographie** (texte *avant* le marqueur) : faits établis et récit utile au lecteur — parcours, contexte familial, filiation confirmée, profession, adresses, etc. (témoins seulement s’ils apportent un contexte spécifique — voir ci-dessus).
+- **Notes de recherche** (texte *après* le marqueur) : pistes adressées à qui continue les recherches — actes à retrouver, lectures à confirmer, incohérences, questions ouvertes, prochaines étapes, etc.
+
+❌ Ne pas mettre des pistes / « à vérifier » dans la biographie.
+❌ Ne pas mettre du récit biographique dans les notes de recherche.
+
+En édition manuelle du GEDCOM : biographie d’abord ; s’il y a des notes de recherche, ajouter `\n\n-- NOTES DE RECHERCHE --\n\n` puis ces notes. L’UI affiche deux sections distinctes.

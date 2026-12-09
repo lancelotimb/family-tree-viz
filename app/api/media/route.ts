@@ -22,11 +22,14 @@ export async function POST(request: Request) {
   if (!(file instanceof File)) {
     return Response.json({ error: "Fichier manquant" }, { status: 400 });
   }
-  if (kind !== "avatar" && kind !== "gallery" && kind !== "act") {
+  if (kind !== "avatar" && kind !== "gallery" && kind !== "act" && kind !== "place") {
     return Response.json({ error: "Type invalide" }, { status: 400 });
   }
   if (kind === "avatar" && !personId) {
     return Response.json({ error: "personId est obligatoire pour les avatars" }, { status: 400 });
+  }
+  if (kind === "place" && !mediaId) {
+    return Response.json({ error: "mediaId est obligatoire pour les lieux" }, { status: 400 });
   }
   if (file.size > MAX_MEDIA_BYTES) {
     return Response.json({ error: "Le fichier dépasse la limite de 7 Mo" }, { status: 400 });
