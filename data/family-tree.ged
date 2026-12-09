@@ -1603,6 +1603,12 @@
 3 POST 13001
 3 CTRY France
 1 RESI
+2 DATE 1889
+2 PLAC Marseille
+2 ADDR 101 Rue Consolat
+3 CITY Marseille
+3 CTRY France
+1 RESI
 2 DATE 1890
 2 PLAC Marseille
 2 ADDR 40 Rue de la Madeleine
@@ -1614,7 +1620,7 @@
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1884, 1890)
+1 OCCU Sans profession (1884, 1889, 1890)
 1 NOTE Dite aussi « Victorine » (table de 1884, registre matricule de son fils). Épouse le 03/06/1884 Amédée Marius Mathieu, entrepreneur ; veuve le 25/12/1889 avec ses enfants (« Mme veuve Amédée Mathieu, née Girard, et ses enfants »), le même jour que la mort de son père.
 2 CONT Morte le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. D'où son absence des avis de 1895 pour sa mère, et la présence de ses seuls enfants, Marie et Ferdinand Mathieu, dans l'avis de décès de leur tante Elise en 1898.
 2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu.
@@ -3205,10 +3211,15 @@
 2 SOUR AM Marseille, 1 E 954, naissances 1856, registre 4, vue 135 (page de gauche), acte n° 743 (déclaré le 14/07/1856).
 3 WWW https://archives.marseille.fr/ark:/82766/503888.3164576/daogrp/0/135
 2 NOTE Né « avant-hier » (12/07) en soirée, aux allées de Meilhan n° 28 (heure à confirmer sur l'image HD). Déclaration faite par le père. Filiation lue sur l'acte : fils de Pierre Mathieu Mathieu, artiste peintre, et de Christine Eulalie Jean-Baptiste Emerigon, sans profession, mariés et domiciliés aux allées de Meilhan.
+2 OBJE @M_act_53@
 1 DEAT
 2 DATE 25/12/1889
 2 PLAC Marseille
+2 ADDR Quartier Saint-Pierre
+2 SOUR AM Marseille, 1 E 1854, décès 1889, registre 8, vue 188 (page de gauche), acte n° 1114 (déclaré le 27/12/1889).
+3 WWW https://archives.marseille.fr/ark:/82766/504791.3165509/daogrp/0/188
 2 SOUR Le Petit Marseillais, 26/12/1889, p. 3, avis de décès d'Amédée Mathieu.
+2 NOTE Décédé à 8 h du matin, au quartier Saint-Pierre (lieu d'internement des aliénés ; établissement non nommé par l'acte). L'acte le dit domicilié rue Consolat 101, époux de Marie Victoire Angéline Girard ; déclarants : deux employés domiciliés au même quartier.
 1 BURI
 2 DATE 27/12/1889
 2 PLAC Cimetière Saint-Pierre, Marseille
@@ -3230,6 +3241,12 @@
 3 CITY Marseille
 3 CTRY France
 1 RESI
+2 DATE 1889
+2 PLAC Marseille
+2 ADDR 101 Rue Consolat
+3 CITY Marseille
+3 CTRY France
+1 RESI
 2 DATE 1907
 2 PLAC Marseille
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
@@ -3238,7 +3255,7 @@
 1 OCCU Entrepreneur
 1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
 2 CONT 
-2 CONT Décédé dans un asile (sa demeure indiquée sur le registre d'inhumation est "aliénés").
+2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où l'on interne les aliénés (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, sans que l'asile soit nommé. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
@@ -3246,9 +3263,9 @@
 2 CONT 
 2 CONT Acte de naissance (vue 135, acte n° 743) : âges des parents, heure exacte de la naissance et éventuelles mentions marginales à relire sur l'image HD. Il n'est pas repéré dans la table décennale 1853-1862 (3 E 64, lettres H à P, vue 168), qui ne donne qu'un Mathieu, « Anne Jeanne », au 05/07/1856 : l'acte est du 14/07/1856, la table est probablement incomplète pour cette entrée. Image HD à télécharger : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_0954/AC13055_1MI_EC_0954_0135.jpg/full/full/0/default.jpg
 2 CONT 
-2 CONT Acte de décès non retrouvé. Parcourus sans y trouver Mathieu : registres de décès de Marseille décembre 1889, registre 8 (1 MI EC 1854, vues 183 à 186, actes n° 1083 à 1109 environ) et registre 9 (1 MI EC 1855, vues 185 à 192, actes n° 1093 à 1141 environ), du 24 au 28/12/1889 ; table décennale des décès 1883-1892, lettre M (3 E 102, vue 197) : aucun Mathieu aux 25-26/12/1889 (lacunes signalées pour M 1889) ; registre des transcriptions de 1889 (1 MI EC 1858, vues 188 à 191, n° 380 à 392 environ). Pistes : acte déclaré après le 28/12 ou dans l'autre registre de décembre ; décès dans un établissement hors Marseille. Registre 8 : https://archives.marseille.fr/ark:/82766/504791.3165509 ; registre 9 : https://archives.marseille.fr/ark:/82766/504792.3165510
+2 CONT Acte de décès (vue 188, acte n° 1114) : profession (lecture incertaine, peut-être « peintre », ce qui ne correspond pas à « entrepreneur »), âge (« trente-deux ans » lu, alors qu'il avait 33 ans) et noms des déclarants à relire sur l'image HD ; établissement exact à identifier (asile d'aliénés de Marseille ?). Image HD : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_1854/AC13055_1MI_EC_1854_0188.jpg/full/full/0/default.jpg
 2 CONT 
-2 CONT Internement : le registre d'inhumation (Saint-Pierre, cercueil n° 8999) porte « Aliénés » en demeure ; établissement non identifié.
+2 CONT Dossier d'internement à chercher (registres de l'asile, certificats médicaux) pour la date d'entrée et le motif.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
@@ -4457,6 +4474,11 @@
 1 FILE /api/media/serve/media/acts/M_act_52/352bbba8-0124-40f0-a320-5d1849415f32.jpg
 2 FORM jpeg
 1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_53@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_53/70ed340f-77dc-4da8-987c-c66faa5ab96f.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
 1 _MEDIA_KIND ACTE
 0 @M_act_6@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_6/329e6631-ddaf-4cff-81fe-fc6503cfd252.jpg
