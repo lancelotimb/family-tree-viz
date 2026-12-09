@@ -3420,7 +3420,7 @@
 2 ADDR Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
-1 OCCU Entrepreneur (1884, 1886), Entrepreneur de peinture (1885), Peintre (1889)
+1 OCCU Entrepreneur de peinture de bâtiments (1884, 1885, 1886), Peintre (1889)
 1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
 2 CONT 
 2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre, très probablement son lieu de décès (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, l'établissement n'étant pas nommé. L'acte de décès le dit peintre, comme son père en 1856 (« artiste peintre »), alors que son acte de mariage de 1884 le dit entrepreneur. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
@@ -3506,6 +3506,7 @@
 2 SOUR AM Marseille, 1 E 1698, naissances 1885, registre 3, vue 36 (page de droite), acte n° 197 (déclaré le 26/03/1885).
 3 WWW https://archives.marseille.fr/ark:/82766/504635.3165349/daogrp/0/36
 2 NOTE Née à 1 h du matin, cours Lieutaud (numéro à vérifier), fille d'Amédée Marius Mathieu, entrepreneur de peinture, et de Marie Victoire Angélique Girard, sans profession, mariés. Prénoms lus dans l'acte : Marie Thérèse Gabrielle Charlotte. Date confirmée par l'acte (un arbre Geneanet donnait déjà le 25/03/1885).
+2 OBJE @M_act_59@
 1 RESI
 2 DATE 1885
 2 PLAC Marseille
@@ -4744,6 +4745,11 @@
 1 FILE /api/media/serve/media/acts/M_act_58/a4a2e306-899e-42dc-ba6c-a6b175ebd7dc.webp
 2 FORM webp
 1 NOTE Image de source
+1 _MEDIA_KIND ACTE
+0 @M_act_59@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_59/07750216-986a-48ee-9cea-9c89f265b340.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
 1 _MEDIA_KIND ACTE
 0 @M_act_6@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_6/329e6631-ddaf-4cff-81fe-fc6503cfd252.jpg
