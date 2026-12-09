@@ -945,12 +945,17 @@
 2 DATE 26/04/1951
 2 PLAC Fort-Lamy, Tchad
 2 SOUR Mention marginale de l'acte de naissance n° 609 (AM Marseille, 1904).
-1 OCCU Sous-officier d'infanterie coloniale (1929)
-1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés ; Hilarion est le prénom de son arrière-grand-père Hilarion Étienne Bruno (père de sa grand-mère paternelle). Cité « MM. Jean et Albert Blanchard » dans les remerciements du 18/02/1926 après le décès de sa mère. Sous-officier d'infanterie coloniale en 1929 (arbre Geneanet de l'utilisateur).
+1 OCCU Étudiant (1924), sergent d'infanterie coloniale (1928, 1932)
+1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés ; Hilarion est le prénom de son arrière-grand-père Hilarion Étienne Bruno (père de sa grand-mère paternelle). Cité « MM. Jean et Albert Blanchard » dans les remerciements du 18/02/1926 après le décès de sa mère. Registre matricule (classe 1924, n° 2739) : incorporé le 15/05/1924 (résidant 26 boulevard Perrier), renvoyé dans ses foyers puis affecté aux réserves, rengagé le 22/05/1928 pour trois ans aux troupes coloniales (4e régiment de tirailleurs sénégalais), sergent le 23/05/1928, puis cassé de son grade et remis soldat de 2e classe le 11/12/1929 (décision ministérielle du 22/11/1929) et affecté au 22e régiment d'infanterie coloniale ; nommé 1re classe le 01/04/1930, caporal le 23/09/1930, caporal-chef le 01/01/1931, rengagé en 1930 puis le 26/02/1932, de nouveau sergent le 01/07/1932. Embarqué à Bordeaux le 03/05/1933 pour Pointe-Noire (AEF). Libéré du service actif le 22/05/1936 (6 ans de service) et retiré à Fort-Lamy (Tchad) ; passé dans la subdivision de Brazzaville le 01/12/1936. Le « sous-officier d'infanterie coloniale en 1929 » de l'arbre Geneanet est donc exact pour 1928-1929 jusqu'à sa rétrogradation de décembre 1929.
+1 _OSRC Registre matricule, classe 1924, Subdivision de Marseille, n° 2739 (AD13, 1 R 1571) : état signalétique et militaire d'Albert Marie Joseph Hilarion Blanchard
+2 WWW https://www.archives13.fr/ark:/40700/vtb53a90d43bac7b267f82cc307d48bb839/daogrp/0/1
+1 RESI
+2 DATE FROM 1936 TO 1951
+2 PLAC Fort-Lamy, Tchad
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Carrière militaire (sous-officier d'infanterie coloniale en 1929, décès à Fort-Lamy en 1951) non vérifiée : aucune fiche Mémoire des Hommes trouvée pour Albert Blanchard né en 1904. À chercher : registre matricule de la classe 1924 (AD13, bureau de recrutement de Marseille), dossier au SHD Vincennes / Archives nationales d'outre-mer (Tchad), acte de décès de Fort-Lamy (ANOM).
+2 CONT Pendant son rengagement de 1928, il a été « jugé » (tribunal militaire, 13/03/1929) et détenu à la prison militaire de Marseille, élargi le 29/05/1929 : lecture à confirmer, motif inconnu (dossier SHD Vincennes / procédure du conseil de guerre). Rétrogradé le 11/12/1929. Profession civile à Fort-Lamy après 1936 et acte de décès (26/04/1951) à chercher aux Archives nationales d'outre-mer (état civil du Tchad). Aucune fiche Mémoire des Hommes pour Albert Blanchard né en 1904. Les lectures du registre matricule (noms d'unités, dates de rengagement) sont à vérifier sur l'image : vue 1.
 1 FAMC @F_Blanchard_1@
 0 @G_AlexandreAlbert@ INDI
 1 NAME Marie Alexandre Marie Albert Casimir /GIRARD/
@@ -1455,7 +1460,7 @@
 2 SOUR AM Marseille, 1 E 2198, naissances 1900, registre 3, vue 89 (page de droite), acte n° 488 (né à 21 h ; déclaré le 09/03/1900).
 3 WWW https://archives.marseille.fr/ark:/82766/505135.3165864/daogrp/0/89
 2 NOTE Trouvé dans la table décennale 3 E 105, vue 252 (section 1900) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/252
-1 OCCU Médecin
+1 OCCU Étudiant en médecine (1920), médecin (1928, 1940)
 1 RESI
 2 DATE 1900
 2 PLAC Marseille
@@ -1463,7 +1468,13 @@
 3 CITY Marseille
 3 CTRY France
 1 RESI
-2 DATE 1931
+2 DATE FROM 1920 TO 1921
+2 PLAC Marseille
+2 ADDR 26 Boulevard Perrier
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE FROM 1931 TO 1940
 2 PLAC Marseille
 2 ADDR 196 Rue Paradis
 3 CITY Marseille
@@ -1473,11 +1484,13 @@
 2 PLAC Berlin, Allemagne
 2 SOUR Mémoire des Hommes, Base des victimes de la répression allemande, SHD Caen AC 21 P 426 354.
 3 WWW https://www.memoiredeshommes.defense.gouv.fr/recherche-globale/rechercher-dans-les-bases-nominatives?detail=3327768&refUnique=arko_default_66fa612acbc0d&arko_default_66fa612acbc0d--contenuIds%5B0%5D=6832929&arko_default_66fa612acbc0d--changeStateUrl=true
-1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard. Cité « MM. Jean et Albert Blanchard » dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (mention marginale de son acte de naissance, inscrite le 14/12/1928).
+1 _OSRC Registre matricule, classe 1920, Subdivision de Marseille, n° 1798 (AD13, 1 R 1487) : état signalétique et militaire de Jean Louis Auguste Eudoxe Blanchard
+2 WWW https://www.archives13.fr/ark:/40700/vta19a84be263746897/daogrp/0/1
+1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard. Étudiant en médecine (résidant 26 boulevard Perrier à Marseille) lors de son recensement : incorporé le 16/03/1920 à la 15e section d'infirmiers militaires, caporal le 01/07/1921, sursis pour études de médecine, renvoyé dans ses foyers le 05/09/1921. Médecin auxiliaire en 1927, médecin aide-major de 2e classe de réserve au 01/01/1928, médecin lieutenant de réserve (décret du 06/03/1929, rang du 06/12/1928). Mobilisé le 25/08/1939, médecin-chef de bataillon le 15/06/1940, démobilisé le 17/07/1940 et retiré à Marseille, 196 rue Paradis. Cité « MM. Jean et Albert Blanchard » dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (mention marginale de son acte de naissance, inscrite le 14/12/1928).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Nom de l'épouse « Leccia » confirmé par la mention marginale de l'acte de naissance de Félicie Thérèse Leccia (Volonne 1909, acte n° 6). Profession de médecin, résidence 196 rue Paradis (recensement 1931, ménage n° 4) : données de l'arbre Geneanet de l'utilisateur, non vérifiées (thèse de médecine, recensement 1931 AD13, Annuaire médical à chercher). Décès : l'arbre Geneanet donne le 15/01/1944 « X-URSS » ; Mémoire des Hommes (Victimes de la répression allemande) donne le 17/01/1944 à Berlin pour un Jean Louis Blanchard né le 08/03/1900 à Marseille, identité concordante : dossier SHD Caen AC 21 P 426 354 à consulter (motif d'arrestation, déportation), hypothèse à concilier avec « URSS ». Les registres de mariages de Marseille de 1928 (1 E 3447 à 3457, dont 1 E 3455 à 3457 pour le 12/12/1928) ne sont pas numérisés en ligne (vérifié en 12/2026) : demander l'acte à la mairie de Marseille ou consulter sur place aux Archives municipales. Base nominative : aucun décès de Jean Louis Auguste Eudoxe Blanchard à Marseille entre 1904 et 1950 ; la seule Félicie Leccia indexée est une enfant née en 1905 et morte en 1907 (autre personne).
+2 CONT Nom de l'épouse « Leccia » confirmé par la mention marginale de l'acte de naissance de Félicie Thérèse Leccia (Volonne 1909, acte n° 6). Profession de médecin et domicile 196 rue Paradis confirmés par la fiche matricule (AD13) ; le recensement de 1931 à cette adresse (arbre Geneanet) reste non vérifié. Mémoire des Hommes (Victimes de la répression allemande) donne le 17/01/1944 à Berlin pour un Jean Louis Blanchard né le 08/03/1900 à Marseille (identité concordante), SHD Caen AC 21 P 426 354 à consulter (motif d'arrestation, déportation). Les registres de mariages de Marseille de 1928 (1 E 3447 à 3457, dont 1 E 3455 à 3457 pour le 12/12/1928) ne sont pas numérisés en ligne (vérifié en 12/2026) : demander l'acte à la mairie de Marseille ou consulter sur place aux Archives municipales. La fiche matricule (AD13) porte la mention « Décédé le 15 janvier 1944 en Russie » : cette date (15/01/1944) et ce lieu concordent avec l'arbre Geneanet, mais diffèrent de Mémoire des Hommes (17/01/1944, Berlin, victime de la répression allemande) : à trancher avec le dossier SHD Caen AC 21 P 426 354 et les listes de déportés/prisonniers (transcription ou notification officielle ?). Recensement 1931 (ménage n° 4, 196 rue Paradis) et thèse de médecine non retrouvés en ligne (recensement 1931 de Marseille non numérisé sur archives.marseille.fr ; thèse à chercher au catalogue SUDOC, Faculté de médecine de Marseille, vers 1927). Base nominative : aucun décès de Jean Louis Auguste Eudoxe Blanchard à Marseille entre 1904 et 1950 ; la seule Félicie Leccia indexée est une enfant née en 1905 et morte en 1907 (autre personne).
 1 FAMS @F_Blanchard_Leccia@
 1 FAMC @F_Blanchard_1@
 0 @G_Joseph@ INDI
