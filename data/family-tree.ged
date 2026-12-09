@@ -1795,12 +1795,6 @@
 3 CITY Marseille
 3 CTRY France
 1 RESI
-2 DATE 1907
-2 PLAC Marseille
-2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
-3 CITY Marseille
-3 CTRY France
-1 RESI
 2 DATE FROM 1885 TO 1886
 2 PLAC Marseille
 2 ADDR 55 Cours Lieutaud
@@ -3484,18 +3478,14 @@
 1 BIRT
 2 DATE 12/07/1856
 2 PLAC Marseille
-2 ADDR Allées de Meilhan 28
 2 SOUR AM Marseille, 1 E 954, naissances 1856, registre 4, vue 135 (page de gauche), acte n° 743 (déclaré le 14/07/1856).
 3 WWW https://archives.marseille.fr/ark:/82766/503888.3164576/daogrp/0/135
-2 NOTE Né « avant-hier » (12/07) en soirée, aux allées de Meilhan n° 28 (heure à confirmer sur l'image HD). Déclaration faite par le père. Filiation lue sur l'acte : fils de Pierre Mathieu Mathieu, artiste peintre, et de Christine Eulalie Jean-Baptiste Emerigon, sans profession, mariés et domiciliés aux allées de Meilhan.
 2 OBJE @M_act_53@
 1 DEAT
 2 DATE 25/12/1889
 2 PLAC Marseille
-2 ADDR Quartier Saint-Pierre
 2 SOUR AM Marseille, 1 E 1854, décès 1889, registre 8, vue 188 (page de gauche), acte n° 1114 (déclaré le 27/12/1889).
 3 WWW https://archives.marseille.fr/ark:/82766/504791.3165509/daogrp/0/188
-2 NOTE Décédé à 8 h du matin, au quartier Saint-Pierre, probablement à l'asile public d'aliénés de Saint-Pierre (établissement non nommé par l'acte). L'acte le dit peintre, domicilié rue Consolat 101, époux de Marie Victoire Angéline Girard ; déclarants : deux employés domiciliés au même quartier.
 2 OBJE @M_act_54@
 1 BURI
 2 DATE 27/12/1889
@@ -3527,12 +3517,6 @@
 2 DATE 1889
 2 PLAC Marseille
 2 ADDR 101 Rue Consolat
-3 CITY Marseille
-3 CTRY France
-1 RESI
-2 DATE 1907
-2 PLAC Marseille
-2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
 1 RESI
@@ -3629,7 +3613,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (Marseille, décembre 1889) à retrouver pour confirmer date, orthographe du nom de la mère (« Bessoy » lu, « Besson » possible) et déclarants. Un Louis Chareyre, comptable, 53 rue Reynard, figure parmi les témoins du mariage (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Décès à rechercher.
+2 CONT Acte de naissance (Marseille, décembre 1889) à retrouver pour confirmer date, orthographe du nom de la mère (« Bessoy » lu, « Besson » possible) et déclarants. Indice : la table décennale des naissances 1883-1892 (AM Marseille, 3 E 91, image 97, page de gauche, dernière ligne) porte « Chareyre, Jne Albertine, Théophile Louis » avec le jour « 14 » (décembre 1889 probable, date de déclaration ou de l'acte ? à comparer avec le « dix décembre » lu dans l'acte de mariage). Registres possibles : 1 E 1837 (naissances, 28 oct.-31 déc. 1889) ou 1 E 1838 (5-30 déc. 1889) ; vues 38 à 43 de 1 E 1838 (actes du 14 décembre) et vues 150 à 156 de 1 E 1837 parcourues sans y lire « Chareyre » (marge peu lisible, à revérifier). Base nominative AM Marseille (après 1903) : aucun décès de Jeanne Albertine Mathieu/Chareyre ni de Ferdinand Antoine Mathieu à Marseille ; pas d'enfant identifié. Un Louis Chareyre, comptable, 53 rue Reynard, figure parmi les témoins du mariage (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Décès à rechercher.
 1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
