@@ -928,6 +928,25 @@
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
 1 FAMC @F_Girard_1@
+0 @G_AlbertBlanchard@ INDI
+1 NAME Albert Marie Joseph Hilarion /BLANCHARD/
+2 GIVN Albert Marie Joseph Hilarion
+2 _RUFNAME Albert
+2 SURN BLANCHARD
+1 SEX M
+1 BIRT
+2 DATE 17/04/1904
+2 PLAC Marseille
+2 ADDR 26 Boulevard Perrier
+2 SOUR AM Marseille, 1 E 3078186, naissances 1904, acte n° 609 (né à midi ; déclaré le 18/04/1904).
+3 WWW https://archives.marseille.fr/ark:/82766/3831741
+2 NOTE Mention marginale : décédé à Fort-Lamy (Tchad) le 26/04/1951.
+1 DEAT
+2 DATE 26/04/1951
+2 PLAC Fort-Lamy, Tchad
+2 SOUR Mention marginale de l'acte de naissance n° 609 (AM Marseille, 1904).
+1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés ; Hilarion est le prénom de son arrière-grand-père Hilarion Étienne Bruno (père de sa grand-mère paternelle). Cité « MM. Jean et Albert Blanchard » dans les remerciements du 18/02/1926 après le décès de sa mère.
+1 FAMC @F_Blanchard_1@
 0 @G_AlexandreAlbert@ INDI
 1 NAME Marie Alexandre Marie Albert Casimir /GIRARD/
 2 GIVN Marie Alexandre Marie Albert Casimir
@@ -1892,6 +1911,13 @@
 1 BIRT
 2 DATE 1992
 1 FAMC @F_Phi_Ros@
+0 @I_Anne_Imberton@ INDI
+1 NAME Anne /IMBERTON/
+2 GIVN Anne
+2 SURN IMBERTON
+1 SEX F
+1 FAMS @F_Raoux_Imberton@
+1 FAMC @F_IMBERTON_Franois_Jeanne@
 0 @I_BGEDarodes@ INDI
 1 NAME Berthe Gabrielle Elisabeth /DARODES/
 2 GIVN Berthe Gabrielle Elisabeth
@@ -1984,6 +2010,20 @@
 1 BIRT
 2 DATE 1997
 1 FAMC @F_JM_MA@
+0 @I_Eloy@ INDI
+1 NAME Éloy François /IMBERTON/
+2 GIVN Éloy François
+2 SURN IMBERTON
+1 SEX M
+1 BIRT
+2 DATE 26/03/1748
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37243, vue 8/293 (d'après l'arbre Geneanet de Marie-Christine Imberton).
+1 DEAT
+2 DATE 01/04/1748
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37244, vue 25/136 (d'après l'arbre Geneanet de Marie-Christine Imberton).
+1 FAMC @F_IMBERTON_Franois_Jeanne@
 0 @I_Emm@ INDI
 1 NAME Emmanuel /IMBERTON/
 2 GIVN Emmanuel
@@ -1997,6 +2037,12 @@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
 1 FAMS @F_Emm_MH@
 1 FAMC @F_Jean_Janine@
+0 @I_EPrioron@ INDI
+1 NAME Étienne /PRIORON/
+2 GIVN Étienne
+2 SURN PRIORON
+1 SEX M
+1 FAMS @F_Prioron_Clap@
 0 @I_Esprite@ INDI
 1 NAME Esprite /RIBET/
 2 GIVN Esprite
@@ -2272,6 +2318,12 @@
 1 OBJE @M_pdf_44a573fd21e35e_56@
 1 FAMS @F_JM_MA@
 1 FAMC @F_Jean_Janine@
+0 @I_JRaoux@ INDI
+1 NAME Joseph /RAOUX/
+2 GIVN Joseph
+2 SURN RAOUX
+1 SEX M
+1 FAMS @F_Raoux_Imberton@
 0 @I_JRArgout@ INDI
 1 NAME Joseph Renaud /ARGOUT/
 2 GIVN Joseph Renaud
@@ -2309,6 +2361,14 @@
 1 BIRT
 2 DATE 1996
 1 FAMC @F_JM_MA@
+0 @I_LMassot@ INDI
+1 NAME Louis /MASSOT/
+2 GIVN Louis
+2 SURN MASSOT
+1 SEX M
+1 OCCU Coutelier
+1 NOTE Orthographe « Massote » dans l'arbre Geneanet de Marie-Christine Imberton.
+1 FAMS @F_Massot_Aubert@
 0 @I_Louise@ INDI
 1 NAME Louise /IMBERTON/
 2 GIVN Louise
@@ -2389,8 +2449,8 @@
 3 CITY Pont-Saint-Esprit
 3 CTRY France
 1 NOTE Décédée à son domicile, 1 place du Plan à Pont-Saint-Esprit (acte n° 77 de 1853), épouse de Paul Joachim Imberton.
-1 FAMC @F_Massot_Aubert@
 1 FAMS @F_Imb_2@
+1 FAMC @F_Massot_Aubert@
 0 @I_Martine@ INDI
 1 NAME Martine /IMBERTON/
 2 GIVN Martine
@@ -2412,6 +2472,12 @@
 1 OBJE @M_pdf_97f869358088af_58@
 1 FAMS @F_Mar_JL@
 1 FAMC @F_Jacq_Claud@
+0 @I_MAubert@ INDI
+1 NAME Marie /AUBERT/
+2 GIVN Marie
+2 SURN AUBERT
+1 SEX F
+1 FAMS @F_Massot_Aubert@
 0 @I_Max@ INDI
 1 NAME Maxence /IMBERTON/
 2 GIVN Maxence
@@ -2434,6 +2500,12 @@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
 1 FAMS @F_MC_Pierre@
 1 FAMC @F_Jean_Janine@
+0 @I_MClap@ INDI
+1 NAME Madeleine /CLAP/
+2 GIVN Madeleine
+2 SURN CLAP
+1 SEX F
+1 FAMS @F_Prioron_Clap@
 0 @I_MEPArgout@ INDI
 1 NAME Marie Elie Paul Jean /ARGOUT/
 2 GIVN Marie Elie Paul Jean
@@ -2487,8 +2559,8 @@
 2 DATE FROM 1865 TO 1885
 2 PLAC Pont-Saint-Esprit
 1 OCCU Rentière (1865)
-1 FAMC @F_Prioron_Clap@
 1 FAMS @F_Imb_3@
+1 FAMC @F_Prioron_Clap@
 0 @I_MNPaul@ INDI
 1 NAME Marie Noël Paul /IMBERTON/
 2 GIVN Marie Noël Paul
@@ -3393,9 +3465,20 @@
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
 1 FAMS @F_Mathieu_Chareyre@
 1 FAMC @F_Mathieu_1@
+0 @MT_Jeanne_Chareyre@ INDI
+1 NAME Jeanne Albertine /CHAREYRE/
+2 GIVN Jeanne Albertine
+2 SURN CHAREYRE
+1 SEX F
+1 NOTE Épouse de Ferdinand Antoine Mathieu : mariage à Marseille, acte inscrit le 27/03/1913 (mention marginale de l'acte de naissance de Ferdinand, datée du 28/03/1913).
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Orthographe du nom à confirmer (« Chareyre » lu, « Chazeyre » possible). Acte de mariage de 1913 (AM Marseille) à retrouver pour la date exacte, sa naissance, ses parents, sa profession et son domicile.
+1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
-1 NAME Marie /MATHIEU/
-2 GIVN Marie
+1 NAME Marie Thérèse /MATHIEU/
+2 GIVN Marie Thérèse
 2 SURN MATHIEU
 1 SEX F
 1 RESI
@@ -3817,27 +3900,6 @@
 3 WWW https://www.archives13.fr/ark:/40700/vta47c5214b9617bbba/daogrp/0/layout:table
 2 NOTE Concorde avec les avis de messe pour Mme veuve Charles Girard : « Mlle Marguerite Girard » le 08/11/1895, « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896.
 2 OBJE @M_act_36@
-0 @G_AlbertBlanchard@ INDI
-1 NAME Albert Marie Joseph Hilarion /BLANCHARD/
-2 GIVN Albert Marie Joseph Hilarion
-2 _RUFNAME Albert
-2 SURN BLANCHARD
-1 SEX M
-1 BIRT
-2 DATE 17/04/1904
-2 PLAC Marseille
-2 ADDR 26 Boulevard Perrier
-3 CITY Marseille
-3 CTRY France
-2 SOUR AM Marseille, 1 E 3078186, naissances 1904, acte n° 609 (né à midi ; déclaré le 18/04/1904).
-3 WWW https://archives.marseille.fr/ark:/82766/3831741
-2 NOTE Mention marginale : décédé à Fort-Lamy (Tchad) le 26/04/1951.
-1 DEAT
-2 DATE 26/04/1951
-2 PLAC Fort-Lamy, Tchad
-2 SOUR Mention marginale de l'acte de naissance n° 609 (AM Marseille, 1904).
-1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés ; Hilarion est le prénom de son arrière-grand-père Hilarion Étienne Bruno (père de sa grand-mère paternelle). Cité « MM. Jean et Albert Blanchard » dans les remerciements du 18/02/1926 après le décès de sa mère.
-1 FAMC @F_Blanchard_1@
 0 @F_CHARMASSON_Anne_Esprit@ FAM
 1 HUSB @P_Esprit_RIBET@
 1 WIFE @P_Anne_CHARMASSON@
@@ -4075,8 +4137,8 @@
 0 @F_IMBERTON_Franois_Jeanne@ FAM
 1 HUSB @P_Franois_IMBERTON@
 1 WIFE @P_Jeanne_MERCIER@
-1 CHIL @I_Paul1@
 1 CHIL @I_Anne_Imberton@
+1 CHIL @I_Paul1@
 1 CHIL @I_Eloy@
 1 MARR
 2 DATE 1747
@@ -4171,24 +4233,10 @@
 1 CHIL @V_Clem@
 1 MARR
 2 DATE 1991
-0 @MT_Jeanne_Chareyre@ INDI
-1 NAME Jeanne Albertine /CHAREYRE/
-2 GIVN Jeanne Albertine
-2 SURN CHAREYRE
-1 SEX F
-1 NOTE Épouse de Ferdinand Antoine Mathieu : mariage à Marseille, acte inscrit le 27/03/1913 (mention marginale de l'acte de naissance de Ferdinand, datée du 28/03/1913).
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Orthographe du nom à confirmer (« Chareyre » lu, « Chazeyre » possible). Acte de mariage de 1913 (AM Marseille) à retrouver pour la date exacte, sa naissance, ses parents, sa profession et son domicile.
-1 FAMS @F_Mathieu_Chareyre@
-0 @F_Mathieu_Chareyre@ FAM
-1 HUSB @MT_Ferdinand@
-1 WIFE @MT_Jeanne_Chareyre@
-1 MARR
-2 DATE 27/03/1913
-2 PLAC Marseille
-2 NOTE Date d'inscription de l'acte, d'après la mention marginale de l'acte de naissance de Ferdinand (AM Marseille, 1 E 1731, vue 72, n° 398). Acte de mariage non encore consulté.
+0 @F_Massot_Aubert@ FAM
+1 HUSB @I_LMassot@
+1 WIFE @I_MAubert@
+1 CHIL @I_MAReine@
 0 @F_Mathieu_1@ FAM
 1 HUSB @MT_Amedee@
 1 WIFE @G_Victoire@
@@ -4200,6 +4248,13 @@
 2 SOUR AD13, 201 E 5378, Marseille, mariages, juin 1884, registre 3, vue 8 (page de droite, p. 309), acte n° 306 (03/06/1884).
 3 WWW https://www.archives13.fr/ark:/40700/vta43c9f4f042591dd0/daogrp/0/layout:table
 2 OBJE @M_act_34@
+0 @F_Mathieu_Chareyre@ FAM
+1 HUSB @MT_Ferdinand@
+1 WIFE @MT_Jeanne_Chareyre@
+1 MARR
+2 DATE 27/03/1913
+2 PLAC Marseille
+2 NOTE Date d'inscription de l'acte, d'après la mention marginale de l'acte de naissance de Ferdinand (AM Marseille, 1 E 1731, vue 72, n° 398). Acte de mariage non encore consulté.
 0 @F_MC_Pierre@ FAM
 1 HUSB @L_Pierre@
 1 WIFE @I_MC@
@@ -4368,6 +4423,17 @@
 1 WIFE @P_Valerie@
 1 CHIL @P_Jeremie@
 1 CHIL @P_Julie@
+0 @F_Prioron_Clap@ FAM
+1 HUSB @I_EPrioron@
+1 WIFE @I_MClap@
+1 CHIL @I_MMPrioron@
+0 @F_Raoux_Imberton@ FAM
+1 HUSB @I_JRaoux@
+1 WIFE @I_Anne_Imberton@
+1 MARR
+2 DATE 05/11/1782
+2 PLAC Pont St Esprit
+2 SOUR AD30, E 37248, vue 182/287 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 0 @F_Ruau_0@ FAM
 1 HUSB @G_VRuau@
 1 WIFE @G_FHermitte@
@@ -5164,72 +5230,4 @@
 1 _TAG @G_Charles@
 1 _TAG @G_Victorine1@
 1 _TAG @G_MABeatrix@
-0 @I_EPrioron@ INDI
-1 NAME Étienne /PRIORON/
-2 GIVN Étienne
-2 SURN PRIORON
-1 SEX M
-1 FAMS @F_Prioron_Clap@
-0 @I_MClap@ INDI
-1 NAME Madeleine /CLAP/
-2 GIVN Madeleine
-2 SURN CLAP
-1 SEX F
-1 FAMS @F_Prioron_Clap@
-0 @F_Prioron_Clap@ FAM
-1 HUSB @I_EPrioron@
-1 WIFE @I_MClap@
-1 CHIL @I_MMPrioron@
-0 @I_LMassot@ INDI
-1 NAME Louis /MASSOT/
-2 GIVN Louis
-2 SURN MASSOT
-1 SEX M
-1 OCCU Coutelier
-1 NOTE Orthographe « Massote » dans l'arbre Geneanet de Marie-Christine Imberton.
-1 FAMS @F_Massot_Aubert@
-0 @I_MAubert@ INDI
-1 NAME Marie /AUBERT/
-2 GIVN Marie
-2 SURN AUBERT
-1 SEX F
-1 FAMS @F_Massot_Aubert@
-0 @F_Massot_Aubert@ FAM
-1 HUSB @I_LMassot@
-1 WIFE @I_MAubert@
-1 CHIL @I_MAReine@
-0 @I_Anne_Imberton@ INDI
-1 NAME Anne /IMBERTON/
-2 GIVN Anne
-2 SURN IMBERTON
-1 SEX F
-1 FAMS @F_Raoux_Imberton@
-1 FAMC @F_IMBERTON_Franois_Jeanne@
-0 @I_JRaoux@ INDI
-1 NAME Joseph /RAOUX/
-2 GIVN Joseph
-2 SURN RAOUX
-1 SEX M
-1 FAMS @F_Raoux_Imberton@
-0 @F_Raoux_Imberton@ FAM
-1 HUSB @I_JRaoux@
-1 WIFE @I_Anne_Imberton@
-1 MARR
-2 DATE 05/11/1782
-2 PLAC Pont St Esprit
-2 SOUR AD30, E 37248, vue 182/287 (d'après l'arbre Geneanet de Marie-Christine Imberton).
-0 @I_Eloy@ INDI
-1 NAME Éloy François /IMBERTON/
-2 GIVN Éloy François
-2 SURN IMBERTON
-1 SEX M
-1 BIRT
-2 DATE 26/03/1748
-2 PLAC Pont St Esprit
-2 SOUR AD30, E 37243, vue 8/293 (d'après l'arbre Geneanet de Marie-Christine Imberton).
-1 DEAT
-2 DATE 01/04/1748
-2 PLAC Pont St Esprit
-2 SOUR AD30, E 37244, vue 25/136 (d'après l'arbre Geneanet de Marie-Christine Imberton).
-1 FAMC @F_IMBERTON_Franois_Jeanne@
 0 TRLR
