@@ -29,6 +29,7 @@ import {
   formatLifeSpanYearsWithAge,
   formatLifeEventDate,
   formatMarriageLabel,
+  isSameExactLifeDate,
 } from "./lifeEventDisplay";
 
 type ProfilePanelProps = {
@@ -183,6 +184,9 @@ export function ProfilePanel({
   const personUnions = profile ? getPersonUnions(profile.id) : [];
   const children = profile ? getChildren(profile.id) : [];
   const gallery = profile ? getPersonGallery(profile.id) : [];
+  const stillborn = profile
+    ? isSameExactLifeDate(profile.birth, profile.death)
+    : false;
   const viewableGallery = gallery.filter((item) => item.url);
 
   void graphRevision;
@@ -317,49 +321,58 @@ export function ProfilePanel({
               <p className="mt-1 text-center text-sm text-[#8b7d6b]">
                 {formatLifeSpanYearsWithAge(profile.birth, profile.death)}
               </p>
-              <div className="mt-3 grid grid-cols-2 items-stretch gap-2">
-                <div className="flex flex-col gap-1.5">
-                  <LifeEventBox label="Naissance" event={profile.birth} />
-                  <EventSourceControls
-                    source={profile.birth.source}
-                    www={profile.birth.www}
-                    adminMode={adminMode}
-                    saving={saving}
-                    onSave={(source, www) =>
-                      updateBirthCitation(profile.id, { source, www })
-                    }
-                  />
-                  <EventActButton
-                    actMediaId={profile.birth.actMediaId}
-                    viewLabel="Voir l'acte de naissance"
-                    addLabel="Ajouter l'acte de naissance"
-                    defaultLegend={ACT_LEGENDS.birth}
-                    adminMode={adminMode}
-                    saving={saving}
-                    generateActMediaId={generateActMediaId}
-                    onView={(url, legend) =>
-                      setFullscreenImage({
-                        url,
-                        legend,
-                        downloadName: actDownloadName(
-                          legend.trim() || ACT_LEGENDS.birth,
-                          [profile.name],
-                        ),
-                      })
-                    }
-                    onUpload={(mediaId, url, legend) => setBirthAct(profile.id, mediaId, url, legend)}
-                    onLegendChange={
-                      profile.birth.actMediaId
-                        ? (legend) => updateMedia(profile.birth.actMediaId!, { legend })
-                        : undefined
-                    }
-                    onRemove={() =>
-                      profile.birth.actMediaId
-                        ? removeEventAct(profile.birth.actMediaId)
-                        : Promise.resolve(false)
-                    }
-                  />
-                </div>
+              <div
+                className={`mt-3 grid items-stretch gap-2 ${
+                  stillborn ? "grid-cols-1" : "grid-cols-2"
+                }`}
+              >
+                {!stillborn ? (
+                  <div className="flex flex-col gap-1.5">
+                    <LifeEventBox label="Naissance" event={profile.birth} />
+                    <EventSourceControls
+                      source={profile.birth.source}
+                      www={profile.birth.www}
+                      adminMode={adminMode}
+                      saving={saving}
+                      onSave={(source, www) =>
+                        updateBirthCitation(profile.id, { source, www })
+                      }
+                    />
+                    <EventActButton
+                      actMediaId={profile.birth.actMediaId}
+                      viewLabel="Voir l'acte de naissance"
+                      addLabel="Ajouter l'acte de naissance"
+                      defaultLegend={ACT_LEGENDS.birth}
+                      adminMode={adminMode}
+                      saving={saving}
+                      generateActMediaId={generateActMediaId}
+                      onView={(url, legend) =>
+                        setFullscreenImage({
+                          url,
+                          legend,
+                          downloadName: actDownloadName(
+                            legend.trim() || ACT_LEGENDS.birth,
+                            [profile.name],
+                          ),
+                        })
+                      }
+                      onUpload={(mediaId, url, legend) =>
+                        setBirthAct(profile.id, mediaId, url, legend)
+                      }
+                      onLegendChange={
+                        profile.birth.actMediaId
+                          ? (legend) =>
+                              updateMedia(profile.birth.actMediaId!, { legend })
+                          : undefined
+                      }
+                      onRemove={() =>
+                        profile.birth.actMediaId
+                          ? removeEventAct(profile.birth.actMediaId)
+                          : Promise.resolve(false)
+                      }
+                    />
+                  </div>
+                ) : null}
                 <div className="flex flex-col gap-1.5">
                   <LifeEventBox label="Décès" event={profile.death} />
                   <EventSourceControls
@@ -389,10 +402,13 @@ export function ProfilePanel({
                         ),
                       })
                     }
-                    onUpload={(mediaId, url, legend) => setDeathAct(profile.id, mediaId, url, legend)}
+                    onUpload={(mediaId, url, legend) =>
+                      setDeathAct(profile.id, mediaId, url, legend)
+                    }
                     onLegendChange={
                       profile.death?.actMediaId
-                        ? (legend) => updateMedia(profile.death!.actMediaId!, { legend })
+                        ? (legend) =>
+                            updateMedia(profile.death!.actMediaId!, { legend })
                         : undefined
                     }
                     onRemove={() =>
