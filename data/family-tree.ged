@@ -3385,6 +3385,7 @@
 2 WWW https://www.archives13.fr/ark:/40700/vtae930b25a092591a2/daogrp/0/layout:table
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
+1 FAMS @F_Mathieu_Chareyre@
 1 FAMC @F_Mathieu_1@
 0 @MT_Marie@ INDI
 1 NAME Marie /MATHIEU/
@@ -4141,6 +4142,24 @@
 1 CHIL @V_Clem@
 1 MARR
 2 DATE 1991
+0 @MT_Jeanne_Chareyre@ INDI
+1 NAME Jeanne Albertine /CHAREYRE/
+2 GIVN Jeanne Albertine
+2 SURN CHAREYRE
+1 SEX F
+1 NOTE Épouse de Ferdinand Antoine Mathieu : mariage à Marseille, acte inscrit le 27/03/1913 (mention marginale de l'acte de naissance de Ferdinand, datée du 28/03/1913).
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Orthographe du nom à confirmer (« Chareyre » lu, « Chazeyre » possible). Acte de mariage de 1913 (AM Marseille) à retrouver pour la date exacte, sa naissance, ses parents, sa profession et son domicile.
+1 FAMS @F_Mathieu_Chareyre@
+0 @F_Mathieu_Chareyre@ FAM
+1 HUSB @MT_Ferdinand@
+1 WIFE @MT_Jeanne_Chareyre@
+1 MARR
+2 DATE 27/03/1913
+2 PLAC Marseille
+2 NOTE Date d'inscription de l'acte, d'après la mention marginale de l'acte de naissance de Ferdinand (AM Marseille, 1 E 1731, vue 72, n° 398). Acte de mariage non encore consulté.
 0 @F_Mathieu_1@ FAM
 1 HUSB @MT_Amedee@
 1 WIFE @G_Victoire@
