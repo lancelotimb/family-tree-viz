@@ -26,6 +26,7 @@ When adding or updating a source (`SOUR`) for an act (birth, marriage, death, bu
 
 - Keep the citation **short**: archive / cote, place, act type, period, register, view, page side if useful, act number, declaration date if known.
 - Example: `AD13, 201 E 4256, Marseille, naissances, octobre 1860, registre 7, vue 11 (page de droite), acte n° 878 (déclaré le 03/10/1860).`
+- When possible, also add a link (`WWW`) to the online archives: at least to the **register** (or folder / series); and if possible, point directly to the **correct image / view** of the act.
 - Do **not** paste the full act transcription into the tree / `SOUR`.
 - Put any extra useful facts from the act briefly **outside** the source field (see biography vs research notes below), or in the event’s **notes** field when it exists — especially for **burial**/inhumation (tomb, coffin, register observations, etc.).
 

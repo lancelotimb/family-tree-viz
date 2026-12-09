@@ -17,11 +17,19 @@ Le champ source doit rester **bref** : cote / dépôt, lieu, type d’acte, pér
 AD13, 201 E 4256, Marseille, naissances, octobre 1860, registre 7, vue 11 (page de droite), acte n° 878 (déclaré le 03/10/1860).
 ```
 
+## Lien vers le registre en ligne (`WWW`)
+
+Si possible, **ajouter aussi un lien** (`WWW`) vers les archives en ligne :
+
+- au minimum vers le **registre** (ou le dossier / série) consultable ;
+- et si possible, pointer directement la **bonne vue / image** de l’acte.
+
+✅ Le lien (`WWW`) pointe vers la vue / l’image quand on l’a ; sinon vers le registre. La cote courte dans `SOUR` reste obligatoire pour retrouver l’acte.
+
 ## Ne pas coller la transcription
 
 - ❌ Pas de transcription complète de l’acte dans `SOUR`
 - ❌ Pas de détail narratif long (témoins, professions, adresse, tables décennales…) dans la citation
-- ✅ Le lien (`WWW`) pointe vers la vue / l’image ; la cote courte suffit à retrouver l’acte
 
 ## Infos importantes hors de `SOUR`
 
