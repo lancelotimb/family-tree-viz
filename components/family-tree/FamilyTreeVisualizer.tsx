@@ -32,9 +32,12 @@ import { ProfilePanel } from "./ProfilePanel";
 import { AddPersonDialog } from "./AddPersonDialog";
 import { AddMarriageDialog } from "./AddMarriageDialog";
 import { MediaManagerDialog } from "./MediaManagerDialog";
+import { PlaceEditorDialog } from "./PlaceEditorDialog";
+import { PlacePanel } from "./PlacePanel";
 import { UnionEditDialog } from "./UnionEditDialog";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { useGraphRevision } from "./useGraphRevision";
+import type { Place } from "./placeTypes";
 import {
   FamilyTreeActionsContext,
   type NodeContextMenuTarget,
@@ -189,6 +192,9 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
   }, [searchParams, storedViewPrefs]);
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [mediaManagerOpen, setMediaManagerOpen] = useState(false);
+  const [createPlaceOpen, setCreatePlaceOpen] = useState(false);
+  const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
+  const [placePanelOpen, setPlacePanelOpen] = useState(false);
   const [editUnionId, setEditUnionId] = useState<string | null>(null);
   const [addMarriagePresetId, setAddMarriagePresetId] = useState<string | null>(null);
   const allFamilyNames = useMemo(
@@ -858,6 +864,8 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
     closeContextMenu();
     setSelectedId(null);
     setPanelOpen(false);
+    setPlacePanelOpen(false);
+    setSelectedPlaceId(null);
     setHoveredId(null);
   }, [closeContextMenu]);
 
@@ -866,10 +874,22 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
     setSelectedId(null);
   }, []);
 
+  const closePlacePanel = useCallback(() => {
+    setPlacePanelOpen(false);
+    setSelectedPlaceId(null);
+  }, []);
+
+  const handleOpenPlace = useCallback((placeId: string) => {
+    setSelectedPlaceId(placeId);
+    setPlacePanelOpen(true);
+    setPanelOpen(false);
+  }, []);
+
   const handleSelectPerson = useCallback(
     (id: string) => {
       setSelectedId(id);
       setPanelOpen(true);
+      setPlacePanelOpen(false);
       const node = getNode(id);
       if (node && !node.hidden) {
         const nodeData = node.data as FamilyNodeData;
@@ -915,6 +935,11 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
         setSettingsOpen(false);
         return;
       }
+      if (placePanelOpen) {
+        e.preventDefault();
+        closePlacePanel();
+        return;
+      }
       if (panelOpen) {
         e.preventDefault();
         closeProfilePanel();
@@ -931,6 +956,8 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
   }, [
     searchOpen,
     settingsOpen,
+    placePanelOpen,
+    closePlacePanel,
     panelOpen,
     settingsSidebarExpanded,
     contextMenuTarget,
@@ -1080,6 +1107,7 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
               onResetView={() => controls3DRef.current?.resetView()}
               onAddPerson={adminMode ? () => setAddDialogOpen(true) : undefined}
               onManageGallery={adminMode ? () => setMediaManagerOpen(true) : undefined}
+              onCreatePlace={adminMode ? () => setCreatePlaceOpen(true) : undefined}
               addPersonDisabled={saving}
               onAdminLogout={onAdminLogout}
             />
@@ -1098,16 +1126,37 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
         open={panelOpen}
         onClose={closeProfilePanel}
         onSelectPerson={handleSelectPerson}
+        onOpenPlace={handleOpenPlace}
         focusPersonId={focusPersonId}
         onFocusLineage={handleFocusPersonChange}
         onEditUnion={adminMode ? setEditUnionId : undefined}
         onAddMarriage={adminMode ? setAddMarriagePresetId : undefined}
       />
 
+      <PlacePanel
+        placeId={selectedPlaceId}
+        open={placePanelOpen}
+        onClose={closePlacePanel}
+        onSelectPerson={handleSelectPerson}
+      />
+
       {adminMode ? (
         <MediaManagerDialog
           open={mediaManagerOpen}
           onClose={() => setMediaManagerOpen(false)}
+        />
+      ) : null}
+
+      {adminMode ? (
+        <PlaceEditorDialog
+          key={createPlaceOpen ? "create-place" : "create-place-closed"}
+          open={createPlaceOpen}
+          place={null}
+          onClose={() => setCreatePlaceOpen(false)}
+          onSaved={(place: Place) => {
+            setSelectedPlaceId(place.id);
+            setPlacePanelOpen(true);
+          }}
         />
       ) : null}
 

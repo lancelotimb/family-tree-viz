@@ -31,12 +31,16 @@ import {
   formatMarriageLabel,
   isSameExactLifeDate,
 } from "./lifeEventDisplay";
+import { PlaceBurialCard } from "./PlacePanel";
+import { getPlacesForPerson } from "./placesRegistry";
+import { usePlacesRevision } from "./usePlacesRevision";
 
 type ProfilePanelProps = {
   memberId: string | null;
   open: boolean;
   onClose: () => void;
   onSelectPerson: (id: string) => void;
+  onOpenPlace?: (placeId: string) => void;
   focusPersonId: string;
   onFocusLineage: (id: string) => void;
   onEditUnion?: (unionId: string) => void;
@@ -145,12 +149,14 @@ export function ProfilePanel({
   open,
   onClose,
   onSelectPerson,
+  onOpenPlace,
   focusPersonId,
   onFocusLineage,
   onEditUnion,
   onAddMarriage,
 }: ProfilePanelProps) {
   const graphRevision = useGraphRevision();
+  const placesRevision = usePlacesRevision();
   const {
     adminMode,
     updatePerson,
@@ -184,12 +190,15 @@ export function ProfilePanel({
   const personUnions = profile ? getPersonUnions(profile.id) : [];
   const children = profile ? getChildren(profile.id) : [];
   const gallery = profile ? getPersonGallery(profile.id) : [];
+  const linkedPlaces = profile ? getPlacesForPerson(profile.id) : [];
   const stillborn = profile
     ? isSameExactLifeDate(profile.birth, profile.death)
     : false;
   const viewableGallery = gallery.filter((item) => item.url);
+  const hasBurialSection = hasBurialDetails(profile?.burial) || linkedPlaces.length > 0;
 
   void graphRevision;
+  void placesRevision;
 
   const handleClose = () => {
     setEditing(false);
@@ -694,7 +703,7 @@ export function ProfilePanel({
                 <section
                   className={
                     profile.residences.length > 0 ||
-                    hasBurialDetails(profile.burial) ||
+                    hasBurialSection ||
                     adminMode
                       ? "mb-8"
                       : undefined
@@ -756,7 +765,7 @@ export function ProfilePanel({
                 {profile.residences.length > 0 ? (
                   <section
                     className={
-                      hasBurialDetails(profile.burial) ||
+                      hasBurialSection ||
                       profile.otherSources.length > 0 ||
                       adminMode
                         ? "mb-8"
@@ -776,7 +785,7 @@ export function ProfilePanel({
                   </section>
                 ) : null}
 
-                {hasBurialDetails(profile.burial) ? (
+                {hasBurialSection ? (
                   <section
                     className={
                       profile.otherSources.length > 0 || adminMode
@@ -787,15 +796,26 @@ export function ProfilePanel({
                     <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
                       Inhumation
                     </h3>
-                    <BurialCard burial={profile.burial}>
-                      <BurialSourceViewButton
-                        personName={profile.name}
-                        actMediaId={profile.burial?.actMediaId}
-                        onView={(url, legend, downloadName) =>
-                          setFullscreenImage({ url, legend, downloadName })
-                        }
-                      />
-                    </BurialCard>
+                    <div className="space-y-2">
+                      {hasBurialDetails(profile.burial) ? (
+                        <BurialCard burial={profile.burial}>
+                          <BurialSourceViewButton
+                            personName={profile.name}
+                            actMediaId={profile.burial?.actMediaId}
+                            onView={(url, legend, downloadName) =>
+                              setFullscreenImage({ url, legend, downloadName })
+                            }
+                          />
+                        </BurialCard>
+                      ) : null}
+                      {linkedPlaces.map((place) => (
+                        <PlaceBurialCard
+                          key={place.id}
+                          place={place}
+                          onOpen={() => onOpenPlace?.(place.id)}
+                        />
+                      ))}
+                    </div>
                   </section>
                 ) : null}
 

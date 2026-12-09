@@ -141,7 +141,7 @@ export async function readMediaFile(
 }
 
 export function buildMediaBlobPath(
-  kind: "avatar" | "gallery" | "act",
+  kind: "avatar" | "gallery" | "act" | "place",
   id: string,
   extension: string,
 ): string {
@@ -152,6 +152,9 @@ export function buildMediaBlobPath(
   }
   if (kind === "act") {
     return `media/acts/${safeId}/${uuid}.${extension}`;
+  }
+  if (kind === "place") {
+    return `media/places/${safeId}/${uuid}.${extension}`;
   }
   return `media/gallery/${safeId}/${uuid}.${extension}`;
 }

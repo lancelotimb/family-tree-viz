@@ -10,9 +10,18 @@ import { useGraphRevision } from "./useGraphRevision";
 type PersonTagPickerProps = {
   taggedPersonIds: string[];
   onChange: (ids: string[]) => void;
+  searchLabel?: string;
+  searchPlaceholder?: string;
+  emptyLabel?: string;
 };
 
-export function PersonTagPicker({ taggedPersonIds, onChange }: PersonTagPickerProps) {
+export function PersonTagPicker({
+  taggedPersonIds,
+  onChange,
+  searchLabel = "Identifier une personne",
+  searchPlaceholder = "Rechercher une personne à identifier...",
+  emptyLabel = "Aucune personne identifiée pour le moment.",
+}: PersonTagPickerProps) {
   const graphRevision = useGraphRevision();
   const [pickerValue, setPickerValue] = useState("");
 
@@ -63,14 +72,14 @@ export function PersonTagPicker({ taggedPersonIds, onChange }: PersonTagPickerPr
           ))}
         </ul>
       ) : (
-        <p className="text-xs text-[#8b7d6b]">Aucune personne identifiée pour le moment.</p>
+        <p className="text-xs text-[#8b7d6b]">{emptyLabel}</p>
       )}
       <PersonSearchInput
-        label="Identifier une personne"
+        label={searchLabel}
         value={pickerValue}
         onChange={addPerson}
         excludeIds={taggedPersonIds}
-        placeholder="Rechercher une personne à identifier..."
+        placeholder={searchPlaceholder}
       />
     </div>
   );

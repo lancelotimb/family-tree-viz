@@ -5,8 +5,10 @@ import {
   FamilyGraphProvider,
   useFamilyGraphAdmin,
 } from "@/components/family-tree/FamilyGraphContext";
+import { PlacesProvider, usePlaces } from "@/components/family-tree/PlacesContext";
 import { FamilyTreeVisualizer } from "@/components/family-tree/FamilyTreeVisualizer";
 import { AdminLoginForm } from "@/components/family-tree/AdminLoginForm";
+import type { PlacesDocument } from "@/components/family-tree/placeTypes";
 import {
   clearStoredAdminKey,
   getStoredAdminKey,
@@ -20,11 +22,18 @@ import {
 type AdminPageProps = {
   initialGedcom: string;
   initialGedcomVersion: string;
+  initialPlaces: PlacesDocument;
+  initialPlacesVersion: string;
 };
 
 type AuthState = "checking" | "login" | "authed";
 
-export function AdminPage({ initialGedcom, initialGedcomVersion }: AdminPageProps) {
+export function AdminPage({
+  initialGedcom,
+  initialGedcomVersion,
+  initialPlaces,
+  initialPlacesVersion,
+}: AdminPageProps) {
   const [authState, setAuthState] = useState<AuthState>("checking");
 
   const tryLogin = useCallback(async (key: string, remember: boolean): Promise<boolean> => {
@@ -88,15 +97,22 @@ export function AdminPage({ initialGedcom, initialGedcomVersion }: AdminPageProp
       initialGedcomVersion={initialGedcomVersion}
       adminMode
     >
-      <AdminTreeView onLogout={handleLogout} />
+      <PlacesProvider
+        initialPlaces={initialPlaces}
+        initialPlacesVersion={initialPlacesVersion}
+        adminMode
+      >
+        <AdminTreeView onLogout={handleLogout} />
+      </PlacesProvider>
     </FamilyGraphProvider>
   );
 }
 
 function AdminTreeView({ onLogout }: { onLogout: () => void }) {
   const { graphReady } = useFamilyGraphAdmin();
+  const { placesReady } = usePlaces();
 
-  if (!graphReady) {
+  if (!graphReady || !placesReady) {
     return (
       <main className="flex h-dvh w-full items-center justify-center bg-[#faf6ef]">
         <p className="text-sm text-[#8b7d6b]">Chargement de l&apos;arbre généalogique...</p>
