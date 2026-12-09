@@ -144,6 +144,12 @@
 2 DATE 1902
 1 DEAT
 2 DATE 1990
+1 RESI
+2 DATE FROM 1907 TO 1932
+2 PLAC Lyon
+2 ADDR 29 Quai des Brotteaux (devenu 9 Cours de la Liberté en 1929)
+3 CITY Lyon
+3 CTRY France
 1 NOTE En 1962, Jacques DARODES, le dernier de la famille, rachète les parts de La Tour à ses frères et sœurs. Berthe et Alice, comme la plupart de leurs frères et sœurs, tous très attachés à ce lieu, désirent acheter une maison dans la région toute proche. C'est ainsi qu'elles font l'acquisition de Morlot, à Saint Pierre-Laval en 1970.
 1 _AVATAR /api/media/serve/media/avatars/D_A2/c57cde6d-7f9d-4194-b02a-820c76bfc46c.webp
 1 OBJE @M_pdf_006aa657990734_40@
@@ -232,6 +238,15 @@
 1 DEAT
 2 DATE 25/06/1951
 2 PLAC Lyon
+1 RESI
+2 DATE FROM 1898 TO 1907
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE FROM 1907 TO 1932
+2 PLAC Lyon
+2 ADDR 29 Quai des Brotteaux (devenu 9 Cours de la Liberté en 1929)
+3 CITY Lyon
+3 CTRY France
 1 NOTE La mort de Georges DARODES à La Tour en 1918 est un bon argument pour que la maison soit attribuée à sa femme Emmanuelle lors du partage de juin 1923. Dès lors La Tour fera le plein en juillet et août avec souvent des tablées de 20 à 30 personnes avec les enfants, petits-enfants et arrières petits-enfants d'Emmanuelle.
 1 _AVATAR /api/media/serve/media/avatars/D_EMillion/d31dbeca-bfd4-4f56-aa30-f927250765f9.webp
 1 OBJE @M_pdf_09e520aa0c5254_16@
@@ -294,6 +309,15 @@
 1 DEAT
 2 DATE 06/10/1918
 2 PLAC Saint Pierre-Laval (Allier)
+1 RESI
+2 DATE FROM 1898 TO 1907
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE FROM 1907 TO 1918
+2 PLAC Lyon
+2 ADDR 29 Quai des Brotteaux (devenu 9 Cours de la Liberté en 1929)
+3 CITY Lyon
+3 CTRY France
 1 NOTE Georges DARODES est polytechnicien de la promotion 1873. Il va faire carrière à la Compagnie des Mines de La Grand Combe, d'abord comme ingénieur exploitant des mines de Trets (Bouches du Rhône). Sa famille va habiter vers Gardanne.
 2 CONT Avis de décès : « M. Amédée Mathieu, décédé le 25 courant […] muni des sacrements de l'Église. L'enterrement a eu lieu hier. »
 2 CONT Puis il est nommé directeur de la Compagnie en 1898 et ils déménagent à La Grande Combe. Il prend prématurément sa retraite fin 1907, atteint de la maladie de Parkinson.
@@ -599,6 +623,12 @@
 2 DATE 1907
 1 DEAT
 2 DATE 1988
+1 RESI
+2 DATE FROM 1907 TO 1932
+2 PLAC Lyon
+2 ADDR 29 Quai des Brotteaux (devenu 9 Cours de la Liberté en 1929)
+3 CITY Lyon
+3 CTRY France
 1 NOTE En 1962, Jacques DARODES, le dernier de la famille, rachète les parts de La Tour à ses frères et sœurs.
 1 _AVATAR /api/media/serve/media/avatars/D_J2/16e86694-2198-47a3-95b5-0293dd3c93c5.webp
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
@@ -863,6 +893,13 @@
 3 POST 13006
 3 CTRY France
 1 RESI
+2 DATE FROM 1860 TO 1878
+2 PLAC Marseille
+2 ADDR 32 Rue Belsunce
+3 CITY Marseille
+3 POST 13001
+3 CTRY France
+1 RESI
 2 DATE FROM 1895 TO 1931
 2 PLAC Marseille
 2 ADDR 22 Rue Barthélemy (pensionnat du Sacré-Cœur)
@@ -900,7 +937,7 @@
 3 WWW https://www.archives13.fr/ark:/40700/vta73461cc86a77d3ae/daogrp/0/layout:table
 2 OBJE @M_act_29@
 1 RESI
-2 DATE 1849
+2 DATE FROM 1849 TO 1850
 2 PLAC Marseille
 2 ADDR 16 Rue Piscatoris
 3 CITY Marseille
@@ -962,11 +999,32 @@
 3 WWW https://archives.marseille.fr/ark:/82766/3598187.3598324/daogrp/0/68
 2 NOTE « Girard Marie », 80 boulevard Blancarde ; 78 ans ; inhumée le mardi 29/10/1929 ; observation « Est c. 13 – 3 R. – n° 7 » : ni le tombeau familial Girard (Midi c. 11) ni le caveau du clergé ; peut-être une sépulture de la communauté de la Visitation (à vérifier). Table : 2052 W 13, vue 30 (tombeaux, folio 131).
 1 RESI
-2 DATE 1851
+2 DATE FROM 1851 TO 1853
 2 PLAC Marseille
 2 ADDR 16 Rue Piscatoris
 3 CITY Marseille
 3 POST 13006
+3 CTRY France
+1 RESI
+2 DATE 1857
+2 PLAC Marseille
+2 ADDR 18 Rue Piscatoris
+3 CITY Marseille
+3 POST 13006
+3 CTRY France
+1 RESI
+2 DATE FROM 1860 TO 1872
+2 PLAC Marseille
+2 ADDR 32 Rue Belsunce
+3 CITY Marseille
+3 POST 13001
+3 CTRY France
+1 RESI
+2 DATE FROM 1896 TO 1929
+2 PLAC Marseille
+2 ADDR 80 Boulevard de la Blancarde (premier monastère de la Visitation)
+3 CITY Marseille
+3 POST 13004
 3 CTRY France
 1 OCCU Religieuse de la Visitation
 1 NOTE Fille de Charles Girard et de Béatrix Guion : nommée parmi les enfants qui font dire les messes pour « leur mère », veuve Charles Girard, en 1895 (« Mlle Baptistine Girard ») et 1896 (« Mlle Baptistine Girard, religieuse à la Visitation »).
@@ -1047,7 +1105,7 @@
 3 POST 13001
 3 CTRY France
 1 RESI
-2 DATE 1853
+2 DATE FROM 1849 TO 1853
 2 PLAC Marseille
 2 ADDR 16 Rue Piscatoris
 3 CITY Marseille
@@ -1061,7 +1119,7 @@
 3 POST 13006
 3 CTRY France
 1 RESI
-2 DATE FROM 1862 TO 1889
+2 DATE FROM 1860 TO 1889
 2 PLAC Marseille
 2 ADDR 32 Rue Belsunce
 3 CITY Marseille
@@ -1070,6 +1128,10 @@
 1 OCCU Fabricant layetier, Rentier (1889)
 1 NOTE Fabricant layetier lors de son mariage (1848)
 2 CONT Décédé le 25/12/1889 à 4 h du matin à son domicile, rue Belsunce, âgé de 72 ans, rentier.
+2 CONT
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT
+2 CONT Début du séjour rue Belsunce : retenu en 1860 d'après l'adresse de la fille Victoire (née en 1860) ; adresse du père à confirmer sur l'acte de naissance de 1860 (18 rue Piscatoris en 1857, 32 rue Belsunce en 1862). Durées de résidence des enfants mineurs déduites de celles des parents (domicile familial jusqu'à 21 ans), sauf attestation explicite.
 1 OBJE @M_photo_2@
 1 FAMS @F_Girard_1@
 1 FAMC @F_Girard_0@
@@ -1138,10 +1200,11 @@
 2 DATE 31/03/1859
 2 PLAC Marseille
 1 RESI
-2 DATE 1899
+2 DATE FROM 1899 TO 1920
 2 PLAC Marseille
-2 ADDR 31 Rue Barthélémy
+2 ADDR 31 Rue Barthélemy
 3 CITY Marseille
+3 POST 13001
 3 CTRY France
 1 OCCU Sans profession
 1 NOTE Épouse de Victor Girard (mariage à Marseille, acte n° 343 de 1899). Nom Oddo confirmé par l'acte de mariage, qui la dit fille de Jean François Noël Oddo (lecture du nom du père sur l'image) ; nom de la mère (Thérèse Euphrosine Perron d'après un arbre Geneanet) non relu avec certitude sur l'acte.
@@ -1180,6 +1243,12 @@
 2 DATE 1896
 2 PLAC Marseille
 2 ADDR 15 Boulevard Baille
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1926
+2 PLAC Marseille
+2 ADDR 26 Boulevard Perrier
 3 CITY Marseille
 3 CTRY France
 1 OCCU Avocat (1896), huissier (1898)
@@ -1267,7 +1336,7 @@
 3 WWW https://archives.marseille.fr/ark:/82766/3598119.3598256/daogrp/0/93
 2 NOTE « Guion Marie, Vve Girard », rue Belsunce 32 ; cercueil en chêne. Table : 2052 W 2, vue 52 (tombeaux, folio 183).
 1 RESI
-2 DATE 1848
+2 DATE FROM 1848 TO 1853
 2 PLAC Marseille
 2 ADDR 16 Rue Piscatoris
 3 CITY Marseille
@@ -1281,7 +1350,7 @@
 3 POST 13006
 3 CTRY France
 1 RESI
-2 DATE FROM 1862 TO 1895
+2 DATE FROM 1860 TO 1895
 2 PLAC Marseille
 2 ADDR 32 Rue Belsunce
 3 CITY Marseille
@@ -1300,6 +1369,16 @@
 1 SEX F
 1 BIRT
 2 PLAC La Valette-du-Var
+1 RESI
+2 DATE 1827
+2 PLAC La Seyne-sur-Mer
+1 RESI
+2 DATE 1848
+2 PLAC Marseille
+2 ADDR 16 Rue Piscatoris
+3 CITY Marseille
+3 POST 13006
+3 CTRY France
 1 NOTE Native de La Valette (Var), âgée d'environ 39 ans en 1827 (lecture de l'âge incertaine). Présente et consentante au mariage de sa fille en 1848 ; ne savait pas signer.
 1 FAMS @F_Guion_1@
 0 @G_MLSRuau@ INDI
@@ -1321,6 +1400,12 @@
 2 DATE 1814
 2 PLAC Marseille
 2 ADDR 8 Rue Saint-Sépulcre
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1817
+2 PLAC Marseille
+2 ADDR 2 Rue Saint-Théodore
 3 CITY Marseille
 3 CTRY France
 1 RESI
@@ -1418,6 +1503,12 @@
 2 ADDR 7 Rue de la Pyramide
 3 CITY Marseille
 3 CTRY France
+1 RESI
+2 DATE 1837
+2 PLAC Marseille
+2 ADDR Rue Saint-Gilles
+3 CITY Marseille
+3 CTRY France
 1 NOTE Dite « Pauline ». Née à Marseille le 21/04/1792, fille de feu Antoine SOLLIER, orfèvre (décédé à Marseille le 08/10/1802), et de Victoire FEMELOT (lecture à confirmer). Domiciliée chez sa mère rue de la Pyramide n° 7 lors de son mariage avec Pierre GIRARD (1828) ; signe « Pauline Sollier ». Frère : Pierre Antoine SOLLIER, orfèvre. Nommée « Pauline Sollier » dans l'acte de décès de son mari (1837), nom rectifié en marge par jugement. Remariée le 06/03/1841 à Marseille avec Antoine Ange GANIVET, menuisier, né à Marseille le 03/04/1783, veuf de Catherine Louise Joséphine CHABRIER (AM Marseille, 1 E 713, mariages 1841, registre 1, vue 74, acte n° 126 ; https://archives.marseille.fr/ark:/82766/503647.3164320). Cet acte la dit née le 23/04/1792 (21/04 dans l'acte de 1828). Date de décès non trouvée (postérieure à mars 1841).
 1 FAMS @F_Girard_2@
 0 @G_Victoire@ INDI
@@ -1469,6 +1560,10 @@
 2 CONT Morte le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. D'où son absence des avis de 1895 pour sa mère, et la présence de ses seuls enfants, Marie et Ferdinand Mathieu, dans l'avis de décès de leur tante Elise en 1898.
 2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu.
 2 CONT Sources : Le Petit Marseillais, fin décembre 1889 (numéro daté du 26/12/1889 par Gallica), p. 3 : avis de décès d'Amédée Mathieu (https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item) ; Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
+2 CONT
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT
+2 CONT Adresse 1907 (44 rue Reynard, registre matricule de son fils Ferdinand) : elle est morte en 1890, il s'agit du domicile de Ferdinand en 1907 ; à vérifier puis à retirer de ses résidences. Résidence « rue Belsunce » à partir de 1860 : adresse à confirmer sur l'acte de naissance de 1860 (le père est à 18 rue Piscatoris en 1857, à Belsunce au plus tard en 1862).
 1 FAMS @F_Mathieu_1@
 1 FAMC @F_Girard_1@
 0 @G_Victor@ INDI
@@ -1503,6 +1598,28 @@
 3 CITY Marseille
 3 POST 13006
 3 CTRY France
+1 RESI
+2 DATE 1857
+2 PLAC Marseille
+2 ADDR 18 Rue Piscatoris
+3 CITY Marseille
+3 POST 13006
+3 CTRY France
+1 RESI
+2 DATE FROM 1860 TO 1874
+2 PLAC Marseille
+2 ADDR 32 Rue Belsunce
+3 CITY Marseille
+3 POST 13001
+3 CTRY France
+1 RESI
+2 DATE FROM 1899 TO 1920
+2 PLAC Marseille
+2 ADDR 31 Rue Barthélemy
+3 CITY Marseille
+3 POST 13001
+3 CTRY France
+1 OCCU Courtier de commerce (1890, 1920)
 1 NOTE Courtier de commerce en 1890 (déclarant du décès de sa sœur Victoire, acte n° 549 du 18/09/1890, AD13 201 E 5628). Marié à Marseille le 18/03/1899 (d'après la mention marginale de son acte de naissance ; acte de mariage à retrouver : AM Marseille, 1 E 2171 ou 1 E 2172, mariages 1899 ; table annuelle 4 E 149). Absent des avis de 1895, 1896 et 1898 concernant sa famille.
 2 CONT Mention marginale de l'acte de naissance (mars 1899) : mariage le 18/03/1899 avec Eudoxie Honorine Marie [Oddo ?], nom lu « Ordo/Oddo » (à confirmer).
 2 CONT Acte de décès (n° 433 de 1920) : courtier, époux d'Eudoxie Honorine Marie Oddo (ce qui confirme le nom de l'épouse), décédé en son domicile rue Barthélemy 31 (numéro lu « 31 », comme l'adresse de son épouse en 1899) ; déclarants Marius Jourdan et Joseph Puy, employés, rue Audimar 13.
@@ -1572,12 +1689,19 @@
 3 WWW https://archives.marseille.fr/ark:/82766/3598180.3598317/daogrp/0/31
 2 NOTE « Girard Victorine, ép. Blanchard », 26 boulevard Perrier ; 56 ans ; cercueil en chêne ; observation « Midi c. 11 – n° 36 » : pas dans le tombeau Girard (Midi c. 11, 2e R. n° 11), sans doute une sépulture Blanchard. Inhumée le lendemain de son décès. Table : 2052 W 62, vue 33 (tombeaux, folio 59).
 1 RESI
-2 DATE 1870
+2 DATE FROM 1870 TO 1891
 2 PLAC Marseille
 2 ADDR 32 Rue Belsunce
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
+1 RESI
+2 DATE 1926
+2 PLAC Marseille
+2 ADDR 26 Boulevard Perrier
+3 CITY Marseille
+3 CTRY France
+1 OCCU Sans profession (1926)
 1 NOTE Dite « Marguerite ». Encore « Mlle Marguerite Girard » le 08/11/1895, puis « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896 : mariée entre ces deux dates. En 1898, « Mme Marguerite Blanchard née Girard, M. Blanchard, huissier, et leur fille ».
 2 CONT Un arbre Geneanet la marie en 1884 à Amédée Marius Mathieu : c'est une confusion avec sa sœur Marie Victoire Angéline (acte n° 306 du 03/06/1884). Le mariage avec Georges Camille Marius Blanchard le 05/06/1896, donné par ce même arbre, est en revanche exact (acte n° 388).
 2 CONT Sources : Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
@@ -1636,6 +1760,24 @@
 1 DEAT
 2 DATE 05/10/1996
 2 PLAC Lyon
+1 RESI
+2 DATE FROM 1898 TO 1907
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE FROM 1907 TO 1923
+2 PLAC Lyon
+2 ADDR 29 Quai des Brotteaux (devenu 9 Cours de la Liberté en 1929)
+3 CITY Lyon
+3 CTRY France
+1 RESI
+2 DATE FROM 1923 TO 1932
+2 PLAC Salon-de-Provence
+1 RESI
+2 DATE 1932
+2 PLAC Lyon
+2 ADDR 9 Cours de la Liberté
+3 CITY Lyon
+3 CTRY France
 1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907, et il faut croire qu'ils ont entretenu cette relation puisque Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923.
 2 CONT 
 2 CONT Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE (un parent de sa belle-mère) un négoce d'huiles et de savons.
@@ -1737,6 +1879,12 @@
 1 SEX M
 1 BIRT
 2 DATE 05/02/1969
+1 RESI
+2 DATE 1969
+2 PLAC Lyon
+2 ADDR Rue de Créqui
+3 CITY Lyon
+3 CTRY France
 1 OBJE @M_pdf_6972d876f6f9e7_55@
 1 OBJE @M_pdf_97f869358088af_58@
 1 FAMC @F_Jacq_Claud@
@@ -1776,6 +1924,12 @@
 3 WWW https://v-earchives.gard.fr/series/FRAD030_ETAT_CIVIL/LA_GRAND_COMBE/REGISTRES/FRAD030_132_00061?s=FRAD030_132_05MI380058_0744.jpg&e=FRAD030_132_05MI380058_1055.jpg&levelDescription=FRAD030_RPEC_LA_GRAND_COMBE_de-55
 2 NOTE Enfant sans vie de sexe masculin, né vers 13 h chez ses parents, rue de la République (La Grand-Combe) ; déclaré à 16 h par son père, Hippolyte Imberton, notaire. Témoins : Lagagne, chargé de recouvrements, 31 ans, et Duchon (lecture à confirmer), employé aux mines, 24 ans.
 2 OBJE @M_act_46@
+1 RESI
+2 DATE 1901
+2 PLAC La Grand-Combe
+2 ADDR Rue de la République
+3 CITY La Grand-Combe
+3 CTRY France
 1 FAMC @F_Imb_4@
 0 @I_Geoffrey@ INDI
 1 NAME Geoffrey /IMBERTON/
@@ -1830,6 +1984,18 @@
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
 2 NOTE Caveau sans plaque commémorative, où sont inhumés (au moins) Hippolyte, Antoinette et leur fils Paul.
+1 RESI
+2 DATE FROM 1901 TO 1923
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE 1901
+2 PLAC La Grand-Combe
+2 ADDR Rue de la République
+3 CITY La Grand-Combe
+3 CTRY France
+1 RESI
+2 DATE FROM 1923 TO 1945
+2 PLAC Salon-de-Provence
 1 NOTE Joséphine Antoinette IMBERTON née VARENNE, fille de Dominique Alexis VARENNE et de Claudine Lise Pierrette Joséphine ROLLET
 1 _AVATAR /api/media/serve/media/avatars/I_JAVarenne/65907c0b-3fb5-4bd0-a31d-05d81e021e48.webp
 1 OBJE @M_pdf_006aa657990734_40@
@@ -1849,6 +2015,15 @@
 1 DEAT
 2 DATE 23/08/2020
 2 PLAC Caluire-et-Cuire
+1 RESI
+2 DATE FROM 1924 TO 1932
+2 PLAC Salon-de-Provence
+1 RESI
+2 DATE 1932
+2 PLAC Lyon
+2 ADDR 9 Cours de la Liberté
+3 CITY Lyon
+3 CTRY France
 1 _AVATAR /api/media/serve/media/avatars/I_Jean/ed1ec200-f0ba-4f9f-84a6-6b5ec4c10967.webp
 1 OBJE @M_pdf_006aa657990734_40@
 1 OBJE @M_pdf_19ed509412e4dc_43@
@@ -1897,6 +2072,19 @@
 1 DEAT
 2 DATE 26/06/1968
 2 PLAC Ouargla (Algérie)
+1 RESI
+2 DATE FROM 1931 TO 1932
+2 PLAC Salon-de-Provence
+1 RESI
+2 DATE 1932
+2 PLAC Lyon
+2 ADDR 9 Cours de la Liberté
+3 CITY Lyon
+3 CTRY France
+1 RESI
+2 DATE FROM 1958 TO 1968
+2 PLAC Algérie
+1 OCCU Ingénieur TP (1968)
 1 NOTE Le 26 juin 1968, Jacques IMBERTON, fils de Berthe, mari de Claudette, père de Marie-France, Martine et Paul-Louis et bientôt d'un quatrième enfant, décède dans un accident de voiture au cours d'un déplacement pour son travail (Ingénieur TP) à Ouargla (Algérie). Terrible épreuve pour Berthe, Claudette, ses enfants et toute la famille. Jacques meurt au même âge que son père Paul, à quelques mois près.
 2 CONT 
 2 CONT Installés en Algérie depuis 1958, Claudette et les enfants reviennent à Lyon près de leurs familles pour habiter rue de Créqui. En septembre 1968, Claudette va prendre un poste de professeur d'anglais au Lycée Vendôme.
@@ -1978,6 +2166,15 @@
 2 DATE 24/03/1927
 1 DEAT
 2 DATE 02/02/2020
+1 RESI
+2 DATE FROM 1927 TO 1932
+2 PLAC Salon-de-Provence
+1 RESI
+2 DATE 1932
+2 PLAC Lyon
+2 ADDR 9 Cours de la Liberté
+3 CITY Lyon
+3 CTRY France
 1 _AVATAR /api/media/serve/media/avatars/I_MAPierrette/59f11e53-f9f2-4ee0-9577-ff2dcdcab8d9.webp
 1 OBJE @M_pdf_006aa657990734_40@
 1 OBJE @M_pdf_0d7a737b5a525e_46@
@@ -2029,6 +2226,15 @@
 1 SEX F
 1 BIRT
 2 DATE 1961
+1 RESI
+2 DATE FROM 1961 TO 1968
+2 PLAC Algérie
+1 RESI
+2 DATE 1968
+2 PLAC Lyon
+2 ADDR Rue de Créqui
+3 CITY Lyon
+3 CTRY France
 1 OBJE @M_pdf_44a573fd21e35e_56@
 1 OBJE @M_pdf_71f12051e510ca_54@
 1 OBJE @M_pdf_97f869358088af_58@
@@ -2074,6 +2280,15 @@
 1 SEX F
 1 BIRT
 2 DATE 1959
+1 RESI
+2 DATE FROM 1959 TO 1968
+2 PLAC Algérie
+1 RESI
+2 DATE 1968
+2 PLAC Lyon
+2 ADDR Rue de Créqui
+3 CITY Lyon
+3 CTRY France
 1 OBJE @M_pdf_0c412bbb565b83_53@
 1 OBJE @M_pdf_44a573fd21e35e_56@
 1 OBJE @M_pdf_6972d876f6f9e7_55@
@@ -2117,6 +2332,12 @@
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
 2 NOTE Caveau sans plaque commémorative, où sont inhumés (au moins) Hippolyte, Antoinette et leur fils Paul.
+1 RESI
+2 DATE FROM 1895 TO 1907
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE FROM 1923 TO 1932
+2 PLAC Salon-de-Provence
 1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907, et il faut croire qu'ils ont entretenu cette relation puisque Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923.
 2 CONT 
 2 CONT Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE (un parent de sa belle-mère) un négoce d'huiles et de savons.
@@ -2154,6 +2375,25 @@
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
 2 NOTE Caveau sans plaque commémorative, où sont inhumés (au moins) Hippolyte, Antoinette et leur fils Paul.
+1 RESI
+2 DATE FROM 1895 TO 1923
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE 1898
+2 PLAC La Grand-Combe
+2 ADDR La Clède
+3 CITY La Grand-Combe
+3 CTRY France
+1 RESI
+2 DATE 1901
+2 PLAC La Grand-Combe
+2 ADDR Rue de la République
+3 CITY La Grand-Combe
+3 CTRY France
+1 RESI
+2 DATE FROM 1923 TO 1945
+2 PLAC Salon-de-Provence
+1 OCCU Notaire (1901)
 1 NOTE Né à 2 h du matin ; naissance déclarée à 10 h par son père, Paul Benoît Imberton.
 2 CONT Marié en 1895 avec Marie-Thérèse Anaïs Élisabeth GIRARD, puis en 1900 avec Joséphine Antoinette VARENNE, il a été notaire à La Grand Combe et y a habité avec sa famille jusqu'en 1923.
 1 _AVATAR /api/media/serve/media/avatars/I_MPierre/6a3fcf57-ba84-4e15-894b-af5fc3248424.webp
@@ -2210,11 +2450,20 @@
 3 CONT Messe de sortie de deuil le samedi 11/03/1898 à 10 h, église Saint-Adrien (Prado), Marseille : avis de décès et de messe, Le Petit Marseillais, 10/03/1898, p. 3 (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 3 CONT Absente du registre des inhumations du cimetière Saint-Pierre de Marseille (AM Marseille, 2049 W 41, mars 1898) et de sa table annuelle (2052 W 6, lettres G et I).
 1 RESI
-2 DATE 1867
+2 DATE FROM 1867 TO 1888
 2 PLAC Marseille
 2 ADDR 32 Rue Belsunce
 3 CITY Marseille
 3 POST 13001
+3 CTRY France
+1 RESI
+2 DATE FROM 1895 TO 1898
+2 PLAC La Grand-Combe
+1 RESI
+2 DATE 1898
+2 PLAC La Grand-Combe
+2 ADDR La Clède
+3 CITY La Grand-Combe
 3 CTRY France
 1 NOTE Décédée en accouchant en 1898.
 1 _OSRC Obsèques d'Elise à Pont-Saint-Esprit, Journal du Midi, 08/03/1898, p. 3
@@ -2359,6 +2608,15 @@
 1 SEX M
 1 BIRT
 2 DATE 1965
+1 RESI
+2 DATE FROM 1965 TO 1968
+2 PLAC Algérie
+1 RESI
+2 DATE 1968
+2 PLAC Lyon
+2 ADDR Rue de Créqui
+3 CITY Lyon
+3 CTRY France
 1 OBJE @M_pdf_44a573fd21e35e_56@
 1 OBJE @M_pdf_71f12051e510ca_54@
 1 OBJE @M_pdf_97f869358088af_58@
@@ -2450,6 +2708,15 @@
 1 SEX F
 1 BIRT
 2 DATE 02/11/1933
+1 RESI
+2 DATE FROM 1958 TO 1968
+2 PLAC Algérie
+1 RESI
+2 DATE 1968
+2 PLAC Lyon
+2 ADDR Rue de Créqui
+3 CITY Lyon
+3 CTRY France
 1 NOTE Après la mort de Jacques en 1968, Claudette et les enfants reviennent à Lyon près de leurs familles pour habiter rue de Créqui (ils étaient installés en Algérie depuis 1958). En septembre 1968, Claudette va prendre un poste de professeur d'anglais au Lycée Vendôme.
 2 CONT Un petit François naît le 05/02/1969.
 1 _AVATAR /api/media/serve/media/avatars/L_Claudette/53b4c70e-551c-428c-bb6b-8adeb00cab19.webp
@@ -2837,6 +3104,10 @@
 1 NOTE Fils de feu Pierre Mathieu Mathieu, entrepreneur, et de feue Christine Eulalie Jean-Baptiste Emerigon (d'après son acte de mariage).
 2 CONT 
 2 CONT Décédé dans un asile (sa demeure indiquée sur le registre d'inhumation est "aliénés").
+2 CONT
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT
+2 CONT Adresse 1907 (« 2e canton, 44 rue Reynard », registre matricule de son fils Ferdinand, classe 1906) : Amédée étant mort en 1889, c'est en réalité le domicile de Ferdinand (ou de son tuteur / de sa famille) en 1907, pas le sien ; à vérifier puis à retirer de ses résidences.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
@@ -2849,6 +3120,12 @@
 1 BIRT
 2 DATE 18/01/1886
 2 PLAC Marseille
+1 RESI
+2 DATE 1890
+2 PLAC Marseille
+2 ADDR 40 Rue de la Madeleine
+3 CITY Marseille
+3 CTRY France
 1 RESI
 2 DATE 1907
 2 PLAC Marseille
@@ -2866,6 +3143,12 @@
 2 GIVN Marie
 2 SURN MATHIEU
 1 SEX F
+1 RESI
+2 DATE 1890
+2 PLAC Marseille
+2 ADDR 40 Rue de la Madeleine
+3 CITY Marseille
+3 CTRY France
 1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née après leur mariage (1884) et au plus tard en 1890. « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme. Acte de naissance non trouvé.
 2 CONT Source : Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 2 CONT Encore « Mlle Marie Mathieu » en février 1926, aux côtés de Mme veuve Victor Girard, dans les remerciements après le décès de sa tante Marguerite Blanchard (Le Petit Marseillais, 18/02/1926, p. 4 : https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item).
