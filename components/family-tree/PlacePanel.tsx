@@ -5,9 +5,9 @@ import { Landmark, MapPin, Pencil, Users, X } from "lucide-react";
 import { FullscreenImageViewer } from "./FullscreenImageViewer";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { PlaceEditorDialog } from "./PlaceEditorDialog";
-import { getIndividual } from "./familyGraph";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
-import { getPlace } from "./placesRegistry";
+import { useGraphRevision } from "./useGraphRevision";
+import { getPeopleBuriedAtPlace, getPlace } from "./placesRegistry";
 import { usePlacesRevision } from "./usePlacesRevision";
 import { PLACE_KIND_LABELS, type Place } from "./placeTypes";
 
@@ -25,25 +25,20 @@ type PlacePanelProps = {
 
 export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePanelProps) {
   const placesRevision = usePlacesRevision();
+  const graphRevision = useGraphRevision();
   const { adminMode } = useFamilyGraphAdmin();
   const [editing, setEditing] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
 
   void placesRevision;
+  void graphRevision;
 
   const place = placeId ? getPlace(placeId) : null;
 
   const buriedPeople = useMemo(() => {
     if (!place) return [];
-    return place.buriedPersonIds
-      .map((id) => getIndividual(id))
-      .filter((person): person is NonNullable<typeof person> => person !== null)
-      .sort((a, b) => {
-        const yearA = a.death?.year ?? a.birth.year ?? 9999;
-        const yearB = b.death?.year ?? b.birth.year ?? 9999;
-        return yearA - yearB;
-      });
-  }, [place, placesRevision]);
+    return getPeopleBuriedAtPlace(place.id);
+  }, [place, placesRevision, graphRevision]);
 
   const handleClose = () => {
     setEditing(false);
@@ -213,45 +208,41 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
   );
 }
 
-/** Compact clickable card for a tomb on a person profile. */
+/** Compact clickable tomb link shown inside a burial card. */
 export function PlaceBurialCard({
   place,
   onOpen,
+  peopleCount,
 }: {
   place: Place;
   onOpen: () => void;
+  peopleCount?: number;
 }) {
+  const count = peopleCount ?? getPeopleBuriedAtPlace(place.id).length;
   return (
     <button
       type="button"
       onClick={onOpen}
-      className="flex w-full items-start gap-3 rounded-lg border border-[#e8dfd0] bg-white px-3 py-2.5 text-left transition-colors hover:border-[#d4c4a8] hover:bg-[#faf6ef]"
+      className="flex w-full items-center gap-3 rounded-lg border border-[#e8dfd0] bg-[#faf6ef] px-2.5 py-2 text-left transition-colors hover:border-[#d4c4a8] hover:bg-[#f0e8da]"
     >
       {place.photoUrl ? (
         <img
           src={place.photoUrl}
           alt=""
-          className="h-14 w-14 shrink-0 rounded-md border border-[#e8dfd0] object-cover"
+          className="h-12 w-12 shrink-0 rounded-md border border-[#e8dfd0] object-cover"
         />
       ) : (
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-md border border-[#e8dfd0] bg-[#faf6ef] text-[#a8957a]">
-          <Landmark className="h-6 w-6" aria-hidden />
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-[#e8dfd0] bg-white text-[#a8957a]">
+          <Landmark className="h-5 w-5" aria-hidden />
         </div>
       )}
       <div className="min-w-0 flex-1">
         <p className="text-[10px] font-medium uppercase tracking-wider text-[#a8957a]">
           {PLACE_KIND_LABELS[place.kind]}
         </p>
-        <p className="text-sm font-medium text-[#3d3428]">{place.name}</p>
-        {place.cemetery ? (
-          <p className="mt-0.5 truncate text-xs text-[#8b7d6b]">{place.cemetery}</p>
-        ) : null}
-        {place.address ? (
-          <p className="truncate text-xs text-[#8b7d6b]">{place.address}</p>
-        ) : null}
-        <p className="mt-1 text-[10px] text-[#a8957a]">
-          {place.buriedPersonIds.length} personne
-          {place.buriedPersonIds.length === 1 ? "" : "s"} · Voir le tombeau
+        <p className="truncate text-sm font-medium text-[#3d3428]">{place.name}</p>
+        <p className="mt-0.5 text-[10px] text-[#a8957a]">
+          {count} personne{count === 1 ? "" : "s"} · Voir le tombeau
         </p>
       </div>
     </button>

@@ -32,7 +32,11 @@ import {
   isSameExactLifeDate,
 } from "./lifeEventDisplay";
 import { PlaceBurialCard } from "./PlacePanel";
-import { getPlacesForPerson } from "./placesRegistry";
+import {
+  getPeopleBuriedAtPlace,
+  getPlace,
+  getPlaceForPersonBurial,
+} from "./placesRegistry";
 import { usePlacesRevision } from "./usePlacesRevision";
 
 type ProfilePanelProps = {
@@ -190,12 +194,12 @@ export function ProfilePanel({
   const personUnions = profile ? getPersonUnions(profile.id) : [];
   const children = profile ? getChildren(profile.id) : [];
   const gallery = profile ? getPersonGallery(profile.id) : [];
-  const linkedPlaces = profile ? getPlacesForPerson(profile.id) : [];
+  const linkedBurialPlace = profile ? getPlaceForPersonBurial(profile.id) : null;
   const stillborn = profile
     ? isSameExactLifeDate(profile.birth, profile.death)
     : false;
   const viewableGallery = gallery.filter((item) => item.url);
-  const hasBurialSection = hasBurialDetails(profile?.burial) || linkedPlaces.length > 0;
+  const hasBurialSection = hasBurialDetails(profile?.burial) || Boolean(linkedBurialPlace);
 
   void graphRevision;
   void placesRevision;
@@ -797,8 +801,21 @@ export function ProfilePanel({
                       Inhumation
                     </h3>
                     <div className="space-y-2">
-                      {hasBurialDetails(profile.burial) ? (
-                        <BurialCard burial={profile.burial}>
+                      {hasBurialDetails(profile.burial) || linkedBurialPlace ? (
+                        <BurialCard
+                          burial={profile.burial}
+                          linkedPlace={
+                            linkedBurialPlace && onOpenPlace
+                              ? {
+                                  place: linkedBurialPlace,
+                                  peopleCount: getPeopleBuriedAtPlace(
+                                    linkedBurialPlace.id,
+                                  ).length,
+                                  onOpen: () => onOpenPlace(linkedBurialPlace.id),
+                                }
+                              : null
+                          }
+                        >
                           <BurialSourceViewButton
                             personName={profile.name}
                             actMediaId={profile.burial?.actMediaId}
@@ -808,13 +825,6 @@ export function ProfilePanel({
                           />
                         </BurialCard>
                       ) : null}
-                      {linkedPlaces.map((place) => (
-                        <PlaceBurialCard
-                          key={place.id}
-                          place={place}
-                          onOpen={() => onOpenPlace?.(place.id)}
-                        />
-                      ))}
                     </div>
                   </section>
                 ) : null}
@@ -910,6 +920,7 @@ function hasBurialDetails(burial: LifeEvent | null | undefined): boolean {
     formatLifeEventDate(burial) ||
       burial.place?.trim() ||
       burial.address?.trim() ||
+      burial.placeId?.trim() ||
       burial.note?.trim() ||
       burial.source?.trim() ||
       burial.www?.trim() ||
@@ -949,9 +960,15 @@ function BurialSourceViewButton({
 
 function BurialCard({
   burial,
+  linkedPlace,
   children,
 }: {
   burial: LifeEvent | null;
+  linkedPlace?: {
+    place: NonNullable<ReturnType<typeof getPlace>>;
+    peopleCount: number;
+    onOpen: () => void;
+  } | null;
   children?: ReactNode;
 }) {
   const date = burial ? formatLifeEventDate(burial) : null;
@@ -959,6 +976,7 @@ function BurialCard({
   const address = burial?.address?.trim() || null;
   const note = burial?.note?.trim() || null;
   const hasLocation = Boolean(place || address);
+  const showTextLocation = hasLocation && !linkedPlace;
 
   return (
     <div className="rounded-lg border border-[#e8dfd0] bg-white px-3 py-2.5">
@@ -968,20 +986,34 @@ function BurialCard({
         </p>
         <EventSourceInfoButton source={burial?.source} www={burial?.www} />
       </div>
-      <div className="mt-1.5 flex items-start gap-1.5">
-        <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a8957a]" aria-hidden />
-        <div className="min-w-0 space-y-0.5 text-sm leading-snug text-[#5c5244]">
-          {place ? <p>{place}</p> : null}
-          {address ? (
-            <p className={`whitespace-pre-line ${place ? "text-xs text-[#8b7d6b]" : ""}`}>
-              {address}
-            </p>
-          ) : null}
-          {!hasLocation ? (
-            <p className="text-[#c4b49a]">Lieu non précisé</p>
-          ) : null}
+      {linkedPlace ? (
+        <div className="mt-2">
+          <PlaceBurialCard
+            place={linkedPlace.place}
+            peopleCount={linkedPlace.peopleCount}
+            onOpen={linkedPlace.onOpen}
+          />
         </div>
-      </div>
+      ) : null}
+      {showTextLocation ? (
+        <div className="mt-1.5 flex items-start gap-1.5">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a8957a]" aria-hidden />
+          <div className="min-w-0 space-y-0.5 text-sm leading-snug text-[#5c5244]">
+            {place ? <p>{place}</p> : null}
+            {address ? (
+              <p className={`whitespace-pre-line ${place ? "text-xs text-[#8b7d6b]" : ""}`}>
+                {address}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+      {!linkedPlace && !hasLocation ? (
+        <div className="mt-1.5 flex items-start gap-1.5">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#a8957a]" aria-hidden />
+          <p className="text-sm text-[#c4b49a]">Lieu non précisé</p>
+        </div>
+      ) : null}
       {note ? (
         <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-[#6b5f4f]">
           {note}

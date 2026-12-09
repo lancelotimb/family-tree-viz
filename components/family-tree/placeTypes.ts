@@ -23,8 +23,9 @@ export type Place = {
   /** Optional photo URL (Blob media, not a GEDCOM OBJE). */
   photoUrl?: string;
   /**
-   * Source of truth for who is buried here (person ids).
-   * Profiles discover tombs by scanning this list — GEDCOM BURI stays independent text.
+   * People listed on this place (editor / fallback).
+   * Prefer GEDCOM `BURI._PLC` → placeId on each person as the burial link;
+   * the profile UI and tomb panel resolve occupants from that pointer first.
    */
   buriedPersonIds: string[];
 };

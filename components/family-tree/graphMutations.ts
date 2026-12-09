@@ -131,12 +131,13 @@ function buildResidence(data: ResidenceFormData): Residence | null {
   };
 }
 
-/** Preserve act media + SOUR/WWW citation across form rebuilds of a life event. */
+/** Preserve act media + SOUR/WWW citation + shared place across form rebuilds. */
 function copyLifeEventExtras(target: LifeEvent, source: LifeEvent | null | undefined): void {
   if (!source) return;
   if (source.actMediaId) target.actMediaId = source.actMediaId;
   if (source.source?.trim()) target.source = source.source;
   if (source.www?.trim()) target.www = source.www;
+  if (source.placeId?.trim()) target.placeId = source.placeId.trim();
 }
 
 function applyCitation(
@@ -319,12 +320,23 @@ export function updatePersonInGraph(
       copyLifeEventExtras(updated.death, existing.death);
     }
   }
-  // Burial source/www come from the person form; only preserve linked act media.
-  if (existing.burial?.actMediaId) {
+  // Burial source/www come from the person form; preserve linked act media + tomb.
+  if (existing.burial?.actMediaId || existing.burial?.placeId) {
     if (updated.burial) {
-      updated.burial.actMediaId = existing.burial.actMediaId;
+      if (existing.burial.actMediaId) {
+        updated.burial.actMediaId = existing.burial.actMediaId;
+      }
+      if (existing.burial.placeId?.trim()) {
+        updated.burial.placeId = existing.burial.placeId.trim();
+      }
     } else {
-      updated.burial = { year: null, actMediaId: existing.burial.actMediaId };
+      updated.burial = { year: null };
+      if (existing.burial.actMediaId) {
+        updated.burial.actMediaId = existing.burial.actMediaId;
+      }
+      if (existing.burial.placeId?.trim()) {
+        updated.burial.placeId = existing.burial.placeId.trim();
+      }
     }
   }
 

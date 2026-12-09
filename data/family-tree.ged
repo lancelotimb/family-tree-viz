@@ -1141,6 +1141,7 @@
 2 DATE 26/12/1889
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 28, Saint-Pierre, registre des inhumations 01/1889-01/1890, décembre 1889, vue 255 (page de gauche), cercueil n° 9019.
 3 WWW https://archives.marseille.fr/ark:/82766/3598111.3598248/daogrp/0/255
 2 NOTE « Girard, Charles », rue Belsunce 32 ; cercueil en chêne de 1,85 m.
@@ -1209,6 +1210,7 @@
 2 DATE 27/07/1881
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 20, Saint-Pierre, registre des inhumations 01/1881-01/1882, juillet 1881, vue 126 (page de droite, milieu), 27 juillet, cercueil n° 4398.
 3 WWW https://archives.marseille.fr/ark:/82766/3598103.3598240/daogrp/0/126
 2 NOTE « Girard Charles », rue Belsunce 32 ; cercueil en chêne ; observation « Midi C. 11, 2e R. n° 11 ». Même tombeau que sa sœur Victorine (1864) et ses parents.
@@ -1296,6 +1298,7 @@
 2 DATE 11/03/1942
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 129, Saint-Pierre, registre des inhumations 01/1942-06/1942, vue 82 (page de droite), cercueil n° 3485.
 3 WWW https://archives.marseille.fr/ark:/82766/3598212.3598349/daogrp/0/82
 2 NOTE « Oddo Eudoxie », rue Barthélemy 31 ; « 83 ans » (en réalité 82) ; observation « C 11 Midi 2 Rg n° 11 » : inhumée dans le tombeau familial Girard, où repose son mari Victor (1920).
@@ -1386,6 +1389,7 @@
 2 DATE 25/04/1927
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, Numéro 36
+2 _PLC @P3@
 2 SOUR AM Marseille, 2049 W 99, Saint-Pierre, registre des inhumations 01/1927-06/1927, folio 176, vue 90 (page de gauche), cercueil n° 4185.
 3 WWW https://archives.marseille.fr/ark:/82766/3598182.3598319/daogrp/0/90
 2 NOTE « Blanchard Georges », boulevard Périer 26 ; 59 ans ; cercueil en chêne ; observation « Midi c. H [11] – n° 36 » : même emplacement que son épouse Marguerite Girard, inhumée en 1926 (Midi c. 11, n° 36), ce qui confirme la sépulture Blanchard. Inhumé le surlendemain de son décès (lundi 25 avril 1927).
@@ -1552,6 +1556,7 @@
 2 DATE 06/11/1895
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 36, Saint-Pierre, registre des inhumations 07/1895-12/1895, folio 183, vue 93, cercueil n° 8498.
 3 WWW https://archives.marseille.fr/ark:/82766/3598119.3598256/daogrp/0/93
 2 NOTE « Guion Marie, Vve Girard », rue Belsunce 32 ; cercueil en chêne. Table : 2052 W 2, vue 52 (tombeaux, folio 183).
@@ -1771,6 +1776,7 @@
 2 DATE 18/09/1890
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Sud carré 14, ouest 3e rangée, n° 10 (lecture à vérifier ; même emplacement que son mari Amédée Mathieu)
+2 _PLC @P4@
 2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, septembre 1890, vue 214 (page de droite, haut), 18 septembre, cercueil n° 8083.
 3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/214
 2 NOTE « Girard Marie, Vve Amédée Mathieu », rue de la Madeleine 40 ; cercueil en chêne ; observation « Sud C. 14 – ouest 3 R. – N° 10 », identique à celle de son mari (décembre 1889). Elle n'est pas inhumée dans le tombeau Girard (Midi carré 11).
@@ -1838,6 +1844,7 @@
 2 DATE 23/01/1920
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 85, Saint-Pierre, registre des inhumations 01/1920-06/1920, folio 51, vue 27 (page de gauche), cercueil n° 1125.
 3 WWW https://archives.marseille.fr/ark:/82766/3598168.3598305/daogrp/0/27
 2 NOTE « Girard Victor », rue Barthélemy 31 ; 66 ans ; cercueil en chêne ; observation « Midi c. 11 – 2 R. – 11 » : tombeau familial Girard. Table : 2052 W 50, vue 39 (tombeaux, folio 51).
@@ -1911,6 +1918,7 @@
 2 DATE 15/06/1864
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 3, Saint-Pierre, registre des inhumations 12/1863-12/1864, juin 1864, vue 42 (page de droite), 15 juin.
 3 WWW https://archives.marseille.fr/ark:/82766/3598086.3598223/daogrp/0/42
 2 NOTE « Girard Victorine », cours Belsunce 32 ; cercueil 1,00 m ; observation « Midi carré 11, 2e R. 11 ».
@@ -1946,6 +1954,7 @@
 2 DATE 08/02/1926
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Midi Carré 11, Numéro 36 (lecture du carré à vérifier)
+2 _PLC @P3@
 2 SOUR AM Marseille, 2049 W 97, Saint-Pierre, registre des inhumations 01/1926-06/1926, folio 59, vue 31 (page de droite), cercueil n° 1392.
 3 WWW https://archives.marseille.fr/ark:/82766/3598180.3598317/daogrp/0/31
 2 NOTE « Girard Victorine, ép. Blanchard », 26 boulevard Perrier ; 56 ans ; cercueil en chêne ; observation « Midi c. 11 – n° 36 » : pas dans le tombeau Girard (Midi c. 11, 2e R. n° 11), sans doute une sépulture Blanchard. Inhumée le lendemain de son décès. Table : 2052 W 62, vue 33 (tombeaux, folio 59).
@@ -2046,7 +2055,6 @@
 2 DATE 05/10/1996
 2 PLAC Lyon
 2 SOUR Acte n° 534 (d'après l'arbre Geneanet de Marie-Christine Imberton).
-1 OCCU Employée de banque
 1 RESI
 2 DATE FROM 1898 TO 1907
 2 PLAC La Grand-Combe
@@ -2065,6 +2073,7 @@
 2 ADDR 9 Cours de la Liberté
 3 CITY Lyon
 3 CTRY France
+1 OCCU Employée de banque
 1 NOTE Les DARODES et les IMBERTON se sont connus à La Grand Combe entre 1898 et 1907, et il faut croire qu'ils ont entretenu cette relation puisque Berthe DARODES et Paul IMBERTON se marient à Lyon le 05/11/1923.
 2 CONT 
 2 CONT Berthe et Paul partent s'installer à Salon de Provence où Paul vient d'acheter avec son père et Raymond RODDE (un parent de sa belle-mère) un négoce d'huiles et de savons.
@@ -2303,6 +2312,7 @@
 1 BURI
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
+2 _PLC @P2@
 2 NOTE Caveau sans plaque commémorative, où sont inhumés (au moins) Hippolyte, Antoinette et leur fils Paul.
 1 RESI
 2 DATE 1900
@@ -2340,7 +2350,6 @@
 2 DATE 23/08/2020
 2 PLAC Caluire-et-Cuire
 2 SOUR Acte de décès de Caluire-et-Cuire, n° 404 (2020) (d'après l'arbre Geneanet de Marie-Christine Imberton).
-1 OCCU Ingénieur (École centrale de Lyon)
 1 RESI
 2 DATE FROM 1924 TO 1932
 2 PLAC Salon-de-Provence
@@ -2350,6 +2359,7 @@
 2 ADDR 9 Cours de la Liberté
 3 CITY Lyon
 3 CTRY France
+1 OCCU Ingénieur (École centrale de Lyon)
 1 _AVATAR /api/media/serve/media/avatars/I_Jean/ed1ec200-f0ba-4f9f-84a6-6b5ec4c10967.webp
 1 OBJE @M_pdf_006aa657990734_40@
 1 OBJE @M_pdf_19ed509412e4dc_43@
@@ -2703,6 +2713,7 @@
 1 BURI
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
+2 _PLC @P2@
 2 NOTE Caveau sans plaque commémorative, où sont inhumés (au moins) Hippolyte, Antoinette et leur fils Paul.
 1 RESI
 2 DATE FROM 1895 TO 1907
@@ -2754,6 +2765,7 @@
 1 BURI
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
+2 _PLC @P2@
 2 NOTE Caveau sans plaque commémorative, où sont inhumés (au moins) Hippolyte, Antoinette et leur fils Paul.
 1 RESI
 2 DATE 1865
@@ -3497,6 +3509,7 @@
 2 DATE 27/12/1889
 2 PLAC Cimetière Saint-Pierre, Marseille
 2 ADDR Sud carré 14, ouest, 3e rangée, n° 10
+2 _PLC @P4@
 2 SOUR AM Marseille, 2049 W 28, Saint-Pierre, registre des inhumations 01/1889-01/1890, décembre 1889, vue 256 (page de gauche), cercueil n° 8999
 3 WWW https://archives.marseille.fr/ark:/82766/3598111.3598248/daogrp/0/256
 2 NOTE Même emplacement que sa femme. Ce n'est pas le tombeau Girard (Midi carré 11), où son beau-père Charles Girard est inhumé la veille.

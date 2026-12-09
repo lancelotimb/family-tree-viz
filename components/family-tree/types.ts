@@ -11,6 +11,11 @@ export type LifeEvent = {
   place?: string;
   /** Precise location lines (GEDCOM `ADDR` under the event — e.g. plot / grave). */
   address?: string;
+  /**
+   * Shared place id (custom GEDCOM `_PLC` under the event), e.g. a family tomb.
+   * Places themselves live in `places.json`, not as GEDCOM `_LOC` records.
+   */
+  placeId?: string;
   /** Free-form note under the event (GEDCOM `NOTE`). */
   note?: string;
   /** Linked image (`OBJE` under the event): civil-registry act, or burial photo. */

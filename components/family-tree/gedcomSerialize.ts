@@ -58,15 +58,19 @@ function writeLifeEvent(lines: string[], level: number, tag: string, event: Life
     event.date?.trim() || (event.year !== null ? String(event.year) : "");
   const hasPlace = Boolean(event.place?.trim());
   const address = event.address?.trim() ?? "";
+  const placeId = event.placeId?.trim() ?? "";
   const note = event.note?.trim() ?? "";
   const actMediaId = event.actMediaId?.trim();
   const hasSource = Boolean(event.source?.trim() || event.www?.trim());
-  if (!dateValue && !hasPlace && !address && !note && !actMediaId && !hasSource) return;
+  if (!dateValue && !hasPlace && !address && !placeId && !note && !actMediaId && !hasSource) {
+    return;
+  }
 
   lines.push(`${level} ${tag}`);
   if (dateValue) lines.push(`${level + 1} DATE ${dateValue}`);
   if (hasPlace) lines.push(`${level + 1} PLAC ${event.place!.trim()}`);
   if (address) writeMultilineText(lines, level + 1, "ADDR", address);
+  if (placeId) lines.push(`${level + 1} _PLC ${pointer(placeId)}`);
   writeEventSource(lines, level + 1, event.source, event.www);
   if (note) writeMultilineText(lines, level + 1, "NOTE", note);
   if (actMediaId) lines.push(`${level + 1} OBJE ${pointer(actMediaId)}`);

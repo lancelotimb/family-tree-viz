@@ -1,3 +1,5 @@
+import { getIndividual, getFullGraph } from "./familyGraph";
+import type { Individual } from "./types";
 import type { Place, PlaceFormData, PlacesDocument } from "./placeTypes";
 
 let places: Record<string, Place> = {};
@@ -30,9 +32,45 @@ export function getAllPlaces(): Place[] {
   return Object.values(places).sort((a, b) => a.name.localeCompare(b.name, "fr"));
 }
 
-/** Places that list this person among the buried. */
+/**
+ * Place linked from this person's burial (`BURI._PLC`), with fallback to the
+ * place-side buriedPersonIds list.
+ */
+export function getPlaceForPersonBurial(personId: string): Place | null {
+  const person = getIndividual(personId);
+  const linkedId = person?.burial?.placeId?.trim();
+  if (linkedId && places[linkedId]) return places[linkedId];
+  return getAllPlaces().find((place) => place.buriedPersonIds.includes(personId)) ?? null;
+}
+
+/** @deprecated Prefer {@link getPlaceForPersonBurial} — kept for callers expecting an array. */
 export function getPlacesForPerson(personId: string): Place[] {
-  return getAllPlaces().filter((place) => place.buriedPersonIds.includes(personId));
+  const place = getPlaceForPersonBurial(personId);
+  return place ? [place] : [];
+}
+
+/** People whose burial points at this place (GEDCOM `_PLC`), else buriedPersonIds. */
+export function getPeopleBuriedAtPlace(placeId: string): Individual[] {
+  const fromBurials = Object.values(getFullGraph().individuals).filter(
+    (person) => person.burial?.placeId?.trim() === placeId,
+  );
+  if (fromBurials.length > 0) {
+    return fromBurials.sort((a, b) => {
+      const yearA = a.death?.year ?? a.birth.year ?? 9999;
+      const yearB = b.death?.year ?? b.birth.year ?? 9999;
+      return yearA - yearB;
+    });
+  }
+  const place = places[placeId];
+  if (!place) return [];
+  return place.buriedPersonIds
+    .map((id) => getIndividual(id))
+    .filter((person): person is Individual => person !== null)
+    .sort((a, b) => {
+      const yearA = a.death?.year ?? a.birth.year ?? 9999;
+      const yearB = b.death?.year ?? b.birth.year ?? 9999;
+      return yearA - yearB;
+    });
 }
 
 export function replacePlaces(document: PlacesDocument): void {
