@@ -1670,7 +1670,7 @@
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1884, 1889, 1890)
+1 OCCU Sans profession (1884, 1886, 1889, 1890)
 1 NOTE Dite aussi « Victorine » (table de 1884, registre matricule de son fils). Épouse le 03/06/1884 Amédée Marius Mathieu, entrepreneur ; veuve le 25/12/1889 avec ses enfants (« Mme veuve Amédée Mathieu, née Girard, et ses enfants »), le même jour que la mort de son père.
 2 CONT Morte le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. D'où son absence des avis de 1895 pour sa mère, et la présence de ses seuls enfants, Marie et Ferdinand Mathieu, dans l'avis de décès de leur tante Elise en 1898.
 2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu.
@@ -3332,7 +3332,7 @@
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
-1 OCCU Entrepreneur, Peintre (1889)
+1 OCCU Entrepreneur (1884, 1886), Peintre (1889)
 1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
 2 CONT 
 2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre, très probablement son lieu de décès (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, l'établissement n'étant pas nommé. L'acte de décès le dit peintre, comme son père en 1856 (« artiste peintre »), alors que son acte de mariage de 1884 le dit entrepreneur. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
@@ -3358,6 +3358,9 @@
 1 BIRT
 2 DATE 18/01/1886
 2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1731, naissances 1886, registre 1, vue 72 (page de droite), acte n° 398 (déclaré le 21/01/1886).
+3 WWW https://archives.marseille.fr/ark:/82766/504668.3165383/daogrp/0/72
+2 NOTE Né le 18/01/1886 à 21 h (acte lu : « cours Lieutaud », lecture à vérifier), fils d'Amédée Marius Mathieu, entrepreneur, et de Marie Victoire Angélique Girard, sans profession, mariés. Mention marginale de mariage : voir biographie.
 1 RESI
 2 DATE 1890
 2 PLAC Marseille
@@ -3370,8 +3373,14 @@
 2 ADDR 44 Rue Reynard
 3 CITY Marseille
 1 OCCU Chef d'orchestre
-1 NOTE Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie).
+1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte inscrit le 27/03/1913 ; mention datée du 28/03/1913).
+2 CONT 
+2 CONT Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie).
 2 CONT En 1898, « M. Ferdinand Mathieu » figure dans l'avis de décès de sa tante Elise Imberton née Girard.
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Acte de naissance (vue 72, n° 398) : adresse des parents au moment de la naissance (lieu de naissance lu « cours Lieutaud », à vérifier sur l'image HD), âge de la mère et déclarants à relire. Mariage avec Jeanne Albertine Chareyre (orthographe à confirmer) vers le 27/03/1913 à Marseille : acte à retrouver (AM Marseille, mariages 1913) puis créer le conjoint et l'union. Décès à retrouver (retrait à La Goulette, Tunisie, après 1919).
 1 _OSRC AD13, 1 R 1247, registre matricule, classe 1906, subdivision de Marseille, matricule n° 1367
 2 WWW https://www.archives13.fr/ark:/40700/vtae930b25a092591a2/daogrp/0/layout:table
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
