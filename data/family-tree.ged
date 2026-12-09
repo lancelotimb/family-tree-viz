@@ -1212,19 +1212,32 @@
 1 BIRT
 2 DATE 31/03/1859
 2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1016, naissances 1859, registre 3, vue 4 (page de gauche), acte n° 3 (déclaré le 01/04/1859).
+3 WWW https://archives.marseille.fr/ark:/82766/503950.3164641/daogrp/0/4
+2 NOTE Acte indexé dans la table décennale 1853-1862 (AM Marseille, 3 E 64, lettre O, vue 283 : « 1er avril 1859, registre 3 »). Filiation lue sur l'acte : fille de Jean François Noël Oddo et de Thérèse Euphrosine Perron.
+1 DEAT
+2 DATE 09/03/1942
+2 PLAC Marseille
+2 ADDR 31 Rue Barthélemy
+2 SOUR AM Marseille, décès 1942, acte n° 987 (décédée à 22 h ; déclaré le 10/03/1942).
+3 WWW https://archives.marseille.fr/ark:/82766/2805539
 1 RESI
-2 DATE FROM 1899 TO 1920
+2 DATE FROM 1899 TO 1942
 2 PLAC Marseille
 2 ADDR 31 Rue Barthélemy
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OCCU Sans profession
-1 NOTE Épouse de Victor Girard (mariage à Marseille, acte n° 343 de 1899). Nom Oddo confirmé par l'acte de mariage, qui la dit fille de Jean François Noël Oddo, et par l'acte de décès de son mari (n° 433 de 1920). Veuve en 1920 ; « Mme veuve Victor Girard » signe encore les avis de 1926 et de 1931 (décès de Marguerite Blanchard et du chanoine Albert Girard).
+1 OCCU Sans profession (1942)
+1 NOTE Épouse de Victor Girard (mariage à Marseille, acte n° 343 de 1899). Nom Oddo confirmé par l'acte de mariage, qui la dit fille de Jean François Noël Oddo, et par l'acte de décès de son mari (n° 433 de 1920). Veuve en 1920 ; « Mme veuve Victor Girard » signe encore les avis de 1926 et de 1931 (décès de Marguerite Blanchard et du chanoine Albert Girard). Décédée à Marseille le 09/03/1942 à 22 h en son domicile, 31 rue Barthélemy (acte n° 987 de 1942), à 82 ans ; l'acte la dit sans profession, née à Marseille, fille de Jean François Noël Oddo et de Thérèse Euphrosine Perron, veuve de Victor Girard.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Nom de la mère (Thérèse Euphrosine Perron d'après un arbre Geneanet) non relu avec certitude sur l'acte de mariage.
+2 CONT Nom de la mère, Thérèse Euphrosine Perron : confirmé par l'acte de naissance (1859) et l'acte de décès (1942) ; reste à la rattacher dans l'arbre avec Jean François Noël Oddo (aucune fiche pour l'instant).
+2 CONT 
+2 CONT Date de naissance : l'acte de décès donne « née à Marseille le 30 mars 1859 », alors que l'acte de naissance (déclaré le 01/04/1859) semble dire « hier » (soit le 31/03) : lecture de l'acte de naissance à confirmer, date 31/03/1859 conservée pour l'instant.
+2 CONT 
+2 CONT Acte de naissance (vue 4, acte n° 3) : professions, âges et domicile des parents ainsi que la mention marginale (mariage 1899 ?) à relire sur l'image HD.
 1 FAMS @F_Girard_Oddo@
 0 @G_FHermitte@ INDI
 1 NAME Françoise /HERMITTE/
