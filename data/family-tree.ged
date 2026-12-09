@@ -2339,9 +2339,11 @@
 1 BIRT
 2 DATE 03/09/1829
 2 PLAC St Marcel d'Ard.
+2 SOUR AD07, Saint-Marcel-d'Ardèche, 4 E 2649, vue 25/41 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 1 DEAT
 2 DATE 18/08/1885
 2 PLAC Pont St Esprit
+2 SOUR AD30, Pont-Saint-Esprit, 5 E 4306, vue 109/403 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 1 RESI
 2 DATE FROM 1865 TO 1885
 2 PLAC Pont-Saint-Esprit
@@ -2415,6 +2417,7 @@
 1 DEAT
 2 DATE 12/03/1945
 2 PLAC Salon de Provence
+2 SOUR Acte n° 104, en possession de Marie-Christine.
 1 BURI
 2 PLAC Cimetière de Pont-Saint-Esprit
 2 ADDR Caveau Imberton
@@ -2584,6 +2587,7 @@
 1 DEAT
 2 DATE 01/09/1905
 2 PLAC Pont St Esprit
+2 SOUR Acte n° 19, en possession de Marie-Christine.
 1 RESI
 2 DATE FROM 1865 TO 1905
 2 PLAC Pont-Saint-Esprit
@@ -2608,6 +2612,7 @@
 1 SEX F
 1 BIRT
 2 DATE 25/05/1855
+2 SOUR Acte n° 39, en possession de Marie-Christine.
 1 NOTE Toujours vivante le 10/03/1898 : « Mme veuve Pauline Argout, née Imberton, et ses enfants (de Pont-Saint-Esprit, Gard) » figurent parmi la famille qui fait part du décès de sa belle-sœur Elise Girard. Elle est donc décédée après mars 1898 et habitait alors Pont-Saint-Esprit.
 2 CONT Source : Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 1 FAMS @F_Argout_1@
@@ -2620,8 +2625,10 @@
 1 SEX M
 1 BIRT
 2 DATE 20/03/1789
+2 SOUR AD30, Pont-Saint-Esprit, E 37249, vue 204/334 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 1 DEAT
 2 DATE 08/05/1872
+2 SOUR AD30, Pont-Saint-Esprit, 5 E 4302, vue 414/441 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 2 OBJE @M_act_5@
 1 RESI
 2 DATE 1853
@@ -2688,6 +2695,7 @@
 1 SEX M
 1 BIRT
 2 DATE 29/07/1858
+2 SOUR Acte n° 46, en possession de Marie-Christine.
 1 FAMC @F_Imb_3@
 0 @I_Sara@ INDI
 1 NAME Sara /IMBERTON/
