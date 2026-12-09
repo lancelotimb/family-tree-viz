@@ -1339,11 +1339,12 @@
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
 2 CONT Parents à rattacher dans l'arbre (aucune fiche pour l'instant) : Jules Auguste Blanchard, avocat, né vers 1831 (37 ans en avril 1868), mort avant 1896 ; Marie Joséphine Monique Bruno, née vers 1839 (29 ans en 1868), encore vivante en 1896 (15 boulevard Baille). Leur acte de mariage reste à retrouver, ainsi que l'acte de décès de Jules Auguste.
-2 CONT Table des tombeaux Saint-Pierre (série 2052 W) à consulter pour identifier d'autres personnes inhumées dans la sépulture Blanchard (Midi, carré 11, n° 36), peut-être sa mère ou sa fille. La fille connue en 1898 reste à identifier (naissance entre 06/1896 et 03/1898 ; table décennale des naissances 1893-1902, AM Marseille 3 E 105, lettres A à E, non encore dépouillée).
+2 CONT Table des tombeaux Saint-Pierre (série 2052 W) à consulter pour identifier d'autres personnes inhumées dans la sépulture Blanchard (Midi, carré 11, n° 36), peut-être sa mère ou sa fille. La fille connue en 1898 reste à identifier (naissance probablement entre 1897 et début 03/1898). Table décennale des naissances 1893-1902 (AM Marseille, 3 E 105, lettres A à E, classée par année puis par lettre) : section 1897 lue (vue 293, page de gauche, « Blanchard ») : un seul Blanchard, « Marie Eveline », père prénommé Jean, donc pas la fille de Georges ; sections 1896 et 1898 non dépouillées. Piste complémentaire : base nominative des mariages à Marseille après 1903 (44 mariages Blanchard 1915-1935), à rapprocher du prénom une fois connu.
 1 _OSRC Avis de messe d'anniversaire de Mme veuve Charles Girard, Le Petit Marseillais, 03/11/1896, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
+2 OBJE @M_act_57@
 1 FAMS @F_Blanchard_1@
 0 @G_Isa@ INDI
 1 NAME Isabelle /GAYDON/
@@ -3375,11 +3376,11 @@
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
 2 CONT Acte de naissance non trouvé.
-1 OBJE @M_pdf_006aa657990734_40@
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
+1 OBJE @M_pdf_006aa657990734_40@
 1 FAMC @F_Mathieu_1@
 0 @O_Armelle@ INDI
 1 NAME Armelle /ORY-LAVOLLÉE/
@@ -4559,6 +4560,11 @@
 1 FILE /api/media/serve/media/acts/M_act_56/49cbf881-81dc-4845-bc7e-578fd44148fd.png
 2 FORM png
 1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_57@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_57/48a82f2f-dbe6-4c12-9f2d-0cf97dd395ab.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
 1 _MEDIA_KIND ACTE
 0 @M_act_6@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_6/329e6631-ddaf-4cff-81fe-fc6503cfd252.jpg
