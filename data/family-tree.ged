@@ -3554,14 +3554,14 @@
 2 ADDR 44 Rue Reynard
 3 CITY Marseille
 1 OCCU Chef d'orchestre
-1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte inscrit le 27/03/1913 ; mention datée du 28/03/1913).
+1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte du 27/03 ou du 27/05/1913 selon les sources : mention marginale / table décennale).
 2 CONT 
 2 CONT Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie).
 2 CONT En 1898, « M. Ferdinand Mathieu » figure dans l'avis de décès de sa tante Elise Imberton née Girard.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (vue 72, n° 398) : âge de la mère et déclarants à relire (domicile des parents : 55 cours Lieutaud). Mariage avec Jeanne Albertine Chareyre (orthographe à confirmer) vers le 27/03/1913 à Marseille : acte à retrouver (AM Marseille, mariages 1913) puis créer le conjoint et l'union. Décès à retrouver (retrait à La Goulette, Tunisie, après 1919).
+2 CONT Acte de naissance (vue 72, n° 398) : âge de la mère et déclarants à relire (domicile des parents : 55 cours Lieutaud). Mariage avec Jeanne Albertine Chareyre (orthographe à confirmer) en 1913 à Marseille (27 mars selon la mention marginale, 27 mai selon la table décennale 3 E 133) : acte n° à retrouver dans 1 E 2684 (registre 3, non numérisé en ligne ; demander à la salle de lecture ou aux AD) pour la date exacte, les parents des époux et leurs professions. Décès à retrouver (retrait à La Goulette, Tunisie, après 1919).
 1 _OSRC AD13, 1 R 1247, registre matricule, classe 1906, subdivision de Marseille, matricule n° 1367
 2 WWW https://www.archives13.fr/ark:/40700/vtae930b25a092591a2/daogrp/0/layout:table
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
@@ -3573,11 +3573,11 @@
 2 GIVN Jeanne Albertine
 2 SURN CHAREYRE
 1 SEX F
-1 NOTE Épouse de Ferdinand Antoine Mathieu : mariage à Marseille, acte inscrit le 27/03/1913 (mention marginale de l'acte de naissance de Ferdinand, datée du 28/03/1913).
+1 NOTE Épouse de Ferdinand Antoine Mathieu : mariage à Marseille en 1913 (27 mars d'après la mention marginale de l'acte de naissance de Ferdinand, 27 mai d'après la table décennale des mariages 1913-1922).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Orthographe du nom à confirmer (« Chareyre » lu, « Chazeyre » possible). Acte de mariage de 1913 (AM Marseille) à retrouver pour la date exacte, sa naissance, ses parents, sa profession et son domicile.
+2 CONT Orthographe du nom à confirmer (« Chareyre » lu dans la mention marginale, « Chazeyre » dans la table décennale). Acte de mariage de 1913 (AM Marseille) à retrouver pour la date exacte, sa naissance, ses parents, sa profession et son domicile.
 1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
@@ -4378,9 +4378,11 @@
 1 HUSB @MT_Ferdinand@
 1 WIFE @MT_Jeanne_Chareyre@
 1 MARR
-2 DATE 27/03/1913
+2 DATE 1913
 2 PLAC Marseille
-2 NOTE Date d'inscription de l'acte, d'après la mention marginale de l'acte de naissance de Ferdinand (AM Marseille, 1 E 1731, vue 72, n° 398). Acte de mariage non encore consulté.
+2 SOUR AM Marseille, 3 E 133, table décennale 1913-1922, mariages lettres H-Z, image 90 (page de gauche), Mathieu Ferdinand Antoine / Chazeyre Jeanne Albertine, « 27 Mai », registre 3.
+3 WWW https://archives.marseille.fr/ark:/82766/2372413.3373635/daogrp/0/90
+2 NOTE Jour et mois à confirmer : la table décennale donne le 27 mai 1913 (registre 3 des mariages 1913, 1 E 2684, du 27 janvier au 12 juin), alors que la mention marginale de l'acte de naissance de Ferdinand (AM Marseille, 1 E 1731, vue 72, n° 398) lit « vingt-sept mars » 1913 (mention datée du 28 mars 1913). Registre de mariages 1913 non consultable en ligne (non numérisé).
 0 @F_MC_Pierre@ FAM
 1 HUSB @L_Pierre@
 1 WIFE @I_MC@
