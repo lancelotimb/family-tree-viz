@@ -928,6 +928,71 @@
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
 1 FAMC @F_Girard_1@
+0 @G_CharlotteBlanchard@ INDI
+1 NAME Charlotte Marie Victorine /BLANCHARD/
+2 GIVN Charlotte Marie Victorine
+2 _RUFNAME Charlotte
+2 SURN BLANCHARD
+1 SEX F
+1 BIRT
+2 DATE 03/12/1897
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+2 SOUR AM Marseille, 1 E 2103, naissances 1897, registre 9, vue 135 (page de gauche), acte n° 789 (née à 16 h ; déclarée le 04/12/1897).
+3 WWW https://archives.marseille.fr/ark:/82766/505040.3165766/daogrp/0/135
+2 NOTE Trouvée dans la table décennale 3 E 105, vue 190 (section 1897) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/190
+1 DEAT
+2 DATE 19/02/1982
+2 PLAC Aubagne
+2 SOUR Mention marginale de l'acte de naissance n° 789 (AM Marseille, 1897) : décédée à Aubagne (Bouches-du-Rhône) le 19/02/1982, mention inscrite le 05/03/1982.
+1 RESI
+2 DATE 1897
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+1 NOTE Fille aînée de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés depuis 1896. « Mlle Charlotte Blanchard » en février 1926, citée avant ses frères dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Son premier témoin de naissance est son oncle maternel Victor Girard.
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Aucune mention marginale de mariage sur l'acte de naissance, seulement le décès (Aubagne, 1982). Acte de décès à rechercher (Aubagne, 1982, sans doute non en ligne ; mairie ou AD13). Reste à voir si elle a exercé une profession et où elle a vécu après 1927.
+1 FAMC @F_Blanchard_1@
+0 @G_JeanBlanchard@ INDI
+1 NAME Jean Louis Auguste Eudoxe /BLANCHARD/
+2 GIVN Jean Louis Auguste Eudoxe
+2 _RUFNAME Jean
+2 SURN BLANCHARD
+1 SEX M
+1 BIRT
+2 DATE 08/03/1900
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+2 SOUR AM Marseille, 1 E 2198, naissances 1900, registre 3, vue 89 (page de droite), acte n° 488 (né à 21 h ; déclaré le 09/03/1900).
+3 WWW https://archives.marseille.fr/ark:/82766/505135.3165864/daogrp/0/89
+2 NOTE Trouvé dans la table décennale 3 E 105, vue 252 (section 1900) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/252
+1 RESI
+2 DATE 1900
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard. Cité « MM. Jean et Albert Blanchard » dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (mention marginale de son acte de naissance, inscrite le 14/12/1928).
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Nom de l'épouse lu « Leccia » sur la mention marginale : à confirmer avec l'acte de mariage de 1928 (Marseille, non indexé). Décès non recherché.
+1 FAMS @F_Blanchard_Leccia@
+0 @G_FelicieLeccia@ INDI
+1 NAME Félicie Thérèse /LECCIA/
+2 GIVN Félicie Thérèse
+2 SURN LECCIA
+1 SEX F
+1 NOTE Épouse de Jean Louis Auguste Eudoxe Blanchard (mariage le 12/12/1928 à Marseille). Nom et prénoms lus sur la mention marginale de l'acte de naissance de son mari (AM Marseille, 1900, acte n° 488) ; ni naissance ni parents recherchés.
+1 FAMS @F_Blanchard_Leccia@
 0 @G_AlbertBlanchard@ INDI
 1 NAME Albert Marie Joseph Hilarion /BLANCHARD/
 2 GIVN Albert Marie Joseph Hilarion
@@ -1346,22 +1411,28 @@
 3 CITY Marseille
 3 CTRY France
 1 RESI
+2 DATE FROM 1897 TO 1900
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+1 RESI
 2 DATE FROM 1904 TO 1927
 2 PLAC Marseille
 2 ADDR 26 Boulevard Perrier
 3 CITY Marseille
 3 CTRY France
-1 OCCU Avocat (1896), huissier (1898, 1904, 1927)
+1 OCCU Avocat (1896), huissier (1897, 1898, 1900, 1904, 1927)
 1 NOTE Fils de feu Jules Auguste Blanchard, avocat, et de Marie Joséphine Monique Bruno (acte de mariage de 1896).
-2 CONT Mari de Marguerite Girard, dit « M. Georges Blanchard » en 1896 et « M. Blanchard, huissier » en 1898 dans les avis de la famille Girard. Une fille connue en 1898, prénom inconnu.
-2 CONT Né le 24/04/1868 à Marseille, 40 place Saint-Michel, où ses parents demeuraient (acte n° 1075) ; son père, avocat, avait alors 37 ans, et deux avocats servent de témoins à la déclaration. Avocat lors de son mariage en 1896 puis huissier (1898), il le reste jusqu'à sa mort : veuf depuis le 07/02/1926, il décède le 23/04/1927 à 18 h à son domicile du 26 boulevard Perrier, à Marseille, où son épouse était déjà décédée en 1926 (acte n° 1009 de 1927). Il est inhumé le 25/04/1927 au cimetière Saint-Pierre, dans la même sépulture (Midi, carré 11, n° 36) que sa femme.
-2 CONT Père d'Albert, né le 17/04/1904 à leur domicile du 26 boulevard Perrier (acte n° 609). Les remerciements du 18/02/1926 après le décès de son épouse, signés en tête « M. Georges Blanchard, huissier ; Mlle Charlotte Blanchard ; MM. Jean et Albert Blanchard », laissent penser qu'il avait aussi une fille Charlotte et un fils Jean (filiation à confirmer).
+2 CONT Mari de Marguerite Girard, dit « M. Georges Blanchard » en 1896 et « M. Blanchard, huissier » en 1898 dans les avis de la famille Girard.
+2 CONT Né le 24/04/1868 à Marseille, 40 place Saint-Michel, où ses parents demeuraient (acte n° 1075) ; son père, avocat, avait alors 37 ans, et deux avocats servent de témoins à la déclaration. Avocat lors de son mariage en 1896, puis huissier dès 1897, il le reste jusqu'à sa mort : veuf depuis le 07/02/1926, il décède le 23/04/1927 à 18 h à son domicile du 26 boulevard Perrier, à Marseille, où son épouse était déjà décédée en 1926 (acte n° 1009 de 1927). Il est inhumé le 25/04/1927 au cimetière Saint-Pierre, dans la même sépulture (Midi, carré 11, n° 36) que sa femme.
+2 CONT Père de trois enfants nés au 20 rue Farges puis au 26 boulevard Perrier : Charlotte Marie Victorine (née le 03/12/1897, acte n° 789), Jean Louis Auguste Eudoxe (né le 08/03/1900, acte n° 488) et Albert Marie Joseph Hilarion (né le 17/04/1904, acte n° 609). Ils figurent tous trois dans les remerciements du 18/02/1926 après le décès de leur mère, aux côtés de « M. Georges Blanchard, huissier ».
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
 2 CONT Parents à rattacher dans l'arbre (aucune fiche pour l'instant) : Jules Auguste Blanchard, avocat, né vers 1831 (37 ans en avril 1868), mort avant 1896 ; Marie Joséphine Monique Bruno, née à Marseille vers 1839, rentière, morte à Marseille le 01/11/1904 à 23 h, en son domicile, 142 rue Montaux (AM Marseille, décès 1904, acte n° 767, dressé le 02/11/1904 : https://archives.marseille.fr/ark:/82766/2381599), « veuve de Jules Auguste Blanchard, avocat », fille de Hilarion Étienne Bruno et de feu Adèle Bouisson ; l'acte ne cite aucun enfant. Mariage Blanchard-Bruno (avant 1868) et décès de Jules Auguste à retrouver ; fiches à créer pour ces deux parents et pour les parents de Monique.
-2 CONT Tables des inhumations Saint-Pierre (série 2052 W, classées par lettre puis par folio, colonnes « fosses communes » et « tombeaux ») consultées : semestre 07-12/1904 (2052 W 19), aucune entrée Blanchard ni Bruno aux folios 176-177 (début novembre 1904), donc l'inhumation de sa mère reste à localiser (registre 2049 W 54, entre le 02 et le 10/11/1904, vues 90-91, ou autre cimetière) ; elle indiquerait si la sépulture Blanchard (Midi, carré 11, n° 36) existait déjà. Ces tables ne donnent pas l'emplacement de la tombe : pour identifier d'autres personnes inhumées dans cette sépulture, il faut relire les registres (observations « Midi c. 11 n° 36 »), peut-être pour sa fille. La fille connue en 1898 reste à identifier (naissance probablement entre 1897 et début 03/1898). Table décennale des naissances 1893-1902 (AM Marseille, 3 E 105, lettres A à E, classée par année puis par lettre) : section 1897 lue (vue 293, page de gauche, « Blanchard ») : un seul Blanchard, « Marie Eveline », père prénommé Jean, donc pas la fille de Georges ; sections 1896 et 1898 non dépouillées. Piste complémentaire : base nominative des mariages à Marseille après 1903 (44 mariages Blanchard 1915-1935), à rapprocher du prénom une fois connu.
-2 CONT Enfants : Albert est établi (acte de naissance 1904 avec mention marginale de décès). Charlotte et Jean (Blanchard) ne sont connus que par l'avis de 1926 : base nominative de Marseille, aucun Jean né 1897-1903 ne correspond (seul Jean Daniel André, né le 02/01/1905, n° 18, parents non vérifiés) et un seul mariage « Blanche Charlotte » (1918, Collard) ; à vérifier. La fille connue en 1898 est peut-être Charlotte (naissance probablement 1897-début 1898 : 3 E 105, sections 1896 et 1898 non examinées).
+2 CONT Tables des inhumations Saint-Pierre (série 2052 W, classées par lettre puis par folio, colonnes « fosses communes » et « tombeaux ») consultées : semestre 07-12/1904 (2052 W 19), aucune entrée Blanchard ni Bruno aux folios 176-177 (début novembre 1904), donc l'inhumation de sa mère reste à localiser (registre 2049 W 54, entre le 02 et le 10/11/1904, vues 90-91, ou autre cimetière) ; elle indiquerait si la sépulture Blanchard (Midi, carré 11, n° 36) existait déjà. Ces tables ne donnent pas l'emplacement de la tombe : pour identifier d'autres personnes inhumées dans cette sépulture, il faut relire les registres (observations « Midi c. 11 n° 36 »), peut-être pour sa fille. Table décennale des naissances 1893-1902 (AM Marseille, 3 E 105, lettres A à E : une section par année et par lettre, chaque section en ordre alphabétique approximatif) : Charlotte en 1897 (vue 190) et Jean en 1900 (vue 252) ; les sections 1898 (vue 210), 1899 (vue 231) et 1901 (vue 271) ne contiennent pas d'enfant de Georges. Attention : la vue 293 correspond à 1902 et non à 1897.
+2 CONT Enfants : naissances de Charlotte (1897) et Jean (1900) retrouvées dans les registres (tables 3 E 105, vues 190 et 252). Témoins aux deux naissances : Gabriel Maurin, pharmacien, 82 avenue du Prado (50 ans en 1900) : voisin ou ami de la famille ? piste à explorer. En 1897, premier témoin « Victor Girard, propriétaire, 14 rue de la Canebière » (âge lu 43 ans), probablement le frère de Marguerite (né en 1853, 44 ans), identification à confirmer. Mariage de Jean le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (nom à confirmer, mention marginale) : acte à retrouver dans les registres de 1928 (base nominative non indexée après 1925). Décès de Jean à rechercher. Mariage de Charlotte non trouvé (« Mlle » en 1926 ; aucune mention marginale de mariage sur son acte de naissance).
 1 _OSRC Avis de messe d'anniversaire de Mme veuve Charles Girard, Le Petit Marseillais, 03/11/1896, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
@@ -1768,13 +1839,13 @@
 3 POST 13001
 3 CTRY France
 1 RESI
-2 DATE 1899
+2 DATE FROM 1897 TO 1899
 2 PLAC Marseille
 2 ADDR 14 La Canebière
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OCCU Courtier de commerce (1890, 1899, 1920)
+1 OCCU Courtier de commerce (1890, 1899, 1920), propriétaire (1897)
 1 NOTE Courtier de commerce en 1890 (acte de décès de sa sœur Victoire, n° 549 du 18/09/1890, AD13 201 E 5628), domicilié alors 32 rue Belsunce, chez ses parents. Marié à Marseille le 18/03/1899 avec Eudoxie Honorine Marie Oddo (acte n° 343 de 1899, qui le dit courtier et domicilié 14 rue de la Canebière ; mention marginale de son acte de naissance). Absent des avis de 1895, 1896 et 1898 concernant sa famille.
 2 CONT Acte de décès (n° 433 de 1920) : courtier, époux d'Eudoxie Honorine Marie Oddo, décédé en son domicile rue Barthélemy 31. L'avis de décès nomme notamment « Mme Blanchard, née Girard, M. Blanchard et leurs enfants ».
 2 CONT 
@@ -1855,15 +1926,22 @@
 3 POST 13001
 3 CTRY France
 1 RESI
+2 DATE FROM 1897 TO 1900
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+1 RESI
 2 DATE 1926
 2 PLAC Marseille
 2 ADDR 26 Boulevard Perrier
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1896, 1926)
+1 OCCU Sans profession (1896, 1897, 1900, 1926)
 1 NOTE Dite « Marguerite ». Encore « Mlle Marguerite Girard » le 08/11/1895, puis « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896. Mariée avec Georges Camille Marius Blanchard le 05/06/1896 (acte n° 388) ; elle est alors domiciliée 32 rue Belsunce, sans profession, et son mari demeure avec sa mère, 15 boulevard Baille. En 1898, « Mme Marguerite Blanchard née Girard, M. Blanchard, huissier, et leur fille ».
 2 CONT Décédée à son domicile, boulevard Perrier 26 (acte n° 300 de 1926) : sans profession, épouse de Georges Camille Marius Blanchard.
 2 CONT Remerciements de la famille dans Le Petit Marseillais du 18/02/1926, p. 4 : y figurent notamment sa sœur Baptistine (sœur Marie-Joseph, de la Visitation), son frère le chanoine Albert Girard, Mme veuve Victor Girard et Mlle Marie Mathieu.
+2 CONT Mère de Charlotte (1897), Jean (1900) et Albert (1904) Blanchard ; elle demeure au 20 rue Farges en 1897-1900, puis au 26 boulevard Perrier.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
@@ -3934,6 +4012,8 @@
 0 @F_Blanchard_1@ FAM
 1 HUSB @G_GBlanchard@
 1 WIFE @G_Victorine2@
+1 CHIL @G_CharlotteBlanchard@
+1 CHIL @G_JeanBlanchard@
 1 CHIL @G_AlbertBlanchard@
 1 MARR
 2 DATE 05/06/1896
@@ -3942,6 +4022,13 @@
 3 WWW https://www.archives13.fr/ark:/40700/vta47c5214b9617bbba/daogrp/0/layout:table
 2 NOTE Concorde avec les avis de messe pour Mme veuve Charles Girard : « Mlle Marguerite Girard » le 08/11/1895, « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896.
 2 OBJE @M_act_36@
+0 @F_Blanchard_Leccia@ FAM
+1 HUSB @G_JeanBlanchard@
+1 WIFE @G_FelicieLeccia@
+1 MARR
+2 DATE 12/12/1928
+2 PLAC Marseille
+2 SOUR Mention marginale de l'acte de naissance n° 488 (AM Marseille, 1900), inscrite le 14/12/1928.
 0 @F_CHARMASSON_Anne_Esprit@ FAM
 1 HUSB @P_Esprit_RIBET@
 1 WIFE @P_Anne_CHARMASSON@
