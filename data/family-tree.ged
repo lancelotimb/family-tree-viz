@@ -1040,9 +1040,9 @@
 2 CONT Décédée le 27/10/1929 à 11 h en son domicile, boulevard de la Blancarde 80 (premier monastère de la Visitation) ; acte n° 208 de 1929 : religieuse, célibataire.
 2 CONT En religion sœur Marie-Joseph, de la Visitation ; encore vivante en février 1926 (remerciements après le décès de sa sœur Marguerite, Le Petit Marseillais, 18/02/1926, p. 4). Elle n'apparaît donc plus dans les avis de décès de son frère Albert (1931).
 2 CONT Le premier monastère de la Visitation, inauguré à la Blancarde le 16/05/1848, part en 1932 pour Saint-Jérôme (propriété dite Saint-Bruno les Alpines) ; les bâtiments deviennent le lycée Chevreul Blancarde (1934). Source : https://2224duparc.blogspot.com/2012/01/sur-les-terres-du-monastere-de-la.html (cite une lettre de la supérieure du 12/06/1931).
-2 CONT
+2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
-2 CONT
+2 CONT 
 2 CONT Presse : aucun avis de décès ou de remerciements dans Le Petit Marseillais des 28, 29 et 30/10/1929 (lus en entier).
 2 CONT Semaine religieuse de Marseille (titre : « L'Écho de Notre-Dame de la Garde », hebdomadaire, 1881-1944) : non numérisée (vérifié en 12/2026). Exemplaires papier : BnF (8-LC11-635), AD13, AM Marseille, BMVR Alcazar. À dépouiller : numéros de fin octobre à décembre 1929 (nécrologie, « nos morts »). Notice : https://presselocaleancienne.bnf.fr/ark:/12148/cb32760885h
 2 CONT Circulaire de la Visitation : chaque monastère adressait environ tous les trois ans à tout l'ordre une lettre circulaire contenant un « abrégé de la vie et des vertus » des sœurs décédées depuis la précédente. La circulaire du premier monastère de Marseille qui suit octobre 1929 (peut-être la lettre de la supérieure du 12/06/1931 citée par le blog ci-dessus) devrait contenir la notice de sœur Marie-Joseph Girard. Où la chercher : Musée de la Visitation à Moulins (environ 15 000 circulaires, du XVIIe à la fin du XXe siècle, consultables sur demande : https://www.musee-visitation.eu/musee/archives-chercheurs/), archives de la maison mère à Annecy. La BM de Lyon (Numelyo) n'a en ligne que des circulaires marseillaises de 1819 à 1857.
@@ -1215,12 +1215,14 @@
 2 SOUR AM Marseille, 1 E 1016, naissances 1859, registre 3, vue 4 (page de gauche), acte n° 3 (déclaré le 01/04/1859).
 3 WWW https://archives.marseille.fr/ark:/82766/503950.3164641/daogrp/0/4
 2 NOTE Acte indexé dans la table décennale 1853-1862 (AM Marseille, 3 E 64, lettre O, vue 283 : « 1er avril 1859, registre 3 »). Filiation lue sur l'acte : fille de Jean François Noël Oddo et de Thérèse Euphrosine Perron.
+2 OBJE @M_act_51@
 1 DEAT
 2 DATE 09/03/1942
 2 PLAC Marseille
 2 ADDR 31 Rue Barthélemy
 2 SOUR AM Marseille, décès 1942, acte n° 987 (décédée à 22 h ; déclaré le 10/03/1942).
 3 WWW https://archives.marseille.fr/ark:/82766/2805539
+2 OBJE @M_act_52@
 1 BURI
 2 DATE 11/03/1942
 2 PLAC Cimetière Saint-Pierre, Marseille
@@ -1617,9 +1619,9 @@
 2 CONT Morte le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. D'où son absence des avis de 1895 pour sa mère, et la présence de ses seuls enfants, Marie et Ferdinand Mathieu, dans l'avis de décès de leur tante Elise en 1898.
 2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu.
 2 CONT Sources : Le Petit Marseillais, fin décembre 1889 (numéro daté du 26/12/1889 par Gallica), p. 3 : avis de décès d'Amédée Mathieu (https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item) ; Le Petit Marseillais, 08/11/1895, p. 3 : avis de messe de sortie de deuil de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4904807v/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
-2 CONT
+2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
-2 CONT
+2 CONT 
 2 CONT Adresse 1907 (44 rue Reynard, registre matricule de son fils Ferdinand) : elle est morte en 1890, il s'agit du domicile de Ferdinand en 1907 ; à vérifier puis à retirer de ses résidences.
 1 FAMS @F_Mathieu_1@
 1 FAMC @F_Girard_1@
@@ -3199,6 +3201,10 @@
 1 BIRT
 2 DATE 12/07/1856
 2 PLAC Marseille
+2 ADDR Allées de Meilhan 28
+2 SOUR AM Marseille, 1 E 954, naissances 1856, registre 4, vue 135 (page de gauche), acte n° 743 (déclaré le 14/07/1856).
+3 WWW https://archives.marseille.fr/ark:/82766/503888.3164576/daogrp/0/135
+2 NOTE Né « avant-hier » (12/07) en soirée, aux allées de Meilhan n° 28 (heure à confirmer sur l'image HD). Déclaration faite par le père. Filiation lue sur l'acte : fils de Pierre Mathieu Mathieu, artiste peintre, et de Christine Eulalie Jean-Baptiste Emerigon, sans profession, mariés et domiciliés aux allées de Meilhan.
 1 DEAT
 2 DATE 25/12/1889
 2 PLAC Marseille
@@ -3206,11 +3212,17 @@
 1 BURI
 2 DATE 27/12/1889
 2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Int. carré 14, ouest, 3e rangée, n° 40
+2 ADDR Sud carré 14, ouest, 3e rangée, n° 10
 2 SOUR AM Marseille, 2049 W 28, Saint-Pierre, registre des inhumations 01/1889-01/1890, décembre 1889, vue 256 (page de gauche), cercueil n° 8999
 3 WWW https://archives.marseille.fr/ark:/82766/3598111.3598248/daogrp/0/256
 2 NOTE Même emplacement que sa femme. Ce n'est pas le tombeau Girard (Midi carré 11), où son beau-père Charles Girard est inhumé la veille.
 2 OBJE @M_act_39@
+1 RESI
+2 DATE 1856
+2 PLAC Marseille
+2 ADDR Allées de Meilhan 28
+3 CITY Marseille
+3 CTRY France
 1 RESI
 2 DATE 1884
 2 PLAC Marseille
@@ -3224,17 +3236,19 @@
 3 CITY Marseille
 3 CTRY France
 1 OCCU Entrepreneur
-1 NOTE Fils de feu Pierre Mathieu Mathieu, entrepreneur, et de feue Christine Eulalie Jean-Baptiste Emerigon (d'après son acte de mariage).
+1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
 2 CONT 
 2 CONT Décédé dans un asile (sa demeure indiquée sur le registre d'inhumation est "aliénés").
-2 CONT
+2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
-2 CONT
+2 CONT 
 2 CONT Adresse 1907 (« 2e canton, 44 rue Reynard », registre matricule de son fils Ferdinand, classe 1906) : Amédée étant mort en 1889, c'est en réalité le domicile de Ferdinand (ou de son tuteur / de sa famille) en 1907, pas le sien ; à vérifier puis à retirer de ses résidences.
-2 CONT
-2 CONT Acte de naissance non retrouvé. Table décennale des naissances 1853-1862 (AM Marseille, 3 E 64, lettres H à P, vue 168 : https://archives.marseille.fr/ark:/82766/508816.3373538/daogrp/0/168) : en juillet 1856, aucun Mathieu garçon aux actes des 12-13/07 (seul « Mathieu, Anne Jeanne » le 05/07). La date 12/07/1856 est donc à revérifier (source de la date non documentée ; relire l'âge dans l'acte de mariage du 03/06/1884, AD13 201 E 5378, acte n° 306), ou il est né hors de Marseille. Registres de naissances 1856 concernés (AM Marseille, 1 E) : registre 3 (21/04-26/08) et registre 4 (22/04-23/08).
-2 CONT
-2 CONT Acte de décès non retrouvé. Registres de décès Marseille décembre 1889 parcourus sans y trouver Mathieu : registre 8 (1854_0183 à 0186, actes n° 1083 à 1109 environ) et registre 9 (1855_0185 à 0192, actes n° 1093 à 1141 environ), vues du 24 au 28/12/1889. Pistes : acte déclaré après le 28/12 ; acte transcrit d'une commune voisine (asile hors Marseille, p. ex. Aix) ; table décennale des décès 1883-1892, lettre M (3 E, lacunes signalées pour M 1889). À rapprocher du registre d'inhumation (Saint-Pierre, cercueil n° 8999, demeure « aliénés ») pour confirmer l'internement : registre 8 : https://archives.marseille.fr/ark:/82766/504791.3165509 ; registre 9 : https://archives.marseille.fr/ark:/82766/504792.3165510
+2 CONT 
+2 CONT Acte de naissance (vue 135, acte n° 743) : âges des parents, heure exacte de la naissance et éventuelles mentions marginales à relire sur l'image HD. Il n'est pas repéré dans la table décennale 1853-1862 (3 E 64, lettres H à P, vue 168), qui ne donne qu'un Mathieu, « Anne Jeanne », au 05/07/1856 : l'acte est du 14/07/1856, la table est probablement incomplète pour cette entrée. Image HD à télécharger : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_0954/AC13055_1MI_EC_0954_0135.jpg/full/full/0/default.jpg
+2 CONT 
+2 CONT Acte de décès non retrouvé. Parcourus sans y trouver Mathieu : registres de décès de Marseille décembre 1889, registre 8 (1 MI EC 1854, vues 183 à 186, actes n° 1083 à 1109 environ) et registre 9 (1 MI EC 1855, vues 185 à 192, actes n° 1093 à 1141 environ), du 24 au 28/12/1889 ; table décennale des décès 1883-1892, lettre M (3 E 102, vue 197) : aucun Mathieu aux 25-26/12/1889 (lacunes signalées pour M 1889) ; registre des transcriptions de 1889 (1 MI EC 1858, vues 188 à 191, n° 380 à 392 environ). Pistes : acte déclaré après le 28/12 ou dans l'autre registre de décembre ; décès dans un établissement hors Marseille. Registre 8 : https://archives.marseille.fr/ark:/82766/504791.3165509 ; registre 9 : https://archives.marseille.fr/ark:/82766/504792.3165510
+2 CONT 
+2 CONT Internement : le registre d'inhumation (Saint-Pierre, cercueil n° 8999) porte « Aliénés » en demeure ; établissement non identifié.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
@@ -4431,6 +4445,16 @@
 1 _MEDIA_KIND ACTE
 0 @M_act_50@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_50/5828dcca-054c-4f36-b430-ea5cc5e0756e.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_51@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_51/debd3406-d71f-468e-a786-db2410e76d94.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_52@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_52/352bbba8-0124-40f0-a320-5d1849415f32.jpg
 2 FORM jpeg
 1 NOTE Acte de décès
 1 _MEDIA_KIND ACTE
