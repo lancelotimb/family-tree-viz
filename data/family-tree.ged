@@ -3397,6 +3397,12 @@
 3 CITY Marseille
 3 CTRY France
 1 RESI
+2 DATE 1879
+2 PLAC Marseille
+2 ADDR 20 Rue Consolat
+3 CITY Marseille
+3 CTRY France
+1 RESI
 2 DATE 1884
 2 PLAC Marseille
 2 ADDR 7 Rue des Cyprès
@@ -3420,8 +3426,10 @@
 2 ADDR Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
-1 OCCU Entrepreneur de peinture de bâtiments (1884, 1885, 1886), Peintre (1889)
+1 OCCU Peintre en bâtiment (1879), Entrepreneur de peinture de bâtiments (1884, 1885, 1886), Peintre (1889)
 1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
+2 CONT 
+2 CONT Inscrit sur la liste électorale de Marseille en 1879 (n° d'ordre 40658) comme peintre en bâtiment, né le 12/07/1856 à Marseille, domicilié rue Consolat 20 (lecture de la rue à vérifier).
 2 CONT 
 2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre, très probablement son lieu de décès (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, l'établissement n'étant pas nommé. L'acte de décès le dit peintre, comme son père en 1856 (« artiste peintre »), alors que son acte de mariage de 1884 le dit entrepreneur. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
 2 CONT 
@@ -3437,6 +3445,8 @@
 2 CONT 
 2 CONT Enfants : naissance de Ferdinand trouvée (1886, n° 398). Naissance de Marie trouvée (25/03/1885, n° 197). Piste d'une possible autre enfant : table 3 E 93, image 118 (1887), « Mathieu — Valentine Hortense Élisa, père Amédée M. », 16 janvier 1887 : peut-être une troisième enfant du couple (à vérifier dans le registre 1 E 1765 ou 1766, vers le 14-16/01/1887, avant de la rattacher).
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
+1 _OSRC Liste électorale de Marseille, 1879, n° 40658 (Mathieu Amédée Marius, peintre en bâtiment)
+2 WWW https://www.geneanet.org/registres/view/2126839/125?individu_filter=66148772
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
 1 FAMS @F_Mathieu_1@
