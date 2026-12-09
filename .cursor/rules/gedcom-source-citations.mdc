@@ -31,6 +31,14 @@ Si possible, **ajouter aussi un lien** (`WWW`) vers les archives en ligne :
 - ❌ Pas de transcription complète de l’acte dans `SOUR`
 - ❌ Pas de détail narratif long (témoins, professions, adresse, tables décennales…) dans la citation
 
+## Témoins (naissance, mariage, décès)
+
+Par défaut, **ne pas** recopier la liste / transcription des témoins dans la biographie ni dans les sources (ni dans les notes d’événement) pour les actes de naissance, mariage ou décès.
+
+- ❌ Ne pas énumérer systématiquement les témoins (noms, âges, professions, domiciles) « pour information ».
+- ✅ Les mentionner seulement s’ils apportent un **contexte spécifique** pour l’individu (parenté, voisinage récurrent, même métier / réseau social, piste généalogique utile, etc.).
+- Les professions ou adresses des témoins peuvent toujours servir à mettre à jour `OCCU` / `RESI` **des témoins eux-mêmes** s’ils sont déjà dans l’arbre — ce n’est pas une raison pour les coller dans la biographie de la personne de l’acte.
+
 ## Infos importantes hors de `SOUR`
 
 Si des éléments tirés de l’acte sont utiles, les mettre de façon concise hors du champ source :
@@ -42,7 +50,7 @@ Si des éléments tirés de l’acte sont utiles, les mettre de façon concise h
 
 Le `NOTE` au niveau de la personne a **deux parties**, séparées par `-- NOTES DE RECHERCHE --`. Ne pas les mélanger.
 
-- **Biographie** (texte *avant* le marqueur) : faits établis et récit utile au lecteur — parcours, contexte familial, filiation confirmée, profession, adresses, témoins quand ils font partie de l’histoire, etc.
+- **Biographie** (texte *avant* le marqueur) : faits établis et récit utile au lecteur — parcours, contexte familial, filiation confirmée, profession, adresses, etc. (témoins seulement s’ils apportent un contexte spécifique — voir ci-dessus).
 - **Notes de recherche** (texte *après* le marqueur) : pistes adressées à qui continue les recherches — actes à retrouver, lectures à confirmer, incohérences, questions ouvertes, prochaines étapes, etc.
 
 ❌ Ne pas mettre des pistes / « à vérifier » dans la biographie.

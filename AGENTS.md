@@ -30,11 +30,19 @@ When adding or updating a source (`SOUR`) for an act (birth, marriage, death, bu
 - Do **not** paste the full act transcription into the tree / `SOUR`.
 - Put any extra useful facts from the act briefly **outside** the source field (see biography vs research notes below), or in the event’s **notes** field when it exists — especially for **burial**/inhumation (tomb, coffin, register observations, etc.).
 
+# Witnesses (birth, marriage, death)
+
+By default, **do not** copy the witness list / transcription into the biography or into sources (or event notes) for birth, marriage, or death acts.
+
+- Do **not** systematically list witnesses (names, ages, occupations, addresses) “for the record”.
+- Mention them only when they add **specific context** for the individual (kinship, recurring neighbour, same trade / social network, useful research lead, etc.).
+- Occupations or addresses of witnesses may still update `OCCU` / `RESI` **on the witnesses themselves** if they are already in the tree — that is not a reason to paste them into the biography of the person of the act.
+
 # Biography vs research notes (person-level `NOTE`)
 
 The person-level GEDCOM `NOTE` has two parts, separated by `-- NOTES DE RECHERCHE --`. Keep them distinct — do **not** mix research leads into the biography, and do **not** put narrative biography into research notes.
 
-- **Biography** (text *before* the marker): established facts and narrative useful to the reader — life story, family context, confirmed filiation, occupation, addresses, witnesses when they belong in the story, etc.
+- **Biography** (text *before* the marker): established facts and narrative useful to the reader — life story, family context, confirmed filiation, occupation, addresses, etc. (witnesses only when they add specific context — see above).
 - **Research notes** (text *after* the marker): notes aimed at people continuing the genealogy — actes à retrouver, lectures à confirmer, incohérences, open questions, next steps, doubtful readings, etc.
 
 When editing the GEDCOM by hand: write the biography first; if there are research notes, append `\n\n-- NOTES DE RECHERCHE --\n\n` then the research notes. The UI shows them as two separate sections.
