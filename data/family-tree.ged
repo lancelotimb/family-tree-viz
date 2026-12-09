@@ -3481,6 +3481,9 @@
 2 GIVN Marie Thérèse
 2 SURN MATHIEU
 1 SEX F
+1 BIRT
+2 DATE 25/03/1885
+2 NOTE Date indiquée par un arbre Geneanet, sans source ; acte de naissance non encore retrouvé (lieu non confirmé).
 1 RESI
 2 DATE 1890
 2 PLAC Marseille
@@ -3492,7 +3495,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance non trouvé.
+2 CONT Acte de naissance à retrouver : naissance donnée au 25/03/1885 par un arbre Geneanet sans source (déclaration probable vers le 25-28/03/1885) ; non trouvée jusqu'ici dans la table décennale 1883-1892 (3 E 93) pour 1884, 1887 (début) et 1889.
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 2 OBJE @M_act_58@
