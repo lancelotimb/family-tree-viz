@@ -2740,6 +2740,8 @@
 1 SEX M
 1 BIRT
 2 DATE 10/12/1800
+2 PLAC Pont St Esprit
+2 SOUR AD30, 5 E 4275, vue 23/84 (d'après l'arbre Geneanet de Marie-Christine Imberton).
 1 FAMC @F_Imb_1@
 0 @I_Pauline@ INDI
 1 NAME Pauline Marie Stéphanie /IMBERTON/
@@ -2795,8 +2797,8 @@
 1 FAMS @F_Phi_Ros@
 1 FAMC @F_Jean_Janine@
 0 @I_Philomene@ INDI
-1 NAME Philomène Marie-Madeleine /IMBERTON/
-2 GIVN Philomène Marie-Madeleine
+1 NAME Philomène Marie-Madeleine Bénédicte /IMBERTON/
+2 GIVN Philomène Marie-Madeleine Bénédicte
 2 SURN IMBERTON
 1 SEX F
 1 BIRT
