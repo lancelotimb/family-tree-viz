@@ -1692,7 +1692,13 @@
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1884, 1886, 1889, 1890)
+1 RESI
+2 DATE FROM 1885 TO 1886
+2 PLAC Marseille
+2 ADDR Cours Lieutaud
+3 CITY Marseille
+3 CTRY France
+1 OCCU Sans profession (1884, 1885, 1886, 1889, 1890)
 1 NOTE Dite aussi « Victorine » (table de 1884, registre matricule de son fils). Épouse le 03/06/1884 Amédée Marius Mathieu, entrepreneur ; veuve le 25/12/1889 avec ses enfants (« Mme veuve Amédée Mathieu, née Girard, et ses enfants »), le même jour que la mort de son père.
 2 CONT Morte le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. D'où son absence des avis de 1895 pour sa mère, et la présence de ses seuls enfants, Marie et Ferdinand Mathieu, dans l'avis de décès de leur tante Elise en 1898.
 2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu.
@@ -3408,7 +3414,13 @@
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
-1 OCCU Entrepreneur (1884, 1886), Peintre (1889)
+1 RESI
+2 DATE FROM 1885 TO 1886
+2 PLAC Marseille
+2 ADDR Cours Lieutaud
+3 CITY Marseille
+3 CTRY France
+1 OCCU Entrepreneur (1884, 1886), Entrepreneur de peinture (1885), Peintre (1889)
 1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
 2 CONT 
 2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre, très probablement son lieu de décès (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, l'établissement n'étant pas nommé. L'acte de décès le dit peintre, comme son père en 1856 (« artiste peintre »), alors que son acte de mariage de 1884 le dit entrepreneur. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
@@ -3423,7 +3435,7 @@
 2 CONT 
 2 CONT Dossier d'internement à chercher (AD13 : fonds hospitaliers de l'asile Saint-Pierre ; registres des internés d'office, préfecture) pour la date d'entrée et le motif.
 2 CONT 
-2 CONT Enfants : naissance de Ferdinand trouvée (1886, n° 398). Naissance de Marie non trouvée dans la table décennale 1883-1892 (3 E 93) pour 1885, 1886 (janvier-avril) ni 1887 (début) ; lignes « Mathieu » des autres mois et de 1884 et 1888-1890 à lire. Piste : table 3 E 93, image 118 (1887), « Mathieu — Valentine Hortense Élisa, père Amédée M. », 16 janvier 1887 : peut-être une troisième enfant du couple (à vérifier dans le registre 1 E 1765 ou 1766, vers le 14-16/01/1887, avant de la rattacher).
+2 CONT Enfants : naissance de Ferdinand trouvée (1886, n° 398). Naissance de Marie trouvée (25/03/1885, n° 197). Piste d'une possible autre enfant : table 3 E 93, image 118 (1887), « Mathieu — Valentine Hortense Élisa, père Amédée M. », 16 janvier 1887 : peut-être une troisième enfant du couple (à vérifier dans le registre 1 E 1765 ou 1766, vers le 14-16/01/1887, avant de la rattacher).
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
@@ -3439,6 +3451,12 @@
 2 SOUR AM Marseille, 1 E 1731, naissances 1886, registre 1, vue 72 (page de droite), acte n° 398 (déclaré le 21/01/1886).
 3 WWW https://archives.marseille.fr/ark:/82766/504668.3165383/daogrp/0/72
 2 NOTE Né le 18/01/1886 à 21 h (acte lu : « cours Lieutaud », lecture à vérifier), fils d'Amédée Marius Mathieu, entrepreneur, et de Marie Victoire Angélique Girard, sans profession, mariés. Mention marginale de mariage : voir biographie.
+1 RESI
+2 DATE 1886
+2 PLAC Marseille
+2 ADDR Cours Lieutaud
+3 CITY Marseille
+3 CTRY France
 1 RESI
 2 DATE 1890
 2 PLAC Marseille
@@ -3477,25 +3495,35 @@
 2 CONT Orthographe du nom à confirmer (« Chareyre » lu, « Chazeyre » possible). Acte de mariage de 1913 (AM Marseille) à retrouver pour la date exacte, sa naissance, ses parents, sa profession et son domicile.
 1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
-1 NAME Marie Thérèse /MATHIEU/
-2 GIVN Marie Thérèse
+1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
+2 GIVN Marie Thérèse Gabrielle Charlotte
 2 SURN MATHIEU
 1 SEX F
 1 BIRT
 2 DATE 25/03/1885
-2 NOTE Date indiquée par un arbre Geneanet, sans source ; acte de naissance non encore retrouvé (lieu non confirmé).
+2 PLAC Marseille
+2 ADDR Cours Lieutaud
+2 SOUR AM Marseille, 1 E 1698, naissances 1885, registre 3, vue 36 (page de droite), acte n° 197 (déclaré le 26/03/1885).
+3 WWW https://archives.marseille.fr/ark:/82766/504635.3165349/daogrp/0/36
+2 NOTE Née à 1 h du matin, cours Lieutaud (numéro à vérifier), fille d'Amédée Marius Mathieu, entrepreneur de peinture, et de Marie Victoire Angélique Girard, sans profession, mariés. Prénoms lus dans l'acte : Marie Thérèse Gabrielle Charlotte. Date confirmée par l'acte (un arbre Geneanet donnait déjà le 25/03/1885).
+1 RESI
+2 DATE 1885
+2 PLAC Marseille
+2 ADDR Cours Lieutaud
+3 CITY Marseille
+3 CTRY France
 1 RESI
 2 DATE 1890
 2 PLAC Marseille
 2 ADDR 40 Rue de la Madeleine
 3 CITY Marseille
 3 CTRY France
-1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née après leur mariage (1884) et au plus tard en 1890. « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme.
+1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 25/03/1885 à Marseille, premier enfant connu du couple (acte de naissance n° 197). « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme.
 2 CONT Encore « Mlle Marie Mathieu » en février 1926, aux côtés de Mme veuve Victor Girard, dans les remerciements après le décès de sa tante Marguerite Blanchard (Le Petit Marseillais, 18/02/1926, p. 4).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance à retrouver : naissance donnée au 25/03/1885 par un arbre Geneanet sans source (déclaration probable vers le 25-28/03/1885) ; non trouvée jusqu'ici dans la table décennale 1883-1892 (3 E 93) pour 1884, 1887 (début) et 1889.
+2 CONT Acte de naissance (vue 36, n° 197) : numéro de la maison du cours Lieutaud et âges des parents (28 et 24 ans lus) à relire sur l'image HD. Décès et mariage éventuel à rechercher (encore « Mlle » en 1934-1935).
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 2 OBJE @M_act_58@
