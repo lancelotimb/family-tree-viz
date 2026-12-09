@@ -1283,6 +1283,7 @@
 2 SOUR AM Marseille, 1 E 1233, naissances 1868, registre 3, vue 183 (page de droite), acte n° 1075 (né à 7 h ; déclaré le 24/04/1868).
 3 WWW https://archives.marseille.fr/ark:/82766/504168.3164867/daogrp/0/183
 2 NOTE Acte indexé dans la table décennale 1863-1872 (AM Marseille, 3 E 72, vue 181 : « 24 avril, registre 3 »). Né au domicile de ses parents, 40 place Saint-Michel ; fils de Jules Auguste Blanchard, avocat, 37 ans, et de Marie Joséphine Monique Bruno, 29 ans, sans profession. Déclaré par le père. Prénoms lus « Georges Camille Marie » dans l'acte (« Marius » dans l'acte de mariage de 1896 et l'acte de décès de 1927). Lien (marge de la table décennale) et date confirmés par le mariage de 1896 (AD13, 201 E 5821, vue 33, acte n° 388).
+2 OBJE @M_act_55@
 1 DEAT
 2 DATE 23/04/1927
 2 PLAC Marseille
@@ -1290,6 +1291,14 @@
 2 SOUR AM Marseille, décès 1927, acte n° 1009 (décédé à 18 h ; dressé le 24/04/1927).
 3 WWW https://archives.marseille.fr/ark:/82766/2648522
 2 NOTE Décédé la veille de ses 59 ans, en son domicile, 26 boulevard Perrier (écrit « Bd Périer » dans l'acte). L'acte le dit huissier, né à Marseille le 24/04/1868, fils de Jules Auguste Blanchard et de Marie Joséphine Monique Bruno, veuf de Victorine Joséphine Marie Marguerite Girard. Déclaration de Victor Nègre, employé.
+2 OBJE @M_act_56@
+1 BURI
+2 DATE 25/04/1927
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Midi Carré 11, Numéro 36
+2 SOUR AM Marseille, 2049 W 99, Saint-Pierre, registre des inhumations 01/1927-06/1927, folio 176, vue 90 (page de gauche), cercueil n° 4185.
+3 WWW https://archives.marseille.fr/ark:/82766/3598182.3598319/daogrp/0/90
+2 NOTE « Blanchard Georges », boulevard Périer 26 ; 59 ans ; cercueil en chêne ; observation « Midi c. H [11] – n° 36 » : même emplacement que son épouse Marguerite Girard, inhumée en 1926 (Midi c. 11, n° 36), ce qui confirme la sépulture Blanchard. Inhumé le surlendemain de son décès (lundi 25 avril 1927).
 1 RESI
 2 DATE 1868
 2 PLAC Marseille
@@ -1311,13 +1320,13 @@
 1 OCCU Avocat (1896), huissier (1898, 1927)
 1 NOTE Fils de feu Jules Auguste Blanchard, avocat, et de Marie Joséphine Monique Bruno (acte de mariage de 1896).
 2 CONT Mari de Marguerite Girard, dit « M. Georges Blanchard » en 1896 et « M. Blanchard, huissier » en 1898 dans les avis de la famille Girard. Une fille connue en 1898, prénom inconnu.
-2 CONT Né le 24/04/1868 à Marseille, 40 place Saint-Michel, où ses parents demeuraient (acte n° 1075) ; son père, avocat, avait alors 37 ans, et deux avocats servent de témoins à la déclaration. Avocat lors de son mariage en 1896 puis huissier (1898), il le reste jusqu'à sa mort : veuf depuis le 07/02/1926, il décède le 23/04/1927 à 18 h à son domicile du 26 boulevard Perrier, à Marseille, où son épouse était déjà décédée en 1926 (acte n° 1009 de 1927).
+2 CONT Né le 24/04/1868 à Marseille, 40 place Saint-Michel, où ses parents demeuraient (acte n° 1075) ; son père, avocat, avait alors 37 ans, et deux avocats servent de témoins à la déclaration. Avocat lors de son mariage en 1896 puis huissier (1898), il le reste jusqu'à sa mort : veuf depuis le 07/02/1926, il décède le 23/04/1927 à 18 h à son domicile du 26 boulevard Perrier, à Marseille, où son épouse était déjà décédée en 1926 (acte n° 1009 de 1927). Il est inhumé le 25/04/1927 au cimetière Saint-Pierre, dans la même sépulture (Midi, carré 11, n° 36) que sa femme.
 2 CONT Sources : Le Petit Marseillais, 03/11/1896, p. 3 : avis de messe d'anniversaire de Mme veuve Charles Girard (https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item) ; Le Petit Marseillais, 10/03/1898, p. 3 : avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
 2 CONT Parents à rattacher dans l'arbre (aucune fiche pour l'instant) : Jules Auguste Blanchard, avocat, né vers 1831 (37 ans en avril 1868), mort avant 1896 ; Marie Joséphine Monique Bruno, née vers 1839 (29 ans en 1868), encore vivante en 1896 (15 boulevard Baille). Leur acte de mariage reste à retrouver, ainsi que l'acte de décès de Jules Auguste.
-2 CONT Inhumation à rechercher : probablement au cimetière Saint-Pierre vers le 24-25/04/1927, sans doute dans la sépulture Blanchard où repose son épouse (Midi, carré 11, n° 36) ; voir le registre des inhumations Saint-Pierre 1927 (série 2049 W). La fille connue en 1898 reste à identifier.
+2 CONT Table des tombeaux Saint-Pierre (série 2052 W) à consulter pour identifier d'autres personnes inhumées dans la sépulture Blanchard (Midi, carré 11, n° 36), peut-être sa mère ou sa fille. La fille connue en 1898 reste à identifier (naissance entre 06/1896 et 03/1898 ; table décennale des naissances 1893-1902, AM Marseille 3 E 105, lettres A à E, non encore dépouillée).
 1 FAMS @F_Blanchard_1@
 0 @G_Isa@ INDI
 1 NAME Isabelle /GAYDON/
@@ -4504,6 +4513,16 @@
 0 @M_act_54@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_54/43858533-622d-4a76-abca-5e8a64789249.jpg
 2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_55@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_55/939fc585-4507-4f3c-8cd8-335983b2a1f7.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_56@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_56/49cbf881-81dc-4845-bc7e-578fd44148fd.png
+2 FORM png
 1 NOTE Acte de décès
 1 _MEDIA_KIND ACTE
 0 @M_act_6@ OBJE
