@@ -3630,36 +3630,7 @@
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
 2 CONT Acte de naissance (Marseille, décembre 1889) à retrouver pour confirmer date, orthographe du nom de la mère (« Bessoy » lu, « Besson » possible) et déclarants. Un Louis Chareyre, comptable, 53 rue Reynard, figure parmi les témoins du mariage (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Décès à rechercher.
-1 FAMC @F_Chareyre_Bessoy@
 1 FAMS @F_Mathieu_Chareyre@
-0 @MT_Theophile_Chareyre@ INDI
-1 NAME Théophile Louis /CHAREYRE/
-2 GIVN Théophile Louis
-2 SURN CHAREYRE
-1 SEX M
-1 RESI
-2 DATE 1913
-2 PLAC Marseille
-2 ADDR 53 Rue Reynard
-3 CITY Marseille
-3 CTRY France
-1 OCCU Employé (1913)
-1 NOTE Père de Jeanne Albertine Chareyre ; employé, domicilié 53 rue Reynard à Marseille en 1913 (acte de mariage de sa fille, n° 164). Présent et consentant.
-1 FAMS @F_Chareyre_Bessoy@
-0 @MT_Rose_Bessoy@ INDI
-1 NAME Rose Olympe Olive /BESSOY/
-2 GIVN Rose Olympe Olive
-2 SURN BESSOY
-1 SEX F
-1 RESI
-2 DATE 1913
-2 PLAC Marseille
-2 ADDR 53 Rue Reynard
-3 CITY Marseille
-3 CTRY France
-1 OCCU Sans profession (1913)
-1 NOTE Mère de Jeanne Albertine Chareyre ; sans profession, domiciliée 53 rue Reynard à Marseille en 1913 (acte de mariage de sa fille, n° 164). Présente et consentante. Orthographe du nom (« Bessoy » lu) à confirmer.
-1 FAMS @F_Chareyre_Bessoy@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
 2 GIVN Marie Thérèse Gabrielle Charlotte
@@ -4466,10 +4437,6 @@
 2 SOUR AM Marseille, mariages 1913, acte n° 164 (célébré le 27/03/1913).
 3 WWW https://archives.marseille.fr/ark:/82766/2892910
 2 NOTE Pas de contrat de mariage. Époux : Ferdinand Antoine Mathieu, employé, domicilié 44 rue Reynard. Épouse : Jeanne Albertine Chareyre, institutrice, domiciliée 53 rue Reynard avec ses parents. Référence aussi dans la table décennale 3 E 133, image 90 (qui porte « 27 mai » et « Chazeyre », à ignorer).
-0 @F_Chareyre_Bessoy@ FAM
-1 HUSB @MT_Theophile_Chareyre@
-1 WIFE @MT_Rose_Bessoy@
-1 CHIL @MT_Jeanne_Chareyre@
 0 @F_MC_Pierre@ FAM
 1 HUSB @L_Pierre@
 1 WIFE @I_MC@
