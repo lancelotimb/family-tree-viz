@@ -928,71 +928,6 @@
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
 1 FAMC @F_Girard_1@
-0 @G_CharlotteBlanchard@ INDI
-1 NAME Charlotte Marie Victorine /BLANCHARD/
-2 GIVN Charlotte Marie Victorine
-2 _RUFNAME Charlotte
-2 SURN BLANCHARD
-1 SEX F
-1 BIRT
-2 DATE 03/12/1897
-2 PLAC Marseille
-2 ADDR 20 Rue Farges
-3 CITY Marseille
-3 CTRY France
-2 SOUR AM Marseille, 1 E 2103, naissances 1897, registre 9, vue 135 (page de gauche), acte n° 789 (née à 16 h ; déclarée le 04/12/1897).
-3 WWW https://archives.marseille.fr/ark:/82766/505040.3165766/daogrp/0/135
-2 NOTE Trouvée dans la table décennale 3 E 105, vue 190 (section 1897) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/190
-1 DEAT
-2 DATE 19/02/1982
-2 PLAC Aubagne
-2 SOUR Mention marginale de l'acte de naissance n° 789 (AM Marseille, 1897) : décédée à Aubagne (Bouches-du-Rhône) le 19/02/1982, mention inscrite le 05/03/1982.
-1 RESI
-2 DATE 1897
-2 PLAC Marseille
-2 ADDR 20 Rue Farges
-3 CITY Marseille
-3 CTRY France
-1 NOTE Fille aînée de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés depuis 1896. « Mlle Charlotte Blanchard » en février 1926, citée avant ses frères dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Son premier témoin de naissance est son oncle maternel Victor Girard.
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Aucune mention marginale de mariage sur l'acte de naissance, seulement le décès (Aubagne, 1982). Acte de décès à rechercher (Aubagne, 1982, sans doute non en ligne ; mairie ou AD13). Reste à voir si elle a exercé une profession et où elle a vécu après 1927.
-1 FAMC @F_Blanchard_1@
-0 @G_JeanBlanchard@ INDI
-1 NAME Jean Louis Auguste Eudoxe /BLANCHARD/
-2 GIVN Jean Louis Auguste Eudoxe
-2 _RUFNAME Jean
-2 SURN BLANCHARD
-1 SEX M
-1 BIRT
-2 DATE 08/03/1900
-2 PLAC Marseille
-2 ADDR 20 Rue Farges
-3 CITY Marseille
-3 CTRY France
-2 SOUR AM Marseille, 1 E 2198, naissances 1900, registre 3, vue 89 (page de droite), acte n° 488 (né à 21 h ; déclaré le 09/03/1900).
-3 WWW https://archives.marseille.fr/ark:/82766/505135.3165864/daogrp/0/89
-2 NOTE Trouvé dans la table décennale 3 E 105, vue 252 (section 1900) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/252
-1 RESI
-2 DATE 1900
-2 PLAC Marseille
-2 ADDR 20 Rue Farges
-3 CITY Marseille
-3 CTRY France
-1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard. Cité « MM. Jean et Albert Blanchard » dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (mention marginale de son acte de naissance, inscrite le 14/12/1928).
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Nom de l'épouse lu « Leccia » sur la mention marginale : à confirmer avec l'acte de mariage de 1928 (Marseille, non indexé). Décès non recherché.
-1 FAMS @F_Blanchard_Leccia@
-0 @G_FelicieLeccia@ INDI
-1 NAME Félicie Thérèse /LECCIA/
-2 GIVN Félicie Thérèse
-2 SURN LECCIA
-1 SEX F
-1 NOTE Épouse de Jean Louis Auguste Eudoxe Blanchard (mariage le 12/12/1928 à Marseille). Nom et prénoms lus sur la mention marginale de l'acte de naissance de son mari (AM Marseille, 1900, acte n° 488) ; ni naissance ni parents recherchés.
-1 FAMS @F_Blanchard_Leccia@
 0 @G_AlbertBlanchard@ INDI
 1 NAME Albert Marie Joseph Hilarion /BLANCHARD/
 2 GIVN Albert Marie Joseph Hilarion
@@ -1289,6 +1224,35 @@
 1 BIRT
 2 DATE 1995
 1 FAMC @F_FX_Arm@
+0 @G_CharlotteBlanchard@ INDI
+1 NAME Charlotte Marie Victorine /BLANCHARD/
+2 GIVN Charlotte Marie Victorine
+2 _RUFNAME Charlotte
+2 SURN BLANCHARD
+1 SEX F
+1 BIRT
+2 DATE 03/12/1897
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+2 SOUR AM Marseille, 1 E 2103, naissances 1897, registre 9, vue 135 (page de gauche), acte n° 789 (née à 16 h ; déclarée le 04/12/1897).
+3 WWW https://archives.marseille.fr/ark:/82766/505040.3165766/daogrp/0/135
+2 NOTE Trouvée dans la table décennale 3 E 105, vue 190 (section 1897) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/190
+1 DEAT
+2 DATE 19/02/1982
+2 PLAC Aubagne
+2 SOUR Mention marginale de l'acte de naissance n° 789 (AM Marseille, 1897) : décédée à Aubagne (Bouches-du-Rhône) le 19/02/1982, mention inscrite le 05/03/1982.
+1 RESI
+2 DATE 1897
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+1 NOTE Fille aînée de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés depuis 1896. « Mlle Charlotte Blanchard » en février 1926, citée avant ses frères dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Son premier témoin de naissance est son oncle maternel Victor Girard.
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Aucune mention marginale de mariage sur l'acte de naissance, seulement le décès (Aubagne, 1982). Acte de décès à rechercher (Aubagne, 1982, sans doute non en ligne ; mairie ou AD13). Reste à voir si elle a exercé une profession et où elle a vécu après 1927.
+1 FAMC @F_Blanchard_1@
 0 @G_Dom@ INDI
 1 NAME Dominique /GAYDON/
 2 GIVN Dominique
@@ -1347,6 +1311,13 @@
 2 CONT 
 2 CONT Acte de naissance (vue 4, acte n° 3) : professions, âges et domicile des parents ainsi que la mention marginale (mariage 1899 ?) à relire sur l'image HD.
 1 FAMS @F_Girard_Oddo@
+0 @G_FelicieLeccia@ INDI
+1 NAME Félicie Thérèse /LECCIA/
+2 GIVN Félicie Thérèse
+2 SURN LECCIA
+1 SEX F
+1 NOTE Épouse de Jean Louis Auguste Eudoxe Blanchard (mariage le 12/12/1928 à Marseille). Nom et prénoms lus sur la mention marginale de l'acte de naissance de son mari (AM Marseille, 1900, acte n° 488) ; ni naissance ni parents recherchés.
+1 FAMS @F_Blanchard_Leccia@
 0 @G_FHermitte@ INDI
 1 NAME Françoise /HERMITTE/
 2 GIVN Françoise
@@ -1452,6 +1423,32 @@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
 1 FAMS @F_Isa_JC@
 1 FAMC @F_Monique_Joseph@
+0 @G_JeanBlanchard@ INDI
+1 NAME Jean Louis Auguste Eudoxe /BLANCHARD/
+2 GIVN Jean Louis Auguste Eudoxe
+2 _RUFNAME Jean
+2 SURN BLANCHARD
+1 SEX M
+1 BIRT
+2 DATE 08/03/1900
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+2 SOUR AM Marseille, 1 E 2198, naissances 1900, registre 3, vue 89 (page de droite), acte n° 488 (né à 21 h ; déclaré le 09/03/1900).
+3 WWW https://archives.marseille.fr/ark:/82766/505135.3165864/daogrp/0/89
+2 NOTE Trouvé dans la table décennale 3 E 105, vue 252 (section 1900) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/252
+1 RESI
+2 DATE 1900
+2 PLAC Marseille
+2 ADDR 20 Rue Farges
+3 CITY Marseille
+3 CTRY France
+1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard. Cité « MM. Jean et Albert Blanchard » dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (mention marginale de son acte de naissance, inscrite le 14/12/1928).
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Nom de l'épouse lu « Leccia » sur la mention marginale : à confirmer avec l'acte de mariage de 1928 (Marseille, non indexé). Décès non recherché.
+1 FAMS @F_Blanchard_Leccia@
+1 FAMC @F_Blanchard_1@
 0 @G_Joseph@ INDI
 1 NAME Joseph /GAYDON/
 2 GIVN Joseph
@@ -1766,7 +1763,7 @@
 1 RESI
 2 DATE FROM 1885 TO 1886
 2 PLAC Marseille
-2 ADDR Cours Lieutaud
+2 ADDR 55 Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
 1 OCCU Sans profession (1884, 1885, 1886, 1889, 1890)
@@ -3501,7 +3498,7 @@
 1 RESI
 2 DATE FROM 1885 TO 1886
 2 PLAC Marseille
-2 ADDR Cours Lieutaud
+2 ADDR 55 Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
 1 OCCU Peintre en bâtiment (1879), Entrepreneur de peinture de bâtiments (1884, 1885, 1886), Peintre (1889)
@@ -3525,7 +3522,6 @@
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 1 _OSRC Liste électorale de Marseille, 1879, n° 40658 (Mathieu Amédée Marius, peintre en bâtiment)
 2 WWW https://www.geneanet.org/registres/view/2126839/125?individu_filter=66148772
-2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
 1 FAMS @F_Mathieu_1@
 0 @MT_Ferdinand@ INDI
@@ -3538,11 +3534,12 @@
 2 PLAC Marseille
 2 SOUR AM Marseille, 1 E 1731, naissances 1886, registre 1, vue 72 (page de droite), acte n° 398 (déclaré le 21/01/1886).
 3 WWW https://archives.marseille.fr/ark:/82766/504668.3165383/daogrp/0/72
-2 NOTE Né le 18/01/1886 à 21 h (acte lu : « cours Lieutaud », lecture à vérifier), fils d'Amédée Marius Mathieu, entrepreneur, et de Marie Victoire Angélique Girard, sans profession, mariés. Mention marginale de mariage : voir biographie.
+2 NOTE Né le 18/01/1886 à 21 h (55 cours Lieutaud), fils d'Amédée Marius Mathieu, entrepreneur, et de Marie Victoire Angélique Girard, sans profession, mariés. Mention marginale de mariage : voir biographie.
+2 OBJE @M_act_60@
 1 RESI
 2 DATE 1886
 2 PLAC Marseille
-2 ADDR Cours Lieutaud
+2 ADDR 55 Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
 1 RESI
@@ -3564,7 +3561,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (vue 72, n° 398) : adresse des parents au moment de la naissance (lieu de naissance lu « cours Lieutaud », à vérifier sur l'image HD), âge de la mère et déclarants à relire. Mariage avec Jeanne Albertine Chareyre (orthographe à confirmer) vers le 27/03/1913 à Marseille : acte à retrouver (AM Marseille, mariages 1913) puis créer le conjoint et l'union. Décès à retrouver (retrait à La Goulette, Tunisie, après 1919).
+2 CONT Acte de naissance (vue 72, n° 398) : âge de la mère et déclarants à relire (domicile des parents : 55 cours Lieutaud). Mariage avec Jeanne Albertine Chareyre (orthographe à confirmer) vers le 27/03/1913 à Marseille : acte à retrouver (AM Marseille, mariages 1913) puis créer le conjoint et l'union. Décès à retrouver (retrait à La Goulette, Tunisie, après 1919).
 1 _OSRC AD13, 1 R 1247, registre matricule, classe 1906, subdivision de Marseille, matricule n° 1367
 2 WWW https://www.archives13.fr/ark:/40700/vtae930b25a092591a2/daogrp/0/layout:table
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
@@ -3590,15 +3587,15 @@
 1 BIRT
 2 DATE 25/03/1885
 2 PLAC Marseille
-2 ADDR Cours Lieutaud
+2 ADDR 55 Cours Lieutaud
 2 SOUR AM Marseille, 1 E 1698, naissances 1885, registre 3, vue 36 (page de droite), acte n° 197 (déclaré le 26/03/1885).
 3 WWW https://archives.marseille.fr/ark:/82766/504635.3165349/daogrp/0/36
-2 NOTE Née à 1 h du matin, cours Lieutaud (numéro à vérifier), fille d'Amédée Marius Mathieu, entrepreneur de peinture, et de Marie Victoire Angélique Girard, sans profession, mariés. Prénoms lus dans l'acte : Marie Thérèse Gabrielle Charlotte. Date confirmée par l'acte (un arbre Geneanet donnait déjà le 25/03/1885).
+2 NOTE Née à 1 h du matin, 55 cours Lieutaud, fille d'Amédée Marius Mathieu, entrepreneur de peinture, et de Marie Victoire Angélique Girard, sans profession, mariés. Prénoms lus dans l'acte : Marie Thérèse Gabrielle Charlotte. Date confirmée par l'acte (un arbre Geneanet donnait déjà le 25/03/1885).
 2 OBJE @M_act_59@
 1 RESI
 2 DATE 1885
 2 PLAC Marseille
-2 ADDR Cours Lieutaud
+2 ADDR 55 Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
 1 RESI
@@ -3612,7 +3609,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (vue 36, n° 197) : numéro de la maison du cours Lieutaud et âges des parents (28 et 24 ans lus) à relire sur l'image HD. Décès et mariage éventuel à rechercher (encore « Mlle » en 1934-1935).
+2 CONT Acte de naissance (vue 36, n° 197) : âges des parents (28 et 24 ans lus) à relire sur l'image HD. Décès et mariage éventuel à rechercher (encore « Mlle » en 1934-1935).
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 2 OBJE @M_act_58@
@@ -4852,6 +4849,11 @@
 1 FILE /api/media/serve/media/acts/M_act_6/329e6631-ddaf-4cff-81fe-fc6503cfd252.jpg
 2 FORM jpeg
 1 NOTE Acte de mariage
+1 _MEDIA_KIND ACTE
+0 @M_act_60@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_60/13171cc1-55f2-4b9f-9956-085ee1bc302b.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
 1 _MEDIA_KIND ACTE
 0 @M_act_7@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_7/dcee30d6-9724-421b-b0fe-e65466717933.jpg
