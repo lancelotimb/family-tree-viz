@@ -443,6 +443,17 @@ export function ProfilePanel({
                   </section>
                 ) : null}
 
+                {profile.researchNotes.trim() ? (
+                  <section className="mb-8">
+                    <h3 className="mb-3 font-serif text-lg text-[#3d3428]">
+                      Notes de recherche
+                    </h3>
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-[#5c5244]">
+                      {profile.researchNotes}
+                    </p>
+                  </section>
+                ) : null}
+
                 <section className="mb-8">
                   <h3 className="mb-3 font-serif text-lg text-[#3d3428]">Relations</h3>
                   {parents.length > 0 && (

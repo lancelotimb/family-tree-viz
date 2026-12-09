@@ -39,6 +39,7 @@ export type PersonFormData = {
   residences: ResidenceFormData[];
   occupation: string;
   biography: string;
+  researchNotes: string;
   famc: string | null;
 };
 
@@ -188,6 +189,7 @@ export function individualToFormData(individual: Individual): PersonFormData {
     residences: individual.residences.map(residenceToForm),
     occupation: individual.occupation,
     biography: individual.biography,
+    researchNotes: individual.researchNotes,
     famc: individual.famc,
   };
 }
@@ -223,6 +225,7 @@ export function formDataToIndividual(id: string, data: PersonFormData): Individu
     residences,
     occupation: data.occupation.trim(),
     biography: data.biography.trim(),
+    researchNotes: data.researchNotes.trim(),
     otherSources: [] as OtherSource[],
     avatarUrl: "",
     fams: [] as string[],

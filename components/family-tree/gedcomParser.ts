@@ -8,7 +8,7 @@ import type {
   Residence,
   Union,
 } from "./types";
-import { parseMultilineText } from "./gedcomText";
+import { parseMultilineText, splitPersonNote } from "./gedcomText";
 
 type GedcomNode = {
   level: number;
@@ -391,10 +391,12 @@ function parseIndividual(node: GedcomNode, lookup: SourceLookup): Individual {
       .map((n) => parseMultilineText(n).trim())
       .filter(Boolean)
       .join(", "),
-    biography: childrenWith(node, "NOTE")
-      .map((n) => parseMultilineText(n))
-      .join(" ")
-      .trim(),
+    ...splitPersonNote(
+      childrenWith(node, "NOTE")
+        .map((n) => parseMultilineText(n))
+        .join("\n\n")
+        .trim(),
+    ),
     otherSources: parseOtherSources(node),
     avatarUrl: child(node, "_AVATAR")?.value ?? "",
     fams: childrenWith(node, "FAMS").map((c) => stripPointer(c.value ?? "")),

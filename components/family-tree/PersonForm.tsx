@@ -52,6 +52,7 @@ const emptyForm: PersonFormData = {
   residences: [],
   occupation: "",
   biography: "",
+  researchNotes: "",
   famc: null,
 };
 
@@ -471,6 +472,15 @@ function PersonForm({
           value={form.biography}
           onChange={(e) => updateField("biography", e.target.value)}
           className={`${inputClass} min-h-24 resize-y`}
+        />
+      </Field>
+
+      <Field label="Notes de recherche">
+        <textarea
+          value={form.researchNotes}
+          onChange={(e) => updateField("researchNotes", e.target.value)}
+          className={`${inputClass} min-h-24 resize-y`}
+          placeholder="Pistes, actes à retrouver, incohérences… destinées à qui continue les recherches"
         />
       </Field>
 

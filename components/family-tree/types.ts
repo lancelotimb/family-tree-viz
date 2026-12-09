@@ -80,7 +80,16 @@ export type Individual = {
   residences: Residence[];
   /** Occupation / métier (GEDCOM `OCCU`). */
   occupation: string;
+  /**
+   * Narrative biography part of the person-level GEDCOM `NOTE`
+   * (before `-- NOTES DE RECHERCHE --` when present).
+   */
   biography: string;
+  /**
+   * Research leads for people continuing the genealogy work.
+   * Stored after `-- NOTES DE RECHERCHE --` in the same person-level `NOTE`.
+   */
+  researchNotes: string;
   /** Extra citations beyond vital events (custom GEDCOM `_OSRC`). */
   otherSources: OtherSource[];
   avatarUrl: string;

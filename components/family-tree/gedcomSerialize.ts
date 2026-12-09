@@ -8,7 +8,7 @@ import type {
   Union,
 } from "./types";
 import { allGivenNames } from "./gedcomParser";
-import { writeMultilineText } from "./gedcomText";
+import { joinPersonNote, writeMultilineText } from "./gedcomText";
 
 const DEFAULT_HEAD = `0 HEAD
 1 SOUR family-tree-viz
@@ -134,7 +134,12 @@ function writeIndividual(
     writeResidence(lines, 1, residence);
   }
   writeMultilineText(lines, 1, "OCCU", individual.occupation);
-  writeMultilineText(lines, 1, "NOTE", individual.biography);
+  writeMultilineText(
+    lines,
+    1,
+    "NOTE",
+    joinPersonNote(individual.biography, individual.researchNotes),
+  );
   if (individual.avatarUrl.trim()) {
     lines.push(`1 _AVATAR ${individual.avatarUrl.trim()}`);
   }

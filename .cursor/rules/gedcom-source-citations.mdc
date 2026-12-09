@@ -23,9 +23,21 @@ AD13, 201 E 4256, Marseille, naissances, octobre 1860, registre 7, vue 11 (page 
 - ❌ Pas de détail narratif long (témoins, professions, adresse, tables décennales…) dans la citation
 - ✅ Le lien (`WWW`) pointe vers la vue / l’image ; la cote courte suffit à retrouver l’acte
 
-## Infos importantes → biographie ou notes
+## Infos importantes hors de `SOUR`
 
-Si des éléments tirés de l’acte sont utiles (filiation, profession, adresse, témoins, mentions marginales, incohérences, pistes de recherche…), les mettre de façon concise hors du champ source, pour pouvoir les retrier ensuite :
+Si des éléments tirés de l’acte sont utiles, les mettre de façon concise hors du champ source :
 
-- dans la **biographie** de la personne quand c’est le bon endroit ;
-- ou dans le champ **notes** de l’événement s’il en a un — notamment pour l’**inhumation** (tombeau, cercueil, observations du registre, etc.).
+- dans le champ **notes** de l’événement s’il en a un — notamment pour l’**inhumation** (tombeau, cercueil, observations du registre, etc.) ;
+- sinon dans la **biographie** ou les **notes de recherche** de la personne (voir ci-dessous).
+
+## Biographie vs notes de recherche (`NOTE` individu)
+
+Le `NOTE` au niveau de la personne a **deux parties**, séparées par `-- NOTES DE RECHERCHE --`. Ne pas les mélanger.
+
+- **Biographie** (texte *avant* le marqueur) : faits établis et récit utile au lecteur — parcours, contexte familial, filiation confirmée, profession, adresses, témoins quand ils font partie de l’histoire, etc.
+- **Notes de recherche** (texte *après* le marqueur) : pistes adressées à qui continue les recherches — actes à retrouver, lectures à confirmer, incohérences, questions ouvertes, prochaines étapes, etc.
+
+❌ Ne pas mettre des pistes / « à vérifier » dans la biographie.
+❌ Ne pas mettre du récit biographique dans les notes de recherche.
+
+En édition manuelle du GEDCOM : biographie d’abord ; s’il y a des notes de recherche, ajouter `\n\n-- NOTES DE RECHERCHE --\n\n` puis ces notes. L’UI affiche deux sections distinctes.

@@ -1,0 +1,29 @@
+---
+description: Mettre à jour les adresses / résidences (RESI) dès qu’une adresse apparaît dans un acte ou un article
+globs: data/family-tree.ged,scripts/*gedcom*,lib/gedcomStore.ts
+alwaysApply: true
+---
+
+# Résidences / adresses (`RESI`)
+
+Dès qu’une adresse ou un domicile apparaît dans un acte, un avis de journal, un matricule ou une autre source en cours de traitement, **mettre à jour les `RESI` des personnes concernées** dans la même édition — ne pas laisser l’adresse uniquement dans la biographie ou la note d’événement.
+
+## Règles
+
+- **Ajouter** un `RESI` si cette adresse n’est pas déjà enregistrée pour la personne.
+- **Compléter / étendre la plage de dates** si la même adresse existe déjà (ex. `1857` → `FROM 1857 TO 1862`, ou élargir un `FROM … TO …` quand une attestation plus ancienne ou plus récente apparaît). Préférer le format GEDCOM : `YYYY` ou `FROM YYYY TO YYYY`.
+- Renseigner `PLAC`, `ADDR`, et si connus `CITY` / `POST` / `CTRY`.
+- **Propager au foyer quand c’est justifié** : si un enfant habitait chez ses parents (naissance, décès « au domicile familial », mariage « domicilié chez ses père et mère », etc.), ajouter ou étendre aussi cette adresse chez les **parents** (et inversement pour conjoint / enfants co-résidents quand la source l’implique). Ne le faire que si la source appuie la cohabitation ; ne pas inventer.
+- ❌ Ne pas créer de doublons `RESI` pour la même adresse quand élargir la période suffit.
+
+## Exemple
+
+```
+1 RESI
+2 DATE FROM 1862 TO 1889
+2 PLAC Marseille
+2 ADDR 32 Rue Belsunce
+3 CITY Marseille
+3 POST 13001
+3 CTRY France
+```
