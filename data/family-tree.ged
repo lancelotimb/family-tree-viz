@@ -3239,8 +3239,8 @@
 2 ADDR Quartier Saint-Pierre
 2 SOUR AM Marseille, 1 E 1854, décès 1889, registre 8, vue 188 (page de gauche), acte n° 1114 (déclaré le 27/12/1889).
 3 WWW https://archives.marseille.fr/ark:/82766/504791.3165509/daogrp/0/188
-2 SOUR Le Petit Marseillais, 26/12/1889, p. 3, avis de décès d'Amédée Mathieu.
-2 NOTE Décédé à 8 h du matin, au quartier Saint-Pierre (lieu d'internement des aliénés ; établissement non nommé par l'acte). L'acte le dit domicilié rue Consolat 101, époux de Marie Victoire Angéline Girard ; déclarants : deux employés domiciliés au même quartier.
+2 NOTE Décédé à 8 h du matin, au quartier Saint-Pierre, probablement à l'asile public d'aliénés de Saint-Pierre (établissement non nommé par l'acte). L'acte le dit peintre, domicilié rue Consolat 101, époux de Marie Victoire Angéline Girard ; déclarants : deux employés domiciliés au même quartier.
+2 OBJE @M_act_54@
 1 BURI
 2 DATE 27/12/1889
 2 PLAC Cimetière Saint-Pierre, Marseille
@@ -3273,10 +3273,10 @@
 2 ADDR 2e canton, 44 rue Reynard (sur le matricule de son fils)
 3 CITY Marseille
 3 CTRY France
-1 OCCU Entrepreneur
+1 OCCU Entrepreneur, Peintre (1889)
 1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
 2 CONT 
-2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où l'on interne les aliénés (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, sans que l'asile soit nommé. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
+2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre, très probablement son lieu de décès (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, l'établissement n'étant pas nommé. L'acte de décès le dit peintre, comme son père en 1856 (« artiste peintre »), alors que son acte de mariage de 1884 le dit entrepreneur. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
@@ -3284,9 +3284,9 @@
 2 CONT 
 2 CONT Acte de naissance (vue 135, acte n° 743) : âges des parents, heure exacte de la naissance et éventuelles mentions marginales à relire sur l'image HD. Il n'est pas repéré dans la table décennale 1853-1862 (3 E 64, lettres H à P, vue 168), qui ne donne qu'un Mathieu, « Anne Jeanne », au 05/07/1856 : l'acte est du 14/07/1856, la table est probablement incomplète pour cette entrée. Image HD à télécharger : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_0954/AC13055_1MI_EC_0954_0135.jpg/full/full/0/default.jpg
 2 CONT 
-2 CONT Acte de décès (vue 188, acte n° 1114) : profession (lecture incertaine, peut-être « peintre », ce qui ne correspond pas à « entrepreneur »), âge (« trente-deux ans » lu, alors qu'il avait 33 ans) et noms des déclarants à relire sur l'image HD ; établissement exact à identifier (asile d'aliénés de Marseille ?). Image HD : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_1854/AC13055_1MI_EC_1854_0188.jpg/full/full/0/default.jpg
+2 CONT Acte de décès (vue 188, acte n° 1114) : âge (« trente-deux ans » lu, alors qu'il avait 33 ans) et noms des déclarants à relire sur l'image HD ; établissement exact à confirmer (asile public d'aliénés de Saint-Pierre, très probable). Image HD : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_1854/AC13055_1MI_EC_1854_0188.jpg/full/full/0/default.jpg
 2 CONT 
-2 CONT Dossier d'internement à chercher (registres de l'asile, certificats médicaux) pour la date d'entrée et le motif.
+2 CONT Dossier d'internement à chercher (AD13 : fonds hospitaliers de l'asile Saint-Pierre ; registres des internés d'office, préfecture) pour la date d'entrée et le motif.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 2 OBJE @M_act_40@
@@ -4500,6 +4500,11 @@
 1 FILE /api/media/serve/media/acts/M_act_53/70ed340f-77dc-4da8-987c-c66faa5ab96f.jpg
 2 FORM jpeg
 1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_54@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_54/43858533-622d-4a76-abca-5e8a64789249.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
 1 _MEDIA_KIND ACTE
 0 @M_act_6@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_6/329e6631-ddaf-4cff-81fe-fc6503cfd252.jpg
