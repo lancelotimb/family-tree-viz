@@ -55,5 +55,6 @@ Whenever an occupation or trade appears in an act, newspaper notice, matricule, 
 - **Add** the occupation to `OCCU` if it is not already recorded for the person.
 - **Add / extend attestation years** when known (e.g. `Avocat` → `Avocat (1896)`, or `Avocat (1896)` → `Avocat (1896, 1898)`).
 - Keep distinct occupations on the **same** `OCCU` line, comma-separated (e.g. `Caissier (1814, 1817), Layetier (1837)`), rather than multiple `OCCU` tags.
+- If the source says **« sans profession »** (or equivalent), record that in `OCCU` too (e.g. `Sans profession` / `Sans profession (1896)`) — it shows the occupation was looked up / noted, not omitted by mistake.
 - Propagate to **parents, spouse, witnesses, informants**, etc. when the source also states their occupation — not only the main person of the act.
 - Do **not** invent occupations absent from the source; do **not** duplicate the same occupation without a useful new year.
