@@ -5,7 +5,7 @@ import {
   type FamilyBranch,
 } from "./branchPalette";
 import { FAMILY_GEDCOM, parseGedcom } from "./gedcom";
-import { getLayoutMetrics } from "./layoutConstants";
+import { getLayoutMetrics, UNION_SIZE } from "./layoutConstants";
 import type {
   FamilyGraph,
   FamilyNodeData,
@@ -753,6 +753,25 @@ function unionFamilyName(union: Union): string {
   return partnerFamilyName ?? "UNKNOWN";
 }
 
+/**
+ * Center of a rendered node. Person cards are positioned by their top-left.
+ * Marriage anchors use `origin: [0.5, 0]`, so `position.x` is already the
+ * horizontal center — the year label can widen the node without shifting it.
+ */
+export function flowNodeCenter(
+  node: Pick<Node, "position" | "origin" | "width" | "height" | "measured">,
+  fallback: { width: number; height: number },
+): { x: number; y: number } {
+  const originX = node.origin?.[0] ?? 0;
+  const originY = node.origin?.[1] ?? 0;
+  const width = node.width ?? node.measured?.width ?? fallback.width;
+  const height = node.height ?? node.measured?.height ?? fallback.height;
+  return {
+    x: node.position.x + width * (0.5 - originX),
+    y: node.position.y + height * (0.5 - originY),
+  };
+}
+
 function unionData(union: Union): UnionNodeData {
   const familyName = unionFamilyName(union);
   return {
@@ -787,7 +806,12 @@ export function buildFlowNodes(
     nodes.push({
       id: unionNodeId(union.id),
       type: "union",
-      position: { x: pos.x, y: pos.y },
+      // Layout stores the top-left of a UNION_SIZE box. Anchor the rendered
+      // node on that box's top-center so a marriage year (which makes the
+      // node wider than 28px) stays centered on the same x as the child edge.
+      origin: [0.5, 0],
+      position: { x: pos.x + UNION_SIZE / 2, y: pos.y },
+      initialWidth: UNION_SIZE,
       data: unionData(union),
       draggable: false,
       selectable: false,

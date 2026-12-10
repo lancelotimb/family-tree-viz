@@ -53,6 +53,7 @@ import {
   buildFlowEdges,
   buildFlowNodes,
   familyBranches,
+  flowNodeCenter,
   getFamilyHighlight,
   getLineagePersonIds,
   getLineagePersonIdsForUnion,
@@ -896,10 +897,10 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
         const metrics = getLayoutMetrics(
           nodeData.kind === "person" ? (nodeData.showNamesOnly ?? false) : false,
         );
-        const width = node.width ?? node.measured?.width ?? metrics.nodeWidth;
-        const height = node.height ?? node.measured?.height ?? metrics.nodeHeight;
-        const centerX = node.position.x + width / 2;
-        const centerY = node.position.y + height / 2;
+        const { x: centerX, y: centerY } = flowNodeCenter(node, {
+          width: metrics.nodeWidth,
+          height: metrics.nodeHeight,
+        });
         void setCenter(centerX, centerY, {
           zoom: PERSON_FOCUS_ZOOM,
           duration: PERSON_FOCUS_DURATION_MS,
