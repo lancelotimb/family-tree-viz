@@ -162,6 +162,7 @@
 1 OBJE @M_pdf_a07b87e80cb603_24@
 1 OBJE @M_pdf_a4afda144a58d1_57@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_01@
 1 OBJE @M_scan2026_09@
 1 FAMC @F_Darodes_5@
 0 @D_ACostes@ INDI
@@ -2325,6 +2326,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Emm_MH@
 1 FAMC @F_Jean_Janine@
 0 @I_EPrioron@ INDI
@@ -2619,6 +2621,7 @@
 1 BIRT
 2 DATE 1966
 1 OBJE @M_pdf_44a573fd21e35e_56@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_JM_MA@
 1 FAMC @F_Jean_Janine@
 0 @I_JRaoux@ INDI
@@ -2802,6 +2805,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_MC_Pierre@
 1 FAMC @F_Jean_Janine@
 0 @I_MClap@ INDI
@@ -3067,6 +3071,7 @@
 2 DATE 1962
 1 OBJE @M_pdf_44a573fd21e35e_56@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Pas_Pat@
 1 FAMC @F_Jean_Janine@
 0 @I_Pat@ INDI
@@ -3081,6 +3086,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Pat_Odile@
 1 FAMC @F_Jean_Janine@
 0 @I_Paul1@ INDI
@@ -3182,6 +3188,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Phi_Ros@
 1 FAMC @F_Jean_Janine@
 0 @I_Philomene@ INDI
@@ -5951,6 +5958,7 @@
 2 FORM jpeg
 1 NOTE La Tour, 1938.
 1 DATE 1938
+1 _TAG @D_A2@
 0 @M_scan2026_02@ OBJE
 1 FILE /api/media/serve/media/gallery/M_scan2026_02/ff8b5fcd-f6b1-4061-afe1-19f45a5535bb.jpg
 2 FORM jpeg
@@ -5970,6 +5978,12 @@
 1 FILE /api/media/serve/media/gallery/M_scan2026_05/b97e4be9-7c09-4f1d-aa9a-ab741b7bccb1.jpg
 2 FORM jpeg
 1 NOTE Les cousins IMBERTON et GAYDON.
+1 _TAG @I_MC@
+1 _TAG @I_Pat@
+1 _TAG @I_Phi@
+1 _TAG @I_Emm@
+1 _TAG @I_Pas@
+1 _TAG @I_JM@
 0 @M_scan2026_06@ OBJE
 1 FILE /api/media/serve/media/gallery/M_scan2026_06/68c14d9a-132e-4f69-9c86-4a70048324b6.jpg
 2 FORM jpeg
