@@ -320,8 +320,8 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
               ) : null}
 
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-serif text-lg text-[#3d3428]">
-                  <Users className="h-4 w-4 text-[#a8957a]" aria-hidden />
+                <h3 className="mb-3 flex items-baseline gap-2 font-serif text-lg text-[#3d3428]">
+                  <Users className="h-4 w-4 shrink-0 self-center text-[#a8957a]" aria-hidden />
                   Personnes inhumées
                   <span className="text-sm font-sans font-normal text-[#8b7d6b]">
                     ({buriedPeople.length})
