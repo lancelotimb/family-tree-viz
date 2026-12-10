@@ -1474,25 +1474,59 @@
 2 SURN BLANCHARD
 1 SEX F
 1 BIRT
-2 DATE 1930
+2 DATE 16/01/1930
 2 PLAC Marseille
 2 SOUR AD13, 6 M 507, Marseille, recensement 1931, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4, vue 5.
 3 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
+2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
+3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
+1 DEAT
+2 DATE 05/02/2009
+2 PLAC Forest, Bruxelles, Belgique
+2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
+3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
 1 RESI
 2 DATE 1931
 2 PLAC Marseille
 2 ADDR 196 Rue Paradis
 3 CITY Marseille
 3 CTRY France
+1 RESI
+2 DATE 2009
+2 PLAC Forest, Bruxelles
+2 ADDR Forest (1190)
+3 CITY Forest
+3 POST 1190
+3 CTRY Belgique
 1 OCCU Sans profession (1931)
-1 NOTE Fille de Jean Louis Auguste Eudoxe Blanchard, médecin, et de Félicie Thérèse Leccia. Née en 1930 à Marseille, elle vit en 1931 avec ses parents au 196 rue Paradis.
+1 NOTE Fille de Jean Louis Auguste Eudoxe Blanchard, médecin, et de Félicie Thérèse Leccia. Née le 16 janvier 1930 à Marseille, elle vit en 1931 avec ses parents au 196 rue Paradis. Elle épouse Georges Jolly, dont elle est veuve à sa mort. Domiciliée à Forest (Bruxelles), elle y meurt le 5 février 2009, à 79 ans.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance à demander à l'état civil de Marseille (copie intégrale avec mentions marginales ; date exacte inconnue, les naissances ne sont en ligne que jusqu'en 1925). Aucun décès à son nom trouvé sur Geneanet : elle est peut-être encore en vie. Piste de contact : l'arbre Geneanet « leccias » (Pierre Leccia), où elle apparaît masquée.
+2 CONT Acte de naissance à demander à l'état civil de Marseille (copie intégrale avec mentions marginales, qui devraient donner la date et le lieu du mariage). Acte de décès à demander à la commune de Forest (Belgique). Date et lieu du mariage avec Georges Jolly à trouver ; descendance éventuelle inconnue. Piste de contact : l'arbre Geneanet « leccias » (Pierre Leccia).
 1 _OSRC Recensement de 1931, Marseille, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4 (AD13, 6 M 507, vue 5)
 2 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
+1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
+2 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
 1 FAMC @F_Blanchard_Leccia@
+1 FAMS @F_Jolly_Blanchard@
+0 @G_GeorgesJolly@ INDI
+1 NAME Georges /JOLLY/
+2 GIVN Georges
+2 SURN JOLLY
+1 SEX M
+1 DEAT
+2 NOTE Avant le 05/02/2009 : Gisèle Blanchard est dite veuve à son décès.
+2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
+3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
+1 NOTE Époux de Gisèle Blanchard. Mort avant elle (avant février 2009).
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Naissance, décès et mariage à retrouver.
+1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
+2 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
+1 FAMS @F_Jolly_Blanchard@
 0 @G_JeanBlanchard@ INDI
 1 NAME Jean Louis Auguste Eudoxe /BLANCHARD/
 2 GIVN Jean Louis Auguste Eudoxe
@@ -4223,6 +4257,11 @@
 3 WWW https://www.archives13.fr/ark:/40700/vta47c5214b9617bbba/daogrp/0/layout:table
 2 NOTE Concorde avec les avis de messe pour Mme veuve Charles Girard : « Mlle Marguerite Girard » le 08/11/1895, « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896.
 2 OBJE @M_act_36@
+0 @F_Jolly_Blanchard@ FAM
+1 HUSB @G_GeorgesJolly@
+1 WIFE @G_GiseleBlanchard@
+1 MARR
+2 NOTE Date et lieu inconnus.
 0 @F_Blanchard_Leccia@ FAM
 1 HUSB @G_JeanBlanchard@
 1 WIFE @G_FelicieLeccia@
