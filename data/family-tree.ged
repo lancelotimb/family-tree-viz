@@ -1358,7 +1358,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Nom de la mère et ses ascendants à relever (relecture de l'acte n° 6 : nom de famille de Marthe Thérèse Léocadie à confirmer ; le mariage des parents n'est pas dans les registres de Volonne 1893-1926 vérifiés, il a pu avoir lieu dans la commune de l'épouse ou en Corse, le nom Leccia étant d'origine corse). Joseph Antoine Leccia, brigadier à la 15e légion bis de gendarmerie, est cité à Volonne dans le Journal militaire officiel (nomination datée du 27/04/1903 ou 1908 selon les listes) : voir son dossier de gendarme (SHD Vincennes, série Gd) pour ses postes et son état civil. Décès du 31/12/1987 à Forcalquier : donnée Geneanet non vérifiée, acte à demander à la mairie de Forcalquier (ou mention marginale sur l'acte de naissance, absente de la mention lue). Une fille du couple, née avant 1931 d'après Geneanet et peut-être encore vivante, n'est volontairement pas enregistrée.
+2 CONT Nom de la mère et ses ascendants à relever (relecture de l'acte n° 6 : nom de famille de Marthe Thérèse Léocadie à confirmer ; le mariage des parents n'est pas dans les registres de Volonne 1893-1926 vérifiés, il a pu avoir lieu dans la commune de l'épouse ou en Corse, le nom Leccia étant d'origine corse). Joseph Antoine Leccia, brigadier à la 15e légion bis de gendarmerie, est cité à Volonne dans le Journal militaire officiel (nomination datée du 27/04/1903 ou 1908 selon les listes) : voir son dossier de gendarme (SHD Vincennes, série Gd) pour ses postes et son état civil. Décès du 31/12/1987 à Forcalquier : donnée Geneanet non vérifiée, acte à demander à la mairie de Forcalquier (ou mention marginale sur l'acte de naissance, absente de la mention lue).
 1 _OSRC Recensement de 1931, Marseille, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4 (AD13, 6 M 507, vue 5)
 2 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
 1 FAMS @F_Blanchard_Leccia@
@@ -1468,6 +1468,31 @@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
 1 FAMS @F_Isa_JC@
 1 FAMC @F_Monique_Joseph@
+0 @G_GiseleBlanchard@ INDI
+1 NAME Gisèle /BLANCHARD/
+2 GIVN Gisèle
+2 SURN BLANCHARD
+1 SEX F
+1 BIRT
+2 DATE 1930
+2 PLAC Marseille
+2 SOUR AD13, 6 M 507, Marseille, recensement 1931, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4, vue 5.
+3 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
+1 RESI
+2 DATE 1931
+2 PLAC Marseille
+2 ADDR 196 Rue Paradis
+3 CITY Marseille
+3 CTRY France
+1 OCCU Sans profession (1931)
+1 NOTE Fille de Jean Louis Auguste Eudoxe Blanchard, médecin, et de Félicie Thérèse Leccia. Née en 1930 à Marseille, elle vit en 1931 avec ses parents au 196 rue Paradis.
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Acte de naissance à demander à l'état civil de Marseille (copie intégrale avec mentions marginales ; date exacte inconnue, les naissances ne sont en ligne que jusqu'en 1925). Aucun décès à son nom trouvé sur Geneanet : elle est peut-être encore en vie. Piste de contact : l'arbre Geneanet « leccias » (Pierre Leccia), où elle apparaît masquée.
+1 _OSRC Recensement de 1931, Marseille, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4 (AD13, 6 M 507, vue 5)
+2 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
+1 FAMC @F_Blanchard_Leccia@
 0 @G_JeanBlanchard@ INDI
 1 NAME Jean Louis Auguste Eudoxe /BLANCHARD/
 2 GIVN Jean Louis Auguste Eudoxe
@@ -4199,6 +4224,7 @@
 0 @F_Blanchard_Leccia@ FAM
 1 HUSB @G_JeanBlanchard@
 1 WIFE @G_FelicieLeccia@
+1 CHIL @G_GiseleBlanchard@
 1 MARR
 2 DATE 12/12/1928
 2 PLAC Marseille
