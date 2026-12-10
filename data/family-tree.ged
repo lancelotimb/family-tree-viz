@@ -3630,20 +3630,44 @@
 2 ADDR 44 Rue Reynard
 3 CITY Marseille
 1 RESI
+2 DATE 1913
+2 PLAC Sfax
+2 ADDR Hôtel de France
+3 CITY Sfax
+3 CTRY Tunisie
+1 RESI
+2 DATE FROM 1919 TO 1929
+2 PLAC La Goulette
+2 ADDR École primaire de filles
+3 CITY La Goulette
+3 CTRY Tunisie
+1 RESI
+2 DATE 1929
+2 PLAC Marseille
+2 ADDR 4 Avenue Pedeli
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1930
+2 PLAC Marseille
+2 ADDR 10 Boulevard Bompard
+3 CITY Marseille
+3 CTRY France
+1 RESI
 2 DATE 1958
 2 PLAC Marseille
 2 ADDR 163 Rue Breteuil
 3 CITY Marseille
 3 CTRY France
-1 OCCU Chef d'orchestre, Employé (1913)
+1 OCCU Chef d'orchestre, Employé (1913), Employé d'hôtel (1913)
 1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte n° 164 du 27/03/1913). Employé et domicilié 44 rue Reynard à Marseille lors de son mariage ; ses deux parents étaient déjà décédés. Mort à Marseille le 16/11/1958, à 72 ans, la même année que sa sœur Marie. Domicilié 163 rue Breteuil, il est inhumé le 18/11/1958 au cimetière Saint-Pierre, dans le tombeau de la famille Girard.
 2 CONT 
-2 CONT Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie).
+2 CONT Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie). Blessé le 08/09/1914 (Meuse) ; front français de novembre 1914 à juin 1915, puis front marocain de juillet 1915 à mars 1919. Il réside à Sfax en octobre 1913, employé à l'hôtel de France, puis à La Goulette à partir du 22/03/1919, à l'école primaire de filles. Affecté à la subdivision de Tunis le 31/08/1920, il rentre à Marseille en août 1929 (4 avenue Pedeli), puis habite 10 boulevard Bompard en juillet 1930.
 2 CONT En 1898, « M. Ferdinand Mathieu » figure dans l'avis de décès de sa tante Elise Imberton née Girard.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (vue 72, n° 398) : âge de la mère et déclarants à relire (domicile des parents : 55 cours Lieutaud). Acte de mariage n° 164 (27/03/1913) retrouvé via la base nominative des AM Marseille. La table décennale 3 E 133 indique « 27 mai » et « Chazeyre » : lectures erronées ou variantes à ignorer. Acte de décès (Marseille, 16/11/1958) à demander à la mairie. Date du retour de La Goulette (Tunisie, 1919) à Marseille inconnue.
+2 CONT Acte de naissance (vue 72, n° 398) : âge de la mère et déclarants à relire (domicile des parents : 55 cours Lieutaud). Acte de mariage n° 164 (27/03/1913) retrouvé via la base nominative des AM Marseille. La table décennale 3 E 133 indique « 27 mai » et « Chazeyre » : lectures erronées ou variantes à ignorer. Acte de décès (Marseille, 16/11/1958) à demander à la mairie. Fiche matricule relue en 12/2026 : aucune mention d'épouse ni d'enfant. À confirmer : nom de l'avenue en 1929 (lu « Pedeli »), lieu de la blessure (lu « Seraucourt », Meuse), ligne de La Goulette (la mention de l'école de filles désigne probablement le poste d'institutrice de Jeanne).
 1 _OSRC AD13, 1 R 1247, registre matricule, classe 1906, subdivision de Marseille, matricule n° 1367
 2 WWW https://www.archives13.fr/ark:/40700/vtae930b25a092591a2/daogrp/0/layout:table
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
@@ -3679,12 +3703,18 @@
 2 ADDR 53 Rue Reynard
 3 CITY Marseille
 3 CTRY France
+1 RESI
+2 DATE FROM 1919 TO 1929
+2 PLAC La Goulette
+2 ADDR École primaire de filles
+3 CITY La Goulette
+3 CTRY Tunisie
 1 OCCU Institutrice (1913)
-1 NOTE Née à Marseille le 10/10/1889, 51 rue Saint-Suffren, fille de Théophile Louis Chareyre, employé (32 ans), et de Rose Olympe Olive Besson, modiste (29 ans). Institutrice, domiciliée 53 rue Reynard avec ses parents ; épouse Ferdinand Antoine Mathieu à Marseille le 27/03/1913 (acte n° 164, sans contrat de mariage). Morte à Digne-les-Bains le 13/03/1983, à 93 ans.
+1 NOTE Née à Marseille le 10/10/1889, 51 rue Saint-Suffren, fille de Théophile Louis Chareyre, employé (32 ans), et de Rose Olympe Olive Besson, modiste (29 ans). Institutrice, domiciliée 53 rue Reynard avec ses parents ; épouse Ferdinand Antoine Mathieu à Marseille le 27/03/1913 (acte n° 164, sans contrat de mariage). De 1919 à 1929, le couple réside en Tunisie, à La Goulette, à l'école primaire de filles (fiche matricule de son mari, AD13, 1 R 1247, n° 1367). Morte à Digne-les-Bains le 13/03/1983, à 93 ans.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?). La date du « 10 décembre » lue dans l'acte de mariage est écartée au profit de l'acte de naissance (10 octobre). Numéro de la rue Saint-Suffren (51) à confirmer. Témoin à la naissance : Joseph Olive Besson, 31 ans, commis (parent de la mère ? lien à confirmer). Témoin au mariage : Louis Chareyre, comptable, 53 rue Reynard (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Aucun enfant identifié : l'arbre Geneanet d'Alain Liautaud (https://gw.geneanet.org/aliautaud?lang=fr&n=chareyre&p=jeanne+albertine), consulté en 12/2026, n'en indique pas pour le couple. Piste faible, non vérifiée : Rose Marcelle Mathieu, née à Tunis le 09/11/1919, morte à Quetigny le 14/02/1998 (fichier des décès INSEE) ; seuls le nom, le lieu, la date et les prénoms (Rose comme la mère de Jeanne, Marcelle comme sa sœur) la rapprochent du couple. Son acte de naissance (Tunis, 1919) donnerait ses parents. Inhumation à rechercher (Digne ?) : elle ne semble pas figurer dans la table des inhumations de mars 1983 du cimetière Saint-Pierre à Marseille (AM Marseille, 2052 W 180, vues 52-53, lettre M) ; autres cimetières non consultés. Son mari repose dans le tombeau Girard (Midi carré 11).
+2 CONT Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?). La date du « 10 décembre » lue dans l'acte de mariage est écartée au profit de l'acte de naissance (10 octobre). Numéro de la rue Saint-Suffren (51) à confirmer. Témoin à la naissance : Joseph Olive Besson, 31 ans, commis (parent de la mère ? lien à confirmer). Témoin au mariage : Louis Chareyre, comptable, 53 rue Reynard (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Aucun enfant identifié : l'arbre Geneanet d'Alain Liautaud (https://gw.geneanet.org/aliautaud?lang=fr&n=chareyre&p=jeanne+albertine), consulté en 12/2026, n'en indique pas pour le couple. Piste faible, non vérifiée : Rose Marcelle Mathieu, née à Tunis le 09/11/1919, morte à Quetigny le 14/02/1998 (fichier des décès INSEE) ; seuls le nom, le lieu, la date et les prénoms (Rose comme la mère de Jeanne, Marcelle comme sa sœur) la rapprochent du couple. Son acte de naissance (Tunis, 1919) donnerait ses parents : registre des naissances de la municipalité de Tunis, 13/09-31/12/1919, Archives diplomatiques, 447QO/56 (https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/xc5bkwq64mhz), non vu en ligne. À noter : Ferdinand n'est démobilisé du front marocain que le 17/03/1919, huit mois avant cette naissance, ce qui affaiblit la piste sans l'exclure (permission possible). Inhumation à rechercher (Digne ?) : elle ne semble pas figurer dans la table des inhumations de mars 1983 du cimetière Saint-Pierre à Marseille (AM Marseille, 2052 W 180, vues 52-53, lettre M) ; autres cimetières non consultés. Son mari repose dans le tombeau Girard (Midi carré 11).
 1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
