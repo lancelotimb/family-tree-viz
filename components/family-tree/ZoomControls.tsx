@@ -139,7 +139,7 @@ export function ZoomControls({
                   className="flex w-full items-center gap-2 border-t border-[#e8dfd0] px-3 py-2.5 text-left text-sm text-[#3d3428] hover:bg-[#f5efe4]"
                 >
                   <Landmark className="h-4 w-4 text-[#6b7d5a]" aria-hidden />
-                  Créer un tombeau
+                  Ajouter un tombeau
                 </button>
               ) : null}
             </div>
