@@ -873,18 +873,17 @@
 1 DEAT
 2 DATE 11/11/1931
 2 PLAC Marseille
-2 ADDR 22 Rue Barthélemy
 2 SOUR AM Marseille, décès 1931, acte n° 1191 (décédé à 20 h ; déclaré le 12/11/1931).
 3 WWW https://archives.marseille.fr/ark:/82766/2696125
-2 NOTE Obsèques le vendredi 13/11/1931 (avis de l'Association des anciens élèves du Sacré-Cœur de la rue Barthélemy, Le Petit Marseillais, 13/11/1931).
 2 OBJE @M_act_45@
 1 BURI
 2 DATE 13/11/1931
 2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Intérieur Carré 11, caveau du clergé (face de l'allée Midi des carrés 7-18-19)
+2 ADDR Intérieur Carré 4, caveau du clergé (face de l'allée Midi des carrés 7-18-19)
 2 SOUR AM Marseille, 2049 W 108, Saint-Pierre, registre des inhumations 07/1931-12/1931, folio 151, vue 78 (page de droite), cercueil n° 9423.
 3 WWW https://archives.marseille.fr/ark:/82766/3598191.3598328/daogrp/0/78
-2 NOTE « Girard Albert », 22 rue Barthélemy ; « 74 ans » (en réalité 73) ; cercueil en chêne ; observation « Int. c. 11 (Clergé), face de l'allée Midi des carrés 7-18-19 » : inhumé dans le caveau du clergé, pas dans le tombeau familial. Table : 2052 W 72, vue 32 (tombeaux, folio 151).
+2 NOTE Inhumé dans le caveau du clergé, pas dans le tombeau familial.
+2 OBJE @M_act_67@
 1 RESI
 2 DATE 1857
 2 PLAC Marseille
@@ -907,14 +906,15 @@
 3 POST 13001
 3 CTRY France
 1 OCCU Prêtre, chanoine ; directeur du pensionnat du Sacré-Cœur
-1 NOTE Prêtre : « M. l'abbé Albert Girard » figure parmi les enfants qui font dire les messes pour leur mère, veuve Charles Girard, en 1895 et 1896. C'est le seul abbé de la fratrie.
-2 CONT Il est « l'abbé Girard, directeur du pensionnat du Sacré-Cœur » cité parmi les frères et sœurs dans l'avis de décès d'Elise (1898) : l'Indicateur marseillais de 1895 à 1903 donne « Girard (l'abbé), directeur du Sacré-Cœur, rue Barthélemy 22 », sous l'abbé Sicard, supérieur (ex. 1900, p. 415). Identité confirmée en 1931 : devenu chanoine, il meurt « directeur honoraire du Pensionnat du Sacré-Cœur ».
-2 CONT Déjà « M. le chanoine Albert Girard » dans l'avis de décès de son frère Victor (21/01/1920) et dans les remerciements après le décès de sa sœur Marguerite (18/02/1926).
-2 CONT Décédé le 11/11/1931 à 20 h en son domicile, rue Barthélemy 22 (acte n° 1191 de 1931 : ecclésiastique, célibataire). Avis de décès dans Le Petit Marseillais du 12/11/1931, p. 9 : l'un au nom de Mme veuve Victor Girard (sa belle-sœur) et de la famille, l'autre au nom des professeurs, élèves et anciens élèves du pensionnat. Le 13/11/1931, l'Association des anciens élèves du Sacré-Cœur de la rue Barthélemy invite aux obsèques, le jour même.
+1 NOTE Abbé depuis au moins 1895, il est « l'abbé Girard, directeur du pensionnat du Sacré-Cœur » cité parmi les frères et sœurs dans l'avis de décès d'Elise (1898), sous l'abbé Sicard, supérieur.
+2 CONT Identité confirmée en 1931 : devenu chanoine depuis au moins 1920 (avis de décès de son frère Victor), il meurt « directeur honoraire du Pensionnat du Sacré-Cœur ».
+2 CONT Décédé en 1931 au pensionnat, rue Barthélemy 22, célibataire.
+2 CONT 
+2 CONT Le pensionnat est depuis devenu un établissement scolaire privé.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT À ne pas confondre avec Albert Girard, avocat, chemin de la Corniche 14, cité dans les mêmes annuaires de Marseille.
+2 CONT Mail à envoyer à l'association des anciens du sacré coeur, qui auront peut-être des photos d'archive ! http://sacrecoeur.marseille.free.fr/
 1 _OSRC Avis de décès du chanoine Albert Girard (famille ; professeurs et élèves du Sacré-Cœur), Le Petit Marseillais, 12/11/1931, p. 9
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4917705w/f9.item
 1 _OSRC Avis de l'Association des anciens élèves du Sacré-Cœur (obsèques), Le Petit Marseillais, 13/11/1931
@@ -986,7 +986,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Inhumation non trouvée. En 1850, le cimetière de Marseille était le cimetière catholique Saint-Charles : le cimetière Saint-Pierre n'a ouvert qu'en 1855 et les registres d'inhumation en ligne aux AM Marseille ne commencent qu'en 1858. Il ne peut donc pas avoir été inhumé directement dans le tombeau familial de Saint-Pierre (Midi, carré 11, 2e rangée, n° 11, où sa mère est inhumée en 1895). Un transfert ultérieur de ses restes reste possible mais n'est pas documenté.
+2 CONT Inhumation non trouvée. En 1850, le cimetière de Marseille était le cimetière catholique Saint-Charles : le cimetière Saint-Pierre n'a ouvert qu'en 1855 et les registres d'inhumation en ligne aux AM Marseille ne commencent qu'en 1858. Il ne peut donc pas avoir été inhumé directement dans le tombeau familial de Saint-Pierre. Un transfert ultérieur de ses restes reste possible mais n'est pas documenté.
 2 CONT 
 2 CONT Aucune concession au nom de Girard dans le registre des concessions perpétuelles couvrant juin à novembre 1850 (AM Marseille, 2088 W 15, concessions n° 2707 à 2763, vues 901 à 1006, https://archives.marseille.fr/ark:/82766/3925870.3925964/dao/0/layout:linear) : il a probablement été inhumé en fosse temporaire.
 1 FAMC @F_Girard_1@
@@ -1028,10 +1028,8 @@
 1 DEAT
 2 DATE 27/10/1929
 2 PLAC Marseille
-2 ADDR 80 Boulevard de la Blancarde
 2 SOUR AM Marseille, décès 1929, acte n° 208 (décédée à 11 h ; déclaré le 28/10/1929).
 3 WWW https://archives.marseille.fr/ark:/82766/2675473
-2 NOTE Acte dactylographié : religieuse, célibataire, décédée en son domicile boulevard de la Blancarde 80 (adresse du premier monastère de la Visitation de Marseille, à la Blancarde de 1848 à 1932). Fille de Charles Pierre Gustave Aimé Girard ; le nom de la mère est laissé en blanc (« et de ..... »).
 2 OBJE @M_act_50@
 1 BURI
 2 DATE 29/10/1929
@@ -1039,7 +1037,8 @@
 2 ADDR Est Carré 13, 3e Rangée, Numéro 7
 2 SOUR AM Marseille, 2049 W 104, Saint-Pierre, registre des inhumations 07/1929-12/1929, folio 131, vue 68 (page de droite), cercueil n° 9924.
 3 WWW https://archives.marseille.fr/ark:/82766/3598187.3598324/daogrp/0/68
-2 NOTE « Girard Marie », 80 boulevard Blancarde ; 78 ans ; inhumée le mardi 29/10/1929 ; observation « Est c. 13 – 3 R. – n° 7 » : ni le tombeau familial Girard (Midi c. 11) ni le caveau du clergé ; peut-être une sépulture de la communauté de la Visitation (à vérifier). Table : 2052 W 13, vue 30 (tombeaux, folio 131).
+2 NOTE Sépulture de la communauté de la Visitation
+2 OBJE @M_act_64@
 1 RESI
 2 DATE FROM 1851 TO 1853
 2 PLAC Marseille
@@ -1069,19 +1068,22 @@
 3 POST 13004
 3 CTRY France
 1 OCCU Religieuse de la Visitation
-1 NOTE Fille de Charles Girard et de Béatrix Guion : nommée parmi les enfants qui font dire les messes pour « leur mère », veuve Charles Girard, en 1895 (« Mlle Baptistine Girard ») et 1896 (« Mlle Baptistine Girard, religieuse à la Visitation »).
-2 CONT Née le 24/03/1851 à 5 h du matin, rue Piscatoris n° 16.
-2 CONT En 1898, « Mlle Baptistine Girard, religieuse au premier monastère de la Visitation » (Marseille) figure parmi les frères et sœurs dans l'avis de décès de sa sœur Elise.
-2 CONT Décédée le 27/10/1929 à 11 h en son domicile, boulevard de la Blancarde 80 (premier monastère de la Visitation) ; acte n° 208 de 1929 : religieuse, célibataire.
-2 CONT En religion sœur Marie-Joseph, de la Visitation ; encore vivante en février 1926 (remerciements après le décès de sa sœur Marguerite, Le Petit Marseillais, 18/02/1926, p. 4). Elle n'apparaît donc plus dans les avis de décès de son frère Albert (1931).
-2 CONT Le premier monastère de la Visitation, inauguré à la Blancarde le 16/05/1848, part en 1932 pour Saint-Jérôme (propriété dite Saint-Bruno les Alpines) ; les bâtiments deviennent le lycée Chevreul Blancarde (1934).
+1 NOTE Fille de Charles Girard et de Béatrix Guion, religieuse de la visitation depuis au moins 1895 (nommée parmi les enfants qui font dire les messes pour leur mère, en tant que religieuse).
+2 CONT 
+2 CONT En religion, elle est appelée sœur Marie-Joseph de la Visitation.
+2 CONT 
+2 CONT Décédée le 27/10/1929 au monastère de la Visitation (80 Boulevard de la Blancarde, premier monastère de la Visitation). Elle meurt célibataire.
+2 CONT 
+2 CONT Le premier monastère de la Visitation, inauguré à la Blancarde en 1848, déménage eu après sa mort, en 1932, pour Saint-Jérôme (propriété dite Saint-Bruno les Alpines). Les bâtiments deviennent le lycée Chevreul Blancarde (1934).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Presse : aucun avis de décès ou de remerciements dans Le Petit Marseillais des 28, 29 et 30/10/1929 (lus en entier).
-2 CONT Semaine religieuse de Marseille (titre : « L'Écho de Notre-Dame de la Garde », hebdomadaire, 1881-1944) : non numérisée (vérifié en 12/2026). Exemplaires papier : BnF (8-LC11-635), AD13, AM Marseille, BMVR Alcazar. À dépouiller : numéros de fin octobre à décembre 1929 (nécrologie, « nos morts »). Notice : https://presselocaleancienne.bnf.fr/ark:/12148/cb32760885h
-2 CONT Circulaire de la Visitation : chaque monastère adressait environ tous les trois ans à tout l'ordre une lettre circulaire contenant un « abrégé de la vie et des vertus » des sœurs décédées depuis la précédente. La circulaire du premier monastère de Marseille qui suit octobre 1929 (peut-être la lettre de la supérieure du 12/06/1931 citée par le blog ci-dessus) devrait contenir la notice de sœur Marie-Joseph Girard. Où la chercher : Musée de la Visitation à Moulins (environ 15 000 circulaires, du XVIIe à la fin du XXe siècle, consultables sur demande : https://www.musee-visitation.eu/musee/archives-chercheurs/), archives de la maison mère à Annecy. La BM de Lyon (Numelyo) n'a en ligne que des circulaires marseillaises de 1819 à 1857.
-2 CONT Prochaine étape : écrire au service archives-chercheurs du Musée de la Visitation (Moulins) pour demander la circulaire du premier monastère de Marseille (Blancarde) postérieure à son décès, vers 1930-1932, en précisant : sœur Marie-Joseph (Marie Anne Baptistine Girard), née à Marseille le 24/03/1851, décédée au monastère le 27/10/1929.
+2 CONT Pistes à explorer pour en apprendre plus :
+2 CONT - Semaine religieuse de Marseille (titre : « L'Écho de Notre-Dame de la Garde », hebdomadaire, 1881-1944) : non numérisée (vérifié en 12/2026). Exemplaires papier : BnF (8-LC11-635), AD13, AM Marseille, BMVR Alcazar. À dépouiller : numéros de fin octobre à décembre 1929 (nécrologie, « nos morts »). Notice : https://presselocaleancienne.bnf.fr/ark:/12148/cb32760885h
+2 CONT 
+2 CONT - Circulaire de la Visitation : chaque monastère adressait environ tous les trois ans à tout l'ordre une lettre circulaire contenant un « abrégé de la vie et des vertus » des sœurs décédées depuis la précédente. La circulaire du premier monastère de Marseille qui suit octobre 1929 (peut-être la lettre de la supérieure du 12/06/1931 citée par le blog ci-dessus) devrait contenir la notice de sœur Marie-Joseph Girard. Où la chercher : Musée de la Visitation à Moulins (environ 15 000 circulaires, du XVIIe à la fin du XXe siècle, consultables sur demande : https://www.musee-visitation.eu/musee/archives-chercheurs/), archives de la maison mère à Annecy. La BM de Lyon (Numelyo) n'a en ligne que des circulaires marseillaises de 1819 à 1857.
+2 CONT 
+2 CONT - Prochaine étape : écrire au service archives-chercheurs du Musée de la Visitation (Moulins) pour demander la circulaire du premier monastère de Marseille (Blancarde) postérieure à son décès, vers 1930-1932, en précisant : sœur Marie-Joseph (Marie Anne Baptistine Girard), née à Marseille le 24/03/1851, décédée au monastère le 27/10/1929.
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard (nom de religion), Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 2 OBJE @M_act_58@
@@ -1148,7 +1150,8 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 28, Saint-Pierre, registre des inhumations 01/1889-01/1890, décembre 1889, vue 255 (page de gauche), cercueil n° 9019.
 3 WWW https://archives.marseille.fr/ark:/82766/3598111.3598248/daogrp/0/255
-2 NOTE « Girard, Charles », rue Belsunce 32 ; cercueil en chêne de 1,85 m.
+2 NOTE Cercueil en chêne de 1,85 m.
+2 OBJE @M_act_62@
 1 RESI
 2 DATE 1817
 2 PLAC Marseille
@@ -1183,14 +1186,9 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OCCU Fabricant layetier (1848), Layetier (1849, 1851, 1853, 1857, 1860, 1862, 1865), Propriétaire (1867, 1895), Rentier (1870, 1881, 1884, 1889), Négociant (1899)
+1 OCCU Fabricant layetier (1848), Layetier (1849 --> 1865), Propriétaire/Rentier (1867 --> 1889), Négociant (1899)
 1 NOTE Fabricant layetier lors de son mariage (1848) ; layetier dans les actes de naissance de ses enfants (1849-1865), propriétaire en 1867, rentier dès 1870.
-2 CONT Décédé le 25/12/1889 à 4 h du matin à son domicile, rue Belsunce, âgé de 72 ans, rentier.
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Durées de résidence des enfants mineurs déduites de celles des parents (domicile familial jusqu'à 21 ans), sauf attestation explicite.
-1 OBJE @M_photo_2@
+2 CONT Décédé le 25/12/1889 à son domicile, rue Belsunce, âgé de 72 ans, rentier.
 1 FAMS @F_Girard_1@
 1 FAMC @F_Girard_0@
 0 @G_Charles2@ INDI
@@ -1217,7 +1215,6 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 20, Saint-Pierre, registre des inhumations 01/1881-01/1882, juillet 1881, vue 126 (page de droite, milieu), 27 juillet, cercueil n° 4398.
 3 WWW https://archives.marseille.fr/ark:/82766/3598103.3598240/daogrp/0/126
-2 NOTE « Girard Charles », rue Belsunce 32 ; cercueil en chêne ; observation « Midi C. 11, 2e R. n° 11 ». Même tombeau que sa sœur Victorine (1864) et ses parents.
 2 OBJE @M_act_38@
 1 RESI
 2 DATE FROM 1865 TO 1881
@@ -1226,7 +1223,7 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 NOTE Mort le 26/07/1881 à 1 h du matin, à 15 ans et demi, chez ses père et mère, 32 rue Belsunce (acte n° 226 de 1881) ; sa mère est dite sans profession, son père rentier.
+1 NOTE Mort le en 1881 à 1 h du matin, à 15 ans et demi, chez ses parents, 32 rue Belsunce.
 1 FAMC @F_Girard_1@
 0 @G_Charles3@ INDI
 1 NAME Charles /GAYDON/
@@ -1245,10 +1242,9 @@
 1 BIRT
 2 DATE 03/12/1897
 2 PLAC Marseille
-2 ADDR 20 Rue Farges
 2 SOUR AM Marseille, 1 E 2103, naissances 1897, registre 9, vue 135 (page de gauche), acte n° 789 (née à 16 h ; déclarée le 04/12/1897).
 3 WWW https://archives.marseille.fr/ark:/82766/505040.3165766/daogrp/0/135
-2 NOTE Trouvée dans la table décennale 3 E 105, vue 190 (section 1897) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/190
+2 OBJE @M_act_73@
 1 DEAT
 2 DATE 19/02/1982
 2 PLAC Aubagne
@@ -1260,7 +1256,8 @@
 2 _PLC @P3@
 2 SOUR AM Marseille, 2049 W 209, Saint-Pierre, registre des inhumations 01/1982-06/1982, folio 60, vue 38 (page de gauche), cercueil n° 221 SP.
 3 WWW https://archives.marseille.fr/ark:/82766/3620468.3626898/daogrp/0/38
-2 NOTE « Blanchard Charlotte », venant d'Aubagne ; « 85 ans » (en réalité 84) ; observation « Midi c. 4 – n° 36 » : sépulture de ses parents. Table : 2052 W 178, vue 8 (tombeaux, folio 60).
+2 NOTE Sépulture de ses parents.
+2 OBJE @M_act_75@
 1 RESI
 2 DATE 1897
 2 PLAC Marseille
@@ -1297,12 +1294,10 @@
 2 PLAC Marseille
 2 SOUR AM Marseille, 1 E 1016, naissances 1859, registre 3, vue 4 (page de gauche), acte n° 3 (déclaré le 01/04/1859).
 3 WWW https://archives.marseille.fr/ark:/82766/503950.3164641/daogrp/0/4
-2 NOTE Acte indexé dans la table décennale 1853-1862 (AM Marseille, 3 E 64, lettre O, vue 283 : « 1er avril 1859, registre 3 »). Filiation lue sur l'acte : fille de Jean François Noël Oddo et de Thérèse Euphrosine Perron.
 2 OBJE @M_act_51@
 1 DEAT
 2 DATE 09/03/1942
 2 PLAC Marseille
-2 ADDR 31 Rue Barthélemy
 2 SOUR AM Marseille, décès 1942, acte n° 987 (décédée à 22 h ; déclaré le 10/03/1942).
 3 WWW https://archives.marseille.fr/ark:/82766/2805539
 2 OBJE @M_act_52@
@@ -1313,7 +1308,8 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 129, Saint-Pierre, registre des inhumations 01/1942-06/1942, vue 82 (page de droite), cercueil n° 3485.
 3 WWW https://archives.marseille.fr/ark:/82766/3598212.3598349/daogrp/0/82
-2 NOTE « Oddo Eudoxie », rue Barthélemy 31 ; « 83 ans » (en réalité 82) ; observation « C 11 Midi 2 Rg n° 11 » : inhumée dans le tombeau familial Girard, où repose son mari Victor (1920).
+2 NOTE Inhumée dans le tombeau familial Girard, où repose son mari Victor (1920).
+2 OBJE @M_act_65@
 1 RESI
 2 DATE FROM 1899 TO 1942
 2 PLAC Marseille
@@ -1321,16 +1317,16 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OCCU Sans profession (1942)
-1 NOTE Épouse de Victor Girard (mariage à Marseille, acte n° 343 de 1899). Nom Oddo confirmé par l'acte de mariage, qui la dit fille de Jean François Noël Oddo, et par l'acte de décès de son mari (n° 433 de 1920). Veuve en 1920 ; « Mme veuve Victor Girard » signe encore les avis de 1926 et de 1931 (décès de Marguerite Blanchard et du chanoine Albert Girard). Décédée à Marseille le 09/03/1942 à 22 h en son domicile, 31 rue Barthélemy (acte n° 987 de 1942), à 82 ans, et inhumée le 11/03/1942 au cimetière Saint-Pierre, dans le tombeau familial Girard ; l'acte la dit sans profession, née à Marseille, fille de Jean François Noël Oddo et de Thérèse Euphrosine Perron, veuve de Victor Girard.
+1 OCCU Sans profession
+1 NOTE Épouse de Victor Girard, fille de Jean François Noël Oddo et de Thérèse Euphrosine Perron.
+2 CONT Veuve en 1920, et non remariée jusqu'à au moins 1931 : « Mme veuve Victor Girard » signe encore les avis de 1926 et de 1931 (décès de Marguerite Blanchard et du chanoine Albert Girard).
+2 CONT Décédée à Marseille en 1942 à son domicile, 31 rue Barthélemy et inhumée au cimetière Saint-Pierre, dans le tombeau familial Girard.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Nom de la mère, Thérèse Euphrosine Perron : confirmé par l'acte de naissance (1859) et l'acte de décès (1942) ; reste à la rattacher dans l'arbre avec Jean François Noël Oddo (aucune fiche pour l'instant).
-2 CONT 
 2 CONT Date de naissance : l'acte de décès donne « née à Marseille le 30 mars 1859 », alors que l'acte de naissance (déclaré le 01/04/1859) semble dire « hier » (soit le 31/03) : lecture de l'acte de naissance à confirmer, date 31/03/1859 conservée pour l'instant.
 2 CONT 
-2 CONT Acte de naissance (vue 4, acte n° 3) : professions, âges et domicile des parents ainsi que la mention marginale (mariage 1899 ?) à relire sur l'image HD.
+2 CONT Aucun enfant trouvé pour le couple.
 1 FAMS @F_Girard_Oddo@
 0 @G_FelicieLeccia@ INDI
 1 NAME Félicie Thérèse /LECCIA/
@@ -1393,18 +1389,14 @@
 1 BIRT
 2 DATE 24/04/1868
 2 PLAC Marseille
-2 ADDR 40 Place Saint-Michel
 2 SOUR AM Marseille, 1 E 1233, naissances 1868, registre 3, vue 183 (page de droite), acte n° 1075 (né à 7 h ; déclaré le 24/04/1868).
 3 WWW https://archives.marseille.fr/ark:/82766/504168.3164867/daogrp/0/183
-2 NOTE Acte indexé dans la table décennale 1863-1872 (AM Marseille, 3 E 72, vue 181 : « 24 avril, registre 3 »). Né au domicile de ses parents, 40 place Saint-Michel ; fils de Jules Auguste Blanchard, avocat, 37 ans, et de Marie Joséphine Monique Bruno, 29 ans, sans profession. Déclaré par le père. Prénoms lus « Georges Camille Marie » dans l'acte (« Marius » dans l'acte de mariage de 1896 et l'acte de décès de 1927). Lien (marge de la table décennale) et date confirmés par le mariage de 1896 (AD13, 201 E 5821, vue 33, acte n° 388).
 2 OBJE @M_act_55@
 1 DEAT
 2 DATE 23/04/1927
 2 PLAC Marseille
-2 ADDR 26 Boulevard Perrier
 2 SOUR AM Marseille, décès 1927, acte n° 1009 (décédé à 18 h ; dressé le 24/04/1927).
 3 WWW https://archives.marseille.fr/ark:/82766/2648522
-2 NOTE Décédé la veille de ses 59 ans, en son domicile, 26 boulevard Perrier (écrit « Bd Périer » dans l'acte). L'acte le dit huissier, né à Marseille le 24/04/1868, fils de Jules Auguste Blanchard et de Marie Joséphine Monique Bruno, veuf de Victorine Joséphine Marie Marguerite Girard. Déclaration de Victor Nègre, employé.
 2 OBJE @M_act_56@
 1 BURI
 2 DATE 25/04/1927
@@ -1413,7 +1405,8 @@
 2 _PLC @P3@
 2 SOUR AM Marseille, 2049 W 99, Saint-Pierre, registre des inhumations 01/1927-06/1927, folio 176, vue 90 (page de gauche), cercueil n° 4185.
 3 WWW https://archives.marseille.fr/ark:/82766/3598182.3598319/daogrp/0/90
-2 NOTE « Blanchard Georges », boulevard Périer 26 ; 59 ans ; cercueil en chêne ; observation « Midi c. 4 – n° 36 » : même emplacement que son épouse Marguerite Girard, inhumée en 1926 (Midi c. 4, n° 36), ce qui confirme la sépulture Blanchard. Inhumé le surlendemain de son décès (lundi 25 avril 1927).
+2 NOTE Même emplacement que son épouse Marguerite Girard, inhumée en 1926.
+2 OBJE @M_act_70@
 1 RESI
 2 DATE 1868
 2 PLAC Marseille
@@ -1438,36 +1431,41 @@
 2 ADDR 26 Boulevard Perrier
 3 CITY Marseille
 3 CTRY France
-1 OCCU Avocat (1896), huissier (1897, 1898, 1900, 1904, 1927)
-1 NOTE Fils de feu Jules Auguste Blanchard, avocat, et de Marie Joséphine Monique Bruno (acte de mariage de 1896).
-2 CONT Mari de Marguerite Girard, dit « M. Georges Blanchard » en 1896 et « M. Blanchard, huissier » en 1898 dans les avis de la famille Girard.
-2 CONT Né le 24/04/1868 à Marseille, 40 place Saint-Michel, où ses parents demeuraient (acte n° 1075) ; son père, avocat, avait alors 37 ans, et deux avocats servent de témoins à la déclaration. Avocat lors de son mariage en 1896, puis huissier dès 1897, il le reste jusqu'à sa mort : veuf depuis le 07/02/1926, il décède le 23/04/1927 à 18 h à son domicile du 26 boulevard Perrier, à Marseille, où son épouse était déjà décédée en 1926 (acte n° 1009 de 1927). Il est inhumé le 25/04/1927 au cimetière Saint-Pierre, dans la même sépulture (Midi, carré 4, n° 36) que sa femme.
-2 CONT Père de trois enfants nés au 20 rue Farges puis au 26 boulevard Perrier : Charlotte Marie Victorine (née le 03/12/1897, acte n° 789), Jean Louis Auguste Eudoxe (né le 08/03/1900, acte n° 488) et Albert Marie Joseph Hilarion (né le 17/04/1904, acte n° 609). Ils figurent tous trois dans les remerciements du 18/02/1926 après le décès de leur mère, aux côtés de « M. Georges Blanchard, huissier ».
+1 OCCU Avocat (1896), huissier (1897 --> 1927)
+1 NOTE Fils de Jules Auguste Blanchard, avocat, et de Marie Joséphine Monique Bruno.
+2 CONT Né le 24/04/1868 à Marseille, 40 place Saint-Michel, où ses parents demeuraient ; son père, avocat, avait alors 37 ans.
+2 CONT Avocat lors de son mariage en 1896, puis huissier dès 1897, il le reste jusqu'à sa mort : veuf depuis le 07/02/1926, l'année suivante à son domicile du 26 boulevard Perrier, à Marseille.
 2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Parents à rattacher dans l'arbre (aucune fiche pour l'instant) : Jules Auguste Blanchard, avocat, né vers 1831 (37 ans en avril 1868), mort avant 1896 ; Marie Joséphine Monique Bruno, née à Marseille vers 1839, rentière, morte à Marseille le 01/11/1904 à 23 h, en son domicile, 142 rue Montaux (AM Marseille, décès 1904, acte n° 767, dressé le 02/11/1904 : https://archives.marseille.fr/ark:/82766/2381599), « veuve de Jules Auguste Blanchard, avocat », fille de Hilarion Étienne Bruno et de feu Adèle Bouisson ; l'acte ne cite aucun enfant. Mariage Blanchard-Bruno (avant 1868) et décès de Jules Auguste à retrouver ; fiches à créer pour ces deux parents et pour les parents de Monique.
-2 CONT Tables des inhumations Saint-Pierre (série 2052 W, classées par lettre puis par folio, colonnes « fosses communes » et « tombeaux ») consultées : semestre 07-12/1904 (2052 W 19), aucune entrée Blanchard ni Bruno aux folios 176-177 (début novembre 1904), donc l'inhumation de sa mère reste à localiser (registre 2049 W 54, entre le 02 et le 10/11/1904, vues 90-91, ou autre cimetière) ; elle indiquerait si la sépulture Blanchard (Midi, carré 4, n° 36) existait déjà. Ces tables ne donnent pas l'emplacement de la tombe : pour identifier d'autres personnes inhumées dans cette sépulture, il faut relire les registres (observations « Midi c. 4 n° 36 »). Sa fille Charlotte y a été inhumée en 1982. Table décennale des naissances 1893-1902 (AM Marseille, 3 E 105, lettres A à E : une section par année et par lettre, chaque section en ordre alphabétique approximatif) : Charlotte en 1897 (vue 190) et Jean en 1900 (vue 252) ; les sections 1898 (vue 210), 1899 (vue 231) et 1901 (vue 271) ne contiennent pas d'enfant de Georges. Attention : la vue 293 correspond à 1902 et non à 1897.
-2 CONT Enfants : naissances de Charlotte (1897) et Jean (1900) retrouvées dans les registres (tables 3 E 105, vues 190 et 252). Témoins aux deux naissances : Gabriel Maurin, pharmacien, 82 avenue du Prado (50 ans en 1900) : voisin ou ami de la famille ? piste à explorer. En 1897, premier témoin « Victor Girard, propriétaire, 14 rue de la Canebière » (âge lu 43 ans), probablement le frère de Marguerite (né en 1853, 44 ans), identification à confirmer. Mariage de Jean le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (nom à confirmer, mention marginale) : acte à retrouver dans les registres de 1928 (base nominative non indexée après 1925). Décès de Jean à rechercher. Mariage de Charlotte non trouvé (« Mlle » en 1926 ; aucune mention marginale de mariage sur son acte de naissance).
+2 CONT Père de trois enfants : Charlotte, Jean et Albert. Ils figurent tous trois dans les remerciements du 18/02/1926 après le décès de leur mère, aux côtés de « M. Georges Blanchard, huissier ».
 1 _OSRC Avis de messe d'anniversaire de Mme veuve Charles Girard, Le Petit Marseillais, 03/11/1896, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4905163c/f3.item
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
 2 OBJE @M_act_57@
 1 FAMS @F_Blanchard_1@
-0 @G_Isa@ INDI
-1 NAME Isabelle /GAYDON/
-2 GIVN Isabelle
-2 SURN GAYDON
-1 SEX F
+0 @G_GeorgesJolly@ INDI
+1 NAME Georges /JOLLY/
+2 GIVN Georges
+2 SURN JOLLY
+1 SEX M
 1 BIRT
-2 DATE 1958
-1 OBJE @M_pdf_44a573fd21e35e_56@
-1 OBJE @M_pdf_adcb6e85153c95_50@
-1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
-1 OBJE @M_pdf_ce1b27a64a6b8c_51@
-1 FAMS @F_Isa_JC@
-1 FAMC @F_Monique_Joseph@
+2 DATE ABT 1919
+2 PLAC Belgique
+2 SOUR Geneanet, arbre « pmjolly » (Bruno Jolly), résultat de recherche « Georges Jolly, conjoint Gisèle Blanchard » ; fiche inaccessible, consulté le 10/12/2026.
+3 WWW https://www.geneanet.org/profil/pmjolly
+2 NOTE Naissance potentielle, non confirmée.
+1 DEAT
+2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
+3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
+2 NOTE Avant le 05/02/2009 : Gisèle Blanchard est dite veuve à son décès.
+1 NOTE Époux de Gisèle Blanchard. Mort avant elle (avant février 2009).
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT Naissance, décès et mariage à retrouver. Piste non vérifiée : la recherche Geneanet « Georges Jolly, conjoint Gisèle Blanchard » renvoie un Georges Jolly né en 1919 en Belgique dans l'arbre « pmjolly » de Bruno Jolly, qui le compte parmi ses ancêtres directs (fiche devenue inaccessible le 10/12/2026). Contacter Bruno Jolly par Geneanet. Aucun avis à son nom trouvé sur Enaos.
+1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
+2 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
+1 FAMS @F_Jolly_Blanchard@
 0 @G_GiseleBlanchard@ INDI
 1 NAME Gisèle /BLANCHARD/
 2 GIVN Gisèle
@@ -1478,8 +1476,6 @@
 2 PLAC Marseille
 2 SOUR AD13, 6 M 507, Marseille, recensement 1931, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4, vue 5.
 3 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
-2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
-3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
 1 DEAT
 2 DATE 05/02/2009
 2 PLAC Forest, Bruxelles, Belgique
@@ -1508,31 +1504,21 @@
 2 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
 1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
 2 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
+1 FAMS @F_Jolly_Blanchard@
 1 FAMC @F_Blanchard_Leccia@
-1 FAMS @F_Jolly_Blanchard@
-0 @G_GeorgesJolly@ INDI
-1 NAME Georges /JOLLY/
-2 GIVN Georges
-2 SURN JOLLY
-1 SEX M
+0 @G_Isa@ INDI
+1 NAME Isabelle /GAYDON/
+2 GIVN Isabelle
+2 SURN GAYDON
+1 SEX F
 1 BIRT
-2 DATE ABT 1919
-2 PLAC Belgique
-2 NOTE Naissance potentielle, non confirmée.
-2 SOUR Geneanet, arbre « pmjolly » (Bruno Jolly), résultat de recherche « Georges Jolly, conjoint Gisèle Blanchard » ; fiche inaccessible, consulté le 10/12/2026.
-3 WWW https://www.geneanet.org/profil/pmjolly
-1 DEAT
-2 NOTE Avant le 05/02/2009 : Gisèle Blanchard est dite veuve à son décès.
-2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
-3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
-1 NOTE Époux de Gisèle Blanchard. Mort avant elle (avant février 2009).
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Naissance, décès et mariage à retrouver. Piste non vérifiée : la recherche Geneanet « Georges Jolly, conjoint Gisèle Blanchard » renvoie un Georges Jolly né en 1919 en Belgique dans l'arbre « pmjolly » de Bruno Jolly, qui le compte parmi ses ancêtres directs (fiche devenue inaccessible le 10/12/2026). Contacter Bruno Jolly par Geneanet. Aucun avis à son nom trouvé sur Enaos.
-1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
-2 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
-1 FAMS @F_Jolly_Blanchard@
+2 DATE 1958
+1 OBJE @M_pdf_44a573fd21e35e_56@
+1 OBJE @M_pdf_adcb6e85153c95_50@
+1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
+1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 FAMS @F_Isa_JC@
+1 FAMC @F_Monique_Joseph@
 0 @G_JeanBlanchard@ INDI
 1 NAME Jean Louis Auguste Eudoxe /BLANCHARD/
 2 GIVN Jean Louis Auguste Eudoxe
@@ -1546,6 +1532,7 @@
 2 SOUR AM Marseille, 1 E 2198, naissances 1900, registre 3, vue 89 (page de droite), acte n° 488 (né à 21 h ; déclaré le 09/03/1900).
 3 WWW https://archives.marseille.fr/ark:/82766/505135.3165864/daogrp/0/89
 2 NOTE Trouvé dans la table décennale 3 E 105, vue 252 (section 1900) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/252
+2 OBJE @M_act_76@
 1 DEAT
 2 DATE 17/01/1944
 2 PLAC Berlin, Allemagne
@@ -1647,7 +1634,8 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 36, Saint-Pierre, registre des inhumations 07/1895-12/1895, folio 183, vue 93, cercueil n° 8498.
 3 WWW https://archives.marseille.fr/ark:/82766/3598119.3598256/daogrp/0/93
-2 NOTE « Guion Marie, Vve Girard », rue Belsunce 32 ; cercueil en chêne. Table : 2052 W 2, vue 52 (tombeaux, folio 183).
+2 NOTE Cercueil en chêne
+2 OBJE @M_act_63@
 1 RESI
 2 DATE FROM 1848 TO 1853
 2 PLAC Marseille
@@ -1669,10 +1657,9 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OCCU Sans profession (1849, 1850, 1851, 1853, 1865, 1867, 1881), Ménagère (1857, 1860), Rentière (1870, 1884, 1895)
+1 OCCU Sans profession (1849 --> 1881), Ménagère (1857, 1860), Rentière (1870 --> 1895)
 1 NOTE Veuve de Charles Girard (décédé le 25/12/1889), ne s'est pas remariée : toujours dite « veuve Girard » dans son acte de décès (1895).
 2 CONT Décédée le 04/11/1895 à 17 h en son domicile, 32 rue Belsunce, rentière.
-1 OBJE @M_photo_2@
 1 FAMS @F_Girard_1@
 1 FAMC @F_Guion_1@
 0 @G_MAVidal@ INDI
@@ -1863,11 +1850,11 @@
 1 BURI
 2 DATE 18/09/1890
 2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Sud carré 14, ouest 3e rangée, n° 10 (lecture à vérifier ; même emplacement que son mari Amédée Mathieu)
+2 ADDR Sud carré 14, ouest 3e rangée, n° 10, même emplacement que son mari Amédée Mathieu
 2 _PLC @P4@
 2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, septembre 1890, vue 214 (page de droite, haut), 18 septembre, cercueil n° 8083.
 3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/214
-2 NOTE « Girard Marie, Vve Amédée Mathieu », rue de la Madeleine 40 ; cercueil en chêne ; observation « Sud C. 14 – ouest 3 R. – N° 10 », identique à celle de son mari (décembre 1889). Elle n'est pas inhumée dans le tombeau Girard (Midi carré 11).
+2 NOTE Elle n'est pas inhumée dans le tombeau Girard.
 2 OBJE @M_act_37@
 1 RESI
 2 DATE FROM 1860 TO 1884
@@ -1894,14 +1881,25 @@
 2 ADDR 55 Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1884, 1885, 1886, 1889, 1890, 1913)
-1 NOTE Dite aussi « Victorine » (table de 1884, registre matricule de son fils). Épouse le 03/06/1884 Amédée Marius Mathieu, entrepreneur ; veuve le 25/12/1889 avec ses enfants (« Mme veuve Amédée Mathieu, née Girard, et ses enfants »), le même jour que la mort de son père.
-2 CONT Morte le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. D'où son absence des avis de 1895 pour sa mère, et la présence de ses seuls enfants, Marie et Ferdinand Mathieu, dans l'avis de décès de leur tante Elise en 1898.
-2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu.
+1 RESI
+2 DATE 1887
+2 PLAC Marseille
+2 ADDR 3 Rue Dragon
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1888
+2 PLAC Marseille
+2 ADDR 6 Montée de Lodi
+3 CITY Marseille
+3 CTRY France
+1 OCCU Sans profession (1887, 1888, 1890)
+1 NOTE Épouse Amédée Marius Mathieu en 1884, entrepreneur ; veuve le jour de noel en 1889 avec ses enfants, le même jour que la mort de son père.
+2 CONT Décède le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. En juin 1890, elle perd à une semaine d'intervalle ses deux plus jeunes filles, Eugénie et Valentine. Ses deux autres enfants, Marie et Ferdinand Mathieu, sont présents dans l'avis de décès de leur tante Elise en 1898 (pas d'autre mention d'enfant sur cet avis).
 2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
+2 CONT Dite aussi « Victorine » (table de 1884, registre matricule de son fils).
 2 CONT 
-2 CONT Adresse 1907 (44 rue Reynard, registre matricule de son fils Ferdinand) : elle est morte en 1890, il s'agit du domicile de Ferdinand en 1907 ; à vérifier puis à retirer de ses résidences.
+2 CONT C'est elle, et non sa sœur Marguerite (née en 1870, encore « Mlle Marguerite Girard » en 1895), qui a épousé Amédée Mathieu, contrairement à ce que des arbres trouvés sur Geneanet laissent entendre.
 1 _OSRC Avis de décès d'Amédée Mathieu, Le Petit Marseillais, 26/12/1889, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4902748t/f3.item
 1 _OSRC Avis de messe de sortie de deuil de Mme veuve Charles Girard, Le Petit Marseillais, 08/11/1895, p. 3
@@ -1913,6 +1911,7 @@
 0 @G_Victor@ INDI
 1 NAME Victor Marie Charles Aimé /GIRARD/
 2 GIVN Victor Marie Charles Aimé
+2 _RUFNAME Victor
 2 SURN GIRARD
 1 SEX M
 1 BIRT
@@ -1924,7 +1923,6 @@
 1 DEAT
 2 DATE 21/01/1920
 2 PLAC Marseille
-2 ADDR 31 Rue Barthélemy
 2 SOUR AM Marseille, décès 1920, acte n° 433 (décédé à 9 h ; déclaré le 21/01/1920).
 3 WWW https://archives.marseille.fr/ark:/82766/2566512
 2 OBJE @M_act_43@
@@ -1935,7 +1933,8 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 85, Saint-Pierre, registre des inhumations 01/1920-06/1920, folio 51, vue 27 (page de gauche), cercueil n° 1125.
 3 WWW https://archives.marseille.fr/ark:/82766/3598168.3598305/daogrp/0/27
-2 NOTE « Girard Victor », rue Barthélemy 31 ; 66 ans ; cercueil en chêne ; observation « Midi c. 11 – 2 R. – 11 » : tombeau familial Girard. Table : 2052 W 50, vue 39 (tombeaux, folio 51).
+2 NOTE Cercueil en chêne.
+2 OBJE @M_act_66@
 1 RESI
 2 DATE 1853
 2 PLAC Marseille
@@ -1971,15 +1970,10 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OCCU Courtier de commerce (1890, 1899, 1920), propriétaire (1897)
-1 NOTE Courtier de commerce en 1890 (acte de décès de sa sœur Victoire, n° 549 du 18/09/1890, AD13 201 E 5628), domicilié alors 32 rue Belsunce, chez ses parents. Marié à Marseille le 18/03/1899 avec Eudoxie Honorine Marie Oddo (acte n° 343 de 1899, qui le dit courtier et domicilié 14 rue de la Canebière ; mention marginale de son acte de naissance). Absent des avis de 1895, 1896 et 1898 concernant sa famille.
-2 CONT Acte de décès (n° 433 de 1920) : courtier, époux d'Eudoxie Honorine Marie Oddo, décédé en son domicile rue Barthélemy 31. L'avis de décès nomme notamment « Mme Blanchard, née Girard, M. Blanchard et leurs enfants ».
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT Numéro « 31 » de la rue Barthélemy : lu ainsi sur l'acte de décès (1920), comme l'adresse de son épouse en 1899.
-2 CONT 
-2 CONT L'avis de décès paraît dans Le Petit Marseillais daté du 21/01/1920 (p. 3), c'est-à-dire du jour du décès : date à recouper.
+1 OCCU Courtier de commerce (1890 --> 1920), propriétaire (1897)
+1 NOTE Courtier de commerce en 1890 (acte de décès de sa sœur Victoire), domicilié alors 32 rue Belsunce, chez ses parents.
+2 CONT Marié à Marseille en 1899 avec Eudoxie Honorine Marie Oddo.
+2 CONT Décédé en son domicile rue Barthélemy 31. L'avis de décès nomme notamment « Mme Blanchard, née Girard, M. Blanchard et leurs enfants ».
 1 _OSRC Avis de décès de Victor Girard, Le Petit Marseillais, 21/01/1920, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4913400j/f3.item
 1 FAMS @F_Girard_Oddo@
@@ -2000,7 +1994,6 @@
 2 PLAC Marseille
 2 SOUR AD13, 201 E 4424, Marseille, décès, juin 1864, registre 4, vue 21 (page de droite), acte n° 350 (déclaré le 14/06/1864).
 3 WWW https://www.archives13.fr/ark:/40700/vtaf88a41aaee4a1f7b/daogrp/0/layout:table
-2 NOTE Décédée le matin à 7 h chez ses père et mère, 32 rue Belsunce, âgée de 20 mois.
 2 OBJE @M_act_27@
 1 BURI
 2 DATE 15/06/1864
@@ -2009,7 +2002,8 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 3, Saint-Pierre, registre des inhumations 12/1863-12/1864, juin 1864, vue 42 (page de droite), 15 juin.
 3 WWW https://archives.marseille.fr/ark:/82766/3598086.3598223/daogrp/0/42
-2 NOTE « Girard Victorine », cours Belsunce 32 ; cercueil 1,00 m ; observation « Midi carré 11, 2e R. 11 ».
+2 NOTE Cercueil de 1,00 m
+2 OBJE @M_act_68@
 1 RESI
 2 DATE FROM 1862 TO 1864
 2 PLAC Marseille
@@ -2017,7 +2011,7 @@
 3 CITY Marseille
 3 POST 13001
 3 CTRY France
-1 OBJE @M_photo_2@
+1 NOTE Décède à 20 mois, première personne connue à être inhumée au tombeau de la famille Girard.
 1 FAMC @F_Girard_1@
 0 @G_Victorine2@ INDI
 1 NAME Victorine Joséphine Marie Marguerite /GIRARD/
@@ -2034,7 +2028,6 @@
 1 DEAT
 2 DATE 07/02/1926
 2 PLAC Marseille
-2 ADDR 26 Boulevard Perrier
 2 SOUR AM Marseille, décès 1926, acte n° 300 (décédée à 7 h ; déclaré le 08/02/1926).
 3 WWW https://archives.marseille.fr/ark:/82766/2634343
 2 OBJE @M_act_44@
@@ -2045,7 +2038,8 @@
 2 _PLC @P3@
 2 SOUR AM Marseille, 2049 W 97, Saint-Pierre, registre des inhumations 01/1926-06/1926, folio 59, vue 31 (page de droite), cercueil n° 1392.
 3 WWW https://archives.marseille.fr/ark:/82766/3598180.3598317/daogrp/0/31
-2 NOTE « Girard Victorine, ép. Blanchard », 26 boulevard Perrier ; 56 ans ; cercueil en chêne ; observation « Midi c. 4 – n° 36 » : pas dans le tombeau Girard (Midi c. 11, 2e R. n° 11), sans doute une sépulture Blanchard. Inhumée le lendemain de son décès. Table : 2052 W 62, vue 33 (tombeaux, folio 59).
+2 NOTE Inhumée avec son mari.
+2 OBJE @M_act_69@
 1 RESI
 2 DATE FROM 1870 TO 1896
 2 PLAC Marseille
@@ -2065,15 +2059,15 @@
 2 ADDR 26 Boulevard Perrier
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1896, 1897, 1900, 1926)
-1 NOTE Dite « Marguerite ». Encore « Mlle Marguerite Girard » le 08/11/1895, puis « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896. Mariée avec Georges Camille Marius Blanchard le 05/06/1896 (acte n° 388) ; elle est alors domiciliée 32 rue Belsunce, sans profession, et son mari demeure avec sa mère, 15 boulevard Baille. En 1898, « Mme Marguerite Blanchard née Girard, M. Blanchard, huissier, et leur fille ».
-2 CONT Décédée à son domicile, boulevard Perrier 26 (acte n° 300 de 1926) : sans profession, épouse de Georges Camille Marius Blanchard.
-2 CONT Remerciements de la famille dans Le Petit Marseillais du 18/02/1926, p. 4 : y figurent notamment sa sœur Baptistine (sœur Marie-Joseph, de la Visitation), son frère le chanoine Albert Girard, Mme veuve Victor Girard et Mlle Marie Mathieu.
-2 CONT Mère de Charlotte (1897), Jean (1900) et Albert (1904) Blanchard ; elle demeure au 20 rue Farges en 1897-1900, puis au 26 boulevard Perrier.
+1 OCCU Sans profession
+1 NOTE Dite « Marguerite », elle épouse Georges Camille Marius Blanchard en 1896.
+2 CONT Décédée à son domicile, boulevard Perrier 26.
+2 CONT 
+2 CONT Mère de trois enfants : Charlotte (1897), Jean (1900) et Albert (1904).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Un arbre Geneanet la marie en 1884 à Amédée Marius Mathieu : c'est une confusion avec sa sœur Marie Victoire Angéline (acte n° 306 du 03/06/1884). Le mariage avec Georges Blanchard le 05/06/1896, donné par ce même arbre, est en revanche exact.
+2 CONT Un arbre Geneanet la marie en 1884 à Amédée Marius Mathieu : c'est une confusion avec sa sœur Marie Victoire Angéline. Le mariage avec Georges Blanchard le 05/06/1896, donné par ce même arbre, est en revanche exact.
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
 2 OBJE @M_act_58@
@@ -2191,6 +2185,38 @@
 1 OBJE @M_pdf_dfbb19a5d1c398_26@
 1 FAMS @F_Imb_6@
 1 FAMC @F_Darodes_5@
+0 @I_CRollet@ INDI
+1 NAME Claudine Lise Pierrette Joséphine /ROLLET/
+2 GIVN Claudine Lise Pierrette Joséphine
+2 SURN ROLLET
+1 SEX F
+1 BIRT
+2 DATE 1837
+1 DEAT
+2 DATE 1904
+1 FAMS @F_Varenne_Rollet@
+0 @I_CVarenne@ INDI
+1 NAME Célestine /VARENNE/
+2 GIVN Célestine
+2 SURN VARENNE
+1 SEX F
+1 BIRT
+2 DATE 1861
+1 DEAT
+2 DATE 1944
+1 FAMS @F_Luneau_Varenne@
+1 FAMC @F_Varenne_Rollet@
+0 @I_DAVarenne@ INDI
+1 NAME Dominique Alexis /VARENNE/
+2 GIVN Dominique Alexis
+2 SURN VARENNE
+1 SEX M
+1 BIRT
+2 DATE 31/05/1833
+2 SOUR Tombe, Pont-Saint-Esprit (Gard) (d'après l'arbre Geneanet de Marie-Christine Imberton).
+1 DEAT
+2 DATE 16/09/1898
+1 FAMS @F_Varenne_Rollet@
 0 @I_Delphine@ INDI
 1 NAME Delphine /IMBERTON/
 2 GIVN Delphine
@@ -2425,8 +2451,8 @@
 1 OBJE @M_pdf_d5b8da66929bff_39@
 1 OBJE @M_pdf_dfbb19a5d1c398_26@
 1 OBJE @M_pdf_e169b1b4fe2ce0_8@
-1 FAMC @F_Varenne_Rollet@
 1 FAMS @F_Imb_4@
+1 FAMC @F_Varenne_Rollet@
 0 @I_Jean@ INDI
 1 NAME Jean Hippolyte Emmanuel /IMBERTON/
 2 GIVN Jean Hippolyte Emmanuel
@@ -2883,10 +2909,8 @@
 1 RESI
 2 DATE FROM 1923 TO 1945
 2 PLAC Salon-de-Provence
-1 OCCU Notaire (1901)
-1 NOTE Né à 2 h du matin ; naissance déclarée à 10 h par son père, Paul Benoît Imberton.
-2 CONT Marié en 1895 avec Marie-Thérèse Anaïs Élisabeth GIRARD, puis en 1900 avec Joséphine Antoinette VARENNE, il a été notaire à La Grand Combe et y a habité avec sa famille jusqu'en 1923.
-2 CONT Clerc de notaire domicilié chez son père à Pont-Saint-Esprit lors de son premier mariage (1895) ; notaire à La Clède (La Grand-Combe) de fin 1895 à 1898 ; notaire demeurant 10 rue de la République à La Grand-Combe en 1901 (actes n° 125 de 1901 et n° 13 de 1900 à Pont-Saint-Esprit, où l'épouse demeure avec sa mère).
+1 OCCU Notaire
+1 NOTE Marié en 1895 avec Marie-Thérèse Anaïs Élisabeth GIRARD, puis en 1900 avec Joséphine Antoinette VARENNE, il a été notaire à La Grand Combe et y a habité avec sa famille jusqu'en 1923.
 1 _AVATAR /api/media/serve/media/avatars/I_MPierre/6a3fcf57-ba84-4e15-894b-af5fc3248424.webp
 1 OBJE @M_pdf_006aa657990734_40@
 1 OBJE @M_pdf_37b4176212fae7_38@
@@ -2937,11 +2961,10 @@
 1 BURI
 2 DATE 08/03/1898
 2 PLAC Pont-Saint-Esprit
+2 ADDR Tombe exacte non vérifiée, probablement le caveau de la famille Imberton.
 2 SOUR Le Journal du Midi (Nîmes), 08/03/1898, p. 3, rubrique Grand'Combe, nécrologie : « Les obsèques auront lieu aujourd'hui à Pont-Saint-Esprit (Gard). »
-3 WWW https://gallica.bnf.fr/ark:/12148/bd6t510024910/f3.item
-2 NOTE Obsèques à Pont-Saint-Esprit le 08/03/1898 (« aujourd'hui » dans le Journal du Midi daté du mardi 8 mars) ; tombe exacte non vérifiée, probablement le caveau de la famille Imberton.
-3 CONT Messe de sortie de deuil le samedi 11/03/1898 à 10 h, église Saint-Adrien (Prado), Marseille : avis de décès et de messe, Le Petit Marseillais, 10/03/1898, p. 3 (https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item).
 3 CONT Absente du registre des inhumations du cimetière Saint-Pierre de Marseille (AM Marseille, 2049 W 41, mars 1898) et de sa table annuelle (2052 W 6, lettres G et I).
+3 WWW https://gallica.bnf.fr/ark:/12148/bd6t510024910/f3.item
 1 RESI
 2 DATE FROM 1867 TO 1895
 2 PLAC Marseille
@@ -2955,8 +2978,12 @@
 2 ADDR La Clède
 3 CITY La Grand-Combe
 3 CTRY France
-1 NOTE Domiciliée 32 rue Belsunce avec sa mère lors de son mariage (acte du 29/01/1895) ; son mari, alors clerc de notaire, demeure avec son père à Pont-Saint-Esprit. Le couple s'établit à La Clède (commune de La Grand-Combe), où Hippolyte Imberton est notaire dès décembre 1895.
-2 CONT Décédée en accouchant en 1898 : elle accouche à La Clède, le 05/03/1898 à 19 h, d'un enfant mort-né de sexe masculin (acte n° 50 de La Grand-Combe) ; elle est alors dite sans profession, âgée de 30 ans.
+1 OCCU Sans profession
+1 NOTE Domiciliée 32 rue Belsunce avec sa mère lors de son mariage ; son mari, Hippolyte, alors clerc de notaire, demeure avec son père à Pont-Saint-Esprit.
+2 CONT 
+2 CONT Le couple s'établit à La Clède (commune de La Grand-Combe), où Hippolyte Imberton est notaire dès décembre 1895.
+2 CONT 
+2 CONT Décédée en accouchant en 1898, à La Clède, à 30 ans.
 1 _OSRC Obsèques d'Elise à Pont-Saint-Esprit, Journal du Midi, 08/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bd6t510024910/f3.item
 2 OBJE @M_act_41@
@@ -3186,6 +3213,17 @@
 1 BIRT
 2 DATE 1986
 1 FAMC @F_Emm_MH@
+0 @I_VLuneau@ INDI
+1 NAME Victor /LUNEAU/
+2 GIVN Victor
+2 SURN LUNEAU
+1 SEX M
+1 BIRT
+2 DATE 17/06/1855
+1 DEAT
+2 DATE 19/11/1922
+1 OCCU Pharmacien
+1 FAMS @F_Luneau_Varenne@
 0 @L_Bobbie@ INDI
 1 NAME Robbie /LEROUX/
 2 GIVN Robbie
@@ -3640,24 +3678,32 @@
 2 ADDR 55 Cours Lieutaud
 3 CITY Marseille
 3 CTRY France
-1 OCCU Peintre en bâtiment (1879), Entrepreneur de peinture de bâtiments (1884, 1885, 1886), Peintre (1889), Employé (1913, mention dans l'acte de mariage de son fils)
-1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession (acte de naissance n° 743 ; acte de mariage de 1884 : parents décédés).
+1 RESI
+2 DATE 1887
+2 PLAC Marseille
+2 ADDR 3 Rue Dragon
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1888
+2 PLAC Marseille
+2 ADDR 6 Montée de Lodi
+3 CITY Marseille
+3 CTRY France
+1 OCCU Peintre en bâtiment (1879), Entrepreneur de peinture de bâtiments (1884, 1885, 1886), Entrepreneur (1887, 1888), Peintre (1889), Employé (1913, mention dans l'acte de mariage de son fils)
+1 NOTE Né à Marseille le 12/07/1856 aux allées de Meilhan, fils de Pierre Mathieu Mathieu, artiste peintre en 1856 (dit entrepreneur dans l'acte de mariage de son fils en 1884), et de Christine Eulalie Jean-Baptiste Emerigon, sans profession.
 2 CONT 
-2 CONT Inscrit sur la liste électorale de Marseille en 1879 (n° d'ordre 40658) comme peintre en bâtiment, né le 12/07/1856 à Marseille, domicilié rue Consolat 20 (lecture de la rue à vérifier).
+2 CONT Inscrit sur la liste électorale de Marseille en 1879 comme peintre en bâtiment.
 2 CONT 
-2 CONT Décédé le 25/12/1889 à 8 h au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre, très probablement son lieu de décès (acte de décès n° 1114 du 27/12/1889 ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101 : l'internement en fin de vie est donc confirmé, l'établissement n'étant pas nommé. L'acte de décès le dit peintre, comme son père en 1856 (« artiste peintre »), alors que son acte de mariage de 1884 le dit entrepreneur. Il était encore marié (« époux de Marie Victoire Angéline Girard »).
+2 CONT Décédé en 1889 au quartier Saint-Pierre à Marseille, où se trouvait l'asile public d'aliénés de Saint-Pierre. C'est très probablement son lieu de décès (acte de décès ; registre d'inhumation : demeure « aliénés »), alors que l'acte le dit domicilié rue Consolat 101. Il a certainement été interné en fin de vie, l'établissement n'étant pas nommé. Il était encore marié.
+2 CONT 
+2 CONT De son mariage naissent quatre enfants : Marie (1885), Ferdinand (1886), Valentine (1887) et Eugénie (1888). Les deux dernières meurent en juin 1890, quelques mois après lui.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Adresse 1907 (« 2e canton, 44 rue Reynard », registre matricule de son fils Ferdinand, classe 1906) : Amédée étant mort en 1889, c'est en réalité le domicile de Ferdinand (ou de son tuteur / de sa famille) en 1907, pas le sien ; à vérifier puis à retirer de ses résidences.
-2 CONT 
-2 CONT Acte de naissance (vue 135, acte n° 743) : âges des parents, heure exacte de la naissance et éventuelles mentions marginales à relire sur l'image HD. Il n'est pas repéré dans la table décennale 1853-1862 (3 E 64, lettres H à P, vue 168), qui ne donne qu'un Mathieu, « Anne Jeanne », au 05/07/1856 : l'acte est du 14/07/1856, la table est probablement incomplète pour cette entrée. Image HD à télécharger : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_0954/AC13055_1MI_EC_0954_0135.jpg/full/full/0/default.jpg
-2 CONT 
-2 CONT Acte de décès (vue 188, acte n° 1114) : âge (« trente-deux ans » lu, alors qu'il avait 33 ans) et noms des déclarants à relire sur l'image HD ; établissement exact à confirmer (asile public d'aliénés de Saint-Pierre, très probable). Image HD : https://archives.marseille.fr/iiif/documents/registre_ec/AC13055_1MI_EC_1854/AC13055_1MI_EC_1854_0188.jpg/full/full/0/default.jpg
-2 CONT 
 2 CONT Dossier d'internement à chercher (AD13 : fonds hospitaliers de l'asile Saint-Pierre ; registres des internés d'office, préfecture) pour la date d'entrée et le motif.
 2 CONT 
-2 CONT Enfants : naissance de Ferdinand trouvée (1886, n° 398). Naissance de Marie trouvée (25/03/1885, n° 197). Piste d'une possible autre enfant : table 3 E 93, image 118 (1887), « Mathieu — Valentine Hortense Élisa, père Amédée M. », 16 janvier 1887 : peut-être une troisième enfant du couple (à vérifier dans le registre 1 E 1765 ou 1766, vers le 14-16/01/1887, avant de la rattacher).
+2 CONT Numéro de la sépulture : dans les observations du registre d'inhumation, les quatre lignes (Amédée, Victoire, Eugénie, Valentine) semblent porter « n° 40 » et non « n° 10 ». Cela pourrait expliquer que la tombe n'ait pas été trouvée au n° 10.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 1 _OSRC Liste électorale de Marseille, 1879, n° 40658 (Mathieu Amédée Marius, peintre en bâtiment)
 2 WWW https://www.geneanet.org/registres/view/2126839/125?individu_filter=66148772
@@ -3673,7 +3719,6 @@
 2 PLAC Marseille
 2 SOUR AM Marseille, 1 E 1731, naissances 1886, registre 1, vue 72 (page de droite), acte n° 398 (déclaré le 21/01/1886).
 3 WWW https://archives.marseille.fr/ark:/82766/504668.3165383/daogrp/0/72
-2 NOTE Né le 18/01/1886 à 21 h (55 cours Lieutaud), fils d'Amédée Marius Mathieu, entrepreneur, et de Marie Victoire Angélique Girard, sans profession, mariés. Mention marginale de mariage : voir biographie.
 2 OBJE @M_act_60@
 1 DEAT
 2 DATE 16/11/1958
@@ -3687,7 +3732,8 @@
 2 _PLC @P1@
 2 SOUR AM Marseille, 2049 W 162, Saint-Pierre, registre des inhumations 07/1958-12/1958, folio 152, vue 82 (page de gauche), cercueil n° 5846.
 3 WWW https://archives.marseille.fr/ark:/82766/3620421.3626849/daogrp/0/82
-2 NOTE « Mathieu Ferdinand », 163 rue Breteuil ; 72 ans ; cercueil en chêne ; observation « Midi du C 11, 2 Rg. n° 11 » : tombeau familial Girard (famille de sa mère). Table : 2052 W 134, vue 48 (tombeaux, folio 152).
+2 NOTE Tombeau familial Girard (famille de sa mère).
+2 OBJE @M_act_71@
 1 RESI
 2 DATE 1886
 2 PLAC Marseille
@@ -3736,14 +3782,25 @@
 3 CITY Marseille
 3 CTRY France
 1 OCCU Chef d'orchestre, Employé (1913), Employé d'hôtel (1913)
-1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte n° 164 du 27/03/1913). Employé et domicilié 44 rue Reynard à Marseille lors de son mariage ; ses deux parents étaient déjà décédés. Mort à Marseille le 16/11/1958, à 72 ans, la même année que sa sœur Marie. Domicilié 163 rue Breteuil, il est inhumé le 18/11/1958 au cimetière Saint-Pierre, dans le tombeau de la famille Girard.
+1 NOTE Né à Marseille en 1886, orphelin de père en 1889 puis de mère en 1890. Employé et domicilié à Marseille lors de son mariage avec Jeanne Chareyre, institutrice.
+2 CONT Mort à Marseille en 1958, à 72 ans, la même année que sa sœur Marie. Inhumé au cimetière Saint-Pierre, dans le tombeau de la famille Girard.
 2 CONT 
-2 CONT Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie). Blessé le 08/09/1914 (Meuse) ; front français de novembre 1914 à juin 1915, puis front marocain de juillet 1915 à mars 1919. Il réside à Sfax en octobre 1913, employé à l'hôtel de France, puis à La Goulette à partir du 22/03/1919, à l'école primaire de filles. Affecté à la subdivision de Tunis le 31/08/1920, il rentre à Marseille en août 1929 (4 avenue Pedeli), puis habite 10 boulevard Bompard en juillet 1930.
-2 CONT En 1898, « M. Ferdinand Mathieu » figure dans l'avis de décès de sa tante Elise Imberton née Girard.
+2 CONT Détails de son registre matricule :
+2 CONT - étudiant en lettres, puis chef d'orchestre.
+2 CONT - Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire
+2 CONT - en disponibilité le 25/09/1909.
+2 CONT - Il réside à Sfax en octobre 1913, employé à l'hôtel de France,
+2 CONT - Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ;
+2 CONT - Blessé le 08/09/1914 (Meuse). Front français de novembre 1914 à juin 1915, puis front marocain de juillet 1915 à mars 1919.
+2 CONT - démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie).
+2 CONT - Réside à La Goulette à partir du 22/03/1919, à l'école primaire de filles (la mention de l'école de filles désigne probablement le poste d'institutrice de Jeanne).
+2 CONT - Affecté à la subdivision de Tunis le 31/08/1920
+2 CONT - Rentre à Marseille en août 1929
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (vue 72, n° 398) : âge de la mère et déclarants à relire (domicile des parents : 55 cours Lieutaud). Acte de mariage n° 164 (27/03/1913) retrouvé via la base nominative des AM Marseille. La table décennale 3 E 133 indique « 27 mai » et « Chazeyre » : lectures erronées ou variantes à ignorer. Acte de décès (Marseille, 16/11/1958) à demander à la mairie. Fiche matricule relue en 12/2026 : aucune mention d'épouse ni d'enfant. À confirmer : nom de l'avenue en 1929 (lu « Pedeli »), lieu de la blessure (lu « Seraucourt », Meuse), ligne de La Goulette (la mention de l'école de filles désigne probablement le poste d'institutrice de Jeanne).
+2 CONT Acte de décès (Marseille, 16/11/1958) à demander à la mairie.
+2 CONT Aucune mention d'enfant dans le registre matricule.
 1 _OSRC AD13, 1 R 1247, registre matricule, classe 1906, subdivision de Marseille, matricule n° 1367
 2 WWW https://www.archives13.fr/ark:/40700/vtae930b25a092591a2/daogrp/0/layout:table
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
@@ -3762,6 +3819,7 @@
 2 SOUR AM Marseille, 1 E 1835, naissances 1889, registre 7, vue 147 (page de gauche), acte n° 853 (déclaré le 12/10/1889).
 3 WWW https://archives.marseille.fr/ark:/82766/504772.3165490/daogrp/0/147
 2 NOTE Née à 6 h du soir. Mentions marginales : mariage avec Ferdinand Antoine Mathieu à Marseille le 27/03/1913 ; décès à Digne-les-Bains le 13/03/1983.
+2 OBJE @M_act_72@
 1 DEAT
 2 DATE 13/03/1983
 2 PLAC Digne-les-Bains
@@ -3782,8 +3840,6 @@
 1 RESI
 2 DATE FROM 1914 TO 1918
 2 PLAC Sfax
-3 CITY Sfax
-3 CTRY Tunisie
 1 RESI
 2 DATE FROM 1919 TO 1929
 2 PLAC La Goulette
@@ -3803,6 +3859,92 @@
 1 _OSRC Bulletin officiel de l'enseignement public (Tunisie), p. 322-323, avancements au 01/01/1915 : « Mme Mathieu née Chareyre », 4e classe.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k5405999r/f333.item
 1 FAMS @F_Mathieu_Chareyre@
+0 @MT_Valentine@ INDI
+1 NAME Valentine Henriette Élise /MATHIEU/
+2 GIVN Valentine Henriette Élise
+2 SURN MATHIEU
+1 SEX F
+1 BIRT
+2 DATE 14/02/1887
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1765, naissances 1887, registre 1, vue 142 (page de gauche, en haut), acte n° 796 (déclaré le 16/02/1887).
+3 WWW https://archives.marseille.fr/ark:/82766/504702.3165418/daogrp/0/142
+2 OBJE @M_act_77@
+1 DEAT
+2 DATE 29/06/1890
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1881, décès 1890, registre 5, vue 197 (page de gauche, en bas), acte n° 1110 (déclaré le 30/06/1890).
+3 WWW https://archives.marseille.fr/ark:/82766/504818.3165537/daogrp/0/197
+2 OBJE @M_act_78@
+1 BURI
+2 DATE 01/07/1890
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
+2 _PLC @P4@
+2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, juillet 1890, vue 158 (page de droite), 1er juillet, cercueil n° 5894.
+3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/158
+2 NOTE Cercueil d'un mètre. Même emplacement que son père et sa sœur Eugénie ; sa mère les y rejoint en septembre.
+2 OBJE @M_act_79@
+1 RESI
+2 DATE 1887
+2 PLAC Marseille
+2 ADDR 3 Rue Dragon
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1890
+2 PLAC Marseille
+2 ADDR 40 Rue de la Madeleine
+3 CITY Marseille
+3 CTRY France
+1 NOTE Troisième enfant d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 14/02/1887 au 3 rue Dragon à Marseille.
+2 CONT Morte à 3 ans, le 29/06/1890, au 40 rue de la Madeleine, une semaine après sa petite sœur Eugénie, six mois après son père et moins de trois mois avant sa mère.
+2 CONT 
+2 CONT -- NOTES DE RECHERCHE --
+2 CONT 
+2 CONT La table des naissances (3 E 93, image 118) abrège ses prénoms en « Valentine H(enrie)tte Élisa » ; l'acte de naissance porte « Élise ».
+1 FAMC @F_Mathieu_1@
+0 @MT_Eugenie@ INDI
+1 NAME Eugénie Victorine /MATHIEU/
+2 GIVN Eugénie Victorine
+2 SURN MATHIEU
+1 SEX F
+1 BIRT
+2 DATE 02/03/1888
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1798, naissances 1888, registre 2, vue 181 (page de gauche, en haut), acte n° 1051 (déclaré le 05/03/1888).
+3 WWW https://archives.marseille.fr/ark:/82766/504735.3165452/daogrp/0/181
+2 OBJE @M_act_80@
+1 DEAT
+2 DATE 22/06/1890
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1881, décès 1890, registre 5, vue 188 (page de droite, milieu), acte n° 1058 (déclaré le 23/06/1890).
+3 WWW https://archives.marseille.fr/ark:/82766/504818.3165537/daogrp/0/188
+2 OBJE @M_act_81@
+1 BURI
+2 DATE 24/06/1890
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
+2 _PLC @P4@
+2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, juin 1890, vue 152 (page de droite), 24 juin, cercueil n° 5654.
+3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/152
+2 NOTE Cercueil d'un mètre. Même emplacement que son père ; sa sœur Valentine puis sa mère les y rejoignent la même année.
+2 OBJE @M_act_82@
+1 RESI
+2 DATE 1888
+2 PLAC Marseille
+2 ADDR 6 Montée de Lodi
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1890
+2 PLAC Marseille
+2 ADDR 40 Rue de la Madeleine
+3 CITY Marseille
+3 CTRY France
+1 NOTE Quatrième enfant d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 02/03/1888 au 6 montée de Lodi à Marseille.
+2 CONT Morte à 2 ans, le 22/06/1890, chez sa mère au 40 rue de la Madeleine, six mois après son père. C'est son oncle Victor Girard qui déclare le décès. Sa sœur Valentine meurt une semaine plus tard.
+1 FAMC @F_Mathieu_1@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
 2 GIVN Marie Thérèse Gabrielle Charlotte
@@ -3811,10 +3953,8 @@
 1 BIRT
 2 DATE 25/03/1885
 2 PLAC Marseille
-2 ADDR 55 Cours Lieutaud
 2 SOUR AM Marseille, 1 E 1698, naissances 1885, registre 3, vue 36 (page de droite), acte n° 197 (déclaré le 26/03/1885).
 3 WWW https://archives.marseille.fr/ark:/82766/504635.3165349/daogrp/0/36
-2 NOTE Née à 1 h du matin, 55 cours Lieutaud, fille d'Amédée Marius Mathieu, entrepreneur de peinture, et de Marie Victoire Angélique Girard, sans profession, mariés. Prénoms lus dans l'acte : Marie Thérèse Gabrielle Charlotte. Date confirmée par l'acte (un arbre Geneanet donnait déjà le 25/03/1885).
 2 OBJE @M_act_59@
 1 DEAT
 2 DATE 31/05/1958
@@ -3828,7 +3968,8 @@
 2 _PLC @P3@
 2 SOUR AM Marseille, 2049 W 161, Saint-Pierre, registre des inhumations 01/1958-06/1958, folio 209, vue 109 (page de droite), cercueil n° 3196.
 3 WWW https://archives.marseille.fr/ark:/82766/3620420.3626848/daogrp/0/109
-2 NOTE « Mathieu Marie », 112 boulevard Edmond Rostand ; 73 ans ; cercueil en chêne ; observation « C 4 Midi n° 36 » : sépulture Blanchard, où reposent sa tante Marguerite Girard (1926) et Georges Blanchard (1927). Table : 2052 W 133, vue 48 (tombeaux, folio 209).
+2 NOTE Inhumée dans la sépulture Blanchard, où reposent sa tante Marguerite Girard et sa famille.
+2 OBJE @M_act_74@
 1 RESI
 2 DATE 1885
 2 PLAC Marseille
@@ -3847,12 +3988,16 @@
 2 ADDR 112 Boulevard Edmond Rostand
 3 CITY Marseille
 3 CTRY France
-1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 25/03/1885 à Marseille, premier enfant connu du couple (acte de naissance n° 197). Morte à Marseille le 31/05/1958, à 73 ans. Domiciliée 112 boulevard Edmond Rostand, elle est inhumée le 02/06/1958 au cimetière Saint-Pierre, dans la sépulture Blanchard. « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme.
-2 CONT Encore « Mlle Marie Mathieu » en février 1926, aux côtés de Mme veuve Victor Girard, dans les remerciements après le décès de sa tante Marguerite Blanchard (Le Petit Marseillais, 18/02/1926, p. 4).
+1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 25/03/1885 à Marseille, premier enfant connu du couple.
+2 CONT Décédée à Marseille en 1958 à 73 ans, et inhumée dans la sépulture Blanchard.
+2 CONT 
+2 CONT Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme.
+2 CONT 
+2 CONT Elle n'a surement pas eu de conjoint ou d'enfant : elle est encore appelée « Mlle Marie Mathieu » en février 1926 (41 ans), dans les remerciements après le décès de sa tante Marguerite Blanchard.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (vue 36, n° 197) : âges des parents (28 et 24 ans lus) à relire sur l'image HD. Acte de décès (Marseille, 31/05/1958) à demander à la mairie : il doit préciser son domicile et son état matrimonial (mariage jugé improbable par la famille).
+2 CONT Acte de décès (Marseille, 31/05/1958) à demander à la mairie : il doit préciser son domicile et son état matrimonial.
 1 _AVATAR /api/media/serve/media/avatars/MT_Marie/bb7c7b2e-0b5f-4e91-877a-577939dfc6bf.webp
 1 _OSRC Remerciements après le décès de Marguerite Blanchard née Girard, Le Petit Marseillais, 18/02/1926, p. 4
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k4915614w/f4.item
@@ -4263,11 +4408,6 @@
 3 WWW https://www.archives13.fr/ark:/40700/vta47c5214b9617bbba/daogrp/0/layout:table
 2 NOTE Concorde avec les avis de messe pour Mme veuve Charles Girard : « Mlle Marguerite Girard » le 08/11/1895, « Mme Marguerite Blanchard, née Girard, et M. Georges Blanchard » le 03/11/1896.
 2 OBJE @M_act_36@
-0 @F_Jolly_Blanchard@ FAM
-1 HUSB @G_GeorgesJolly@
-1 WIFE @G_GiseleBlanchard@
-1 MARR
-2 NOTE Date et lieu inconnus.
 0 @F_Blanchard_Leccia@ FAM
 1 HUSB @G_JeanBlanchard@
 1 WIFE @G_FelicieLeccia@
@@ -4591,6 +4731,11 @@
 1 CHIL @I_Isaure@
 1 MARR
 2 DATE 1995
+0 @F_Jolly_Blanchard@ FAM
+1 HUSB @G_GeorgesJolly@
+1 WIFE @G_GiseleBlanchard@
+1 MARR
+2 NOTE Date et lieu inconnus.
 0 @F_Karine_Bobbie@ FAM
 1 HUSB @L_Bobbie@
 1 WIFE @I_Karine@
@@ -4602,6 +4747,9 @@
 1 CHIL @C_Ajouly@
 1 MARR
 2 DATE 2003
+0 @F_Luneau_Varenne@ FAM
+1 HUSB @I_VLuneau@
+1 WIFE @I_CVarenne@
 0 @F_Mar_JL@ FAM
 1 HUSB @V_JL@
 1 WIFE @I_Martine@
@@ -4619,6 +4767,8 @@
 1 WIFE @G_Victoire@
 1 CHIL @MT_Marie@
 1 CHIL @MT_Ferdinand@
+1 CHIL @MT_Valentine@
+1 CHIL @MT_Eugenie@
 1 MARR
 2 DATE 03/06/1884
 2 PLAC Marseille
@@ -4824,6 +4974,11 @@
 1 CHIL @M_Lea@
 1 MARR
 2 DATE 1999
+0 @F_Varenne_Rollet@ FAM
+1 HUSB @I_DAVarenne@
+1 WIFE @I_CRollet@
+1 CHIL @I_CVarenne@
+1 CHIL @I_JAVarenne@
 0 @M_act_1@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_1/a0674666-d0e1-4ed4-93ee-161f5942fe12.jpg
 2 FORM jpeg
@@ -5114,10 +5269,85 @@
 2 FORM jpeg
 1 NOTE Acte de mariage
 1 _MEDIA_KIND ACTE
+0 @M_act_62@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_62/d7b9abef-b562-42ed-b7c4-99e12323b5ff.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_63@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_63/f1fc032f-89ae-419b-9e02-3620ffb032d1.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_64@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_64/8c126c4a-53c3-4e9d-8f4e-2d3c6481b75c.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_65@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_65/fbda4b3d-6cd7-4a79-80f6-03db6cdc3909.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_66@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_66/e0926c4a-c282-44a9-9f19-f44d616cc703.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_67@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_67/3ace756f-1c2e-4c04-851d-9b06a4e7590a.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_68@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_68/6edd876f-8042-4b06-9ed8-6efd86ccfac3.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_69@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_69/6089516d-4bcc-481c-a024-de89241c734d.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
 0 @M_act_7@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_7/dcee30d6-9724-421b-b0fe-e65466717933.jpg
 2 FORM jpeg
 1 NOTE Acte de mariage
+1 _MEDIA_KIND ACTE
+0 @M_act_70@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_70/c6504ce9-b320-4906-86c2-a6352fe7e04a.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_71@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_71/90719aa7-b48c-4c08-9e16-dfe5b534fb14.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_72@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_72/31cde0ff-1605-4f8e-b76b-d4170e5005fc.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_73@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_73/8b1061f7-d53e-4d10-a3e8-b1035d85b0f2.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_74@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_74/f490def1-7188-4d32-a6c2-626da20508eb.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_75@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_75/e3a96213-d311-41f5-bd75-60e1d28a47f9.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_76@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_76/5d9d4bdf-c68e-4f95-8f5f-c08aa2abc9d7.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
 1 _MEDIA_KIND ACTE
 0 @M_act_8@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_8/bff49aa2-6b58-40df-ae45-a5b3a00a7189.jpg
@@ -5615,65 +5845,34 @@
 1 FILE /api/media/serve/media/gallery/M_photo_1/9fe4e501-5bdd-453c-a46c-11ab71893a9e.jpg
 2 FORM jpeg
 1 _TAG @I_PaulB@
-0 @M_photo_2@ OBJE
-1 FILE /api/media/serve/media/gallery/M_photo_2/db7da591-abee-4ae9-9bba-189ee5f1b220.jpg
+0 @M_act_77@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_76/a882e2ea-366b-48f8-99b0-17e2474257df.jpg
 2 FORM jpeg
-1 NOTE Sépulture au cimetière Saint-Pierre à Marseille, où Charles GIRARD est enterré avec sa femme Béatrix GUION et sa fille Victorine (la première, décédée à 20 mois). Pas de plaque présente pour savoir qui d'autre de sa famille repose avec lui.
-2 CONT 
-2 CONT Emplacement : Carré 11 - Midi, 2e rangée, N11
-1 DATE 2026
-1 _TAG @G_Charles@
-1 _TAG @G_Victorine1@
-1 _TAG @G_MABeatrix@
-0 @I_DAVarenne@ INDI
-1 NAME Dominique Alexis /VARENNE/
-2 GIVN Dominique Alexis
-2 SURN VARENNE
-1 SEX M
-1 BIRT
-2 DATE 31/05/1833
-2 SOUR Tombe, Pont-Saint-Esprit (Gard) (d'après l'arbre Geneanet de Marie-Christine Imberton).
-1 DEAT
-2 DATE 16/09/1898
-1 FAMS @F_Varenne_Rollet@
-0 @I_CRollet@ INDI
-1 NAME Claudine Lise Pierrette Joséphine /ROLLET/
-2 GIVN Claudine Lise Pierrette Joséphine
-2 SURN ROLLET
-1 SEX F
-1 BIRT
-2 DATE 1837
-1 DEAT
-2 DATE 1904
-1 FAMS @F_Varenne_Rollet@
-0 @F_Varenne_Rollet@ FAM
-1 HUSB @I_DAVarenne@
-1 WIFE @I_CRollet@
-1 CHIL @I_CVarenne@
-1 CHIL @I_JAVarenne@
-0 @I_CVarenne@ INDI
-1 NAME Célestine /VARENNE/
-2 GIVN Célestine
-2 SURN VARENNE
-1 SEX F
-1 BIRT
-2 DATE 1861
-1 DEAT
-2 DATE 1944
-1 FAMC @F_Varenne_Rollet@
-1 FAMS @F_Luneau_Varenne@
-0 @I_VLuneau@ INDI
-1 NAME Victor /LUNEAU/
-2 GIVN Victor
-2 SURN LUNEAU
-1 SEX M
-1 BIRT
-2 DATE 17/06/1855
-1 DEAT
-2 DATE 19/11/1922
-1 OCCU Pharmacien
-1 FAMS @F_Luneau_Varenne@
-0 @F_Luneau_Varenne@ FAM
-1 HUSB @I_VLuneau@
-1 WIFE @I_CVarenne@
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_78@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_77/e5af398b-2422-453c-b89c-aa059609f76f.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_79@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_78/69bf2455-0efc-4f14-9788-f8cae99af794.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_80@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_79/66bacaa3-a83e-4d74-a85f-89675e94e7f0.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_81@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_80/5f9c7ace-b5d8-48fb-9447-bb320e06b78d.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_82@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_81/7a79f3ff-8b20-4989-a5b3-c74de2482f79.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
 0 TRLR
