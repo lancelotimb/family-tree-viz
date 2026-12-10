@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useReactFlow } from "@xyflow/react";
 import { Command, Search } from "lucide-react";
 import { ProfileAvatar } from "./ProfileAvatar";
-import { searchIndex, type SearchEntry } from "./familyGraph";
+import { flowNodeCenter, searchIndex, type SearchEntry } from "./familyGraph";
 import { matchesPersonNameSearch } from "./personUtils";
 import { isBornByYear } from "./timeUtils";
 import { useGraphRevision } from "./useGraphRevision";
@@ -118,10 +118,10 @@ export function SearchBar({
       const metrics = getLayoutMetrics(
         nodeData.kind === "person" ? (nodeData.showNamesOnly ?? false) : false,
       );
-      const width = node.width ?? node.measured?.width ?? metrics.nodeWidth;
-      const height = node.height ?? node.measured?.height ?? metrics.nodeHeight;
-      const centerX = node.position.x + width / 2;
-      const centerY = node.position.y + height / 2;
+      const { x: centerX, y: centerY } = flowNodeCenter(node, {
+        width: metrics.nodeWidth,
+        height: metrics.nodeHeight,
+      });
       void setCenter(centerX, centerY, {
         zoom: PERSON_FOCUS_ZOOM,
         duration: PERSON_FOCUS_DURATION_MS,

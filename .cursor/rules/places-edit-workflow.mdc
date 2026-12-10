@@ -1,0 +1,35 @@
+---
+description: Workflow obligatoire pour toute modification des lieux / tombeaux (places.json)
+globs: data/places.json,scripts/*places*,lib/placesStore.ts
+alwaysApply: true
+---
+
+# Édition places / tombeaux — source de vérité en ligne
+
+La version **canonique** des lieux (tombeaux, etc.) est le fichier Vercel Blob `places/places.json`.
+`data/places.json` n'est qu'une copie locale / seed / backup.
+
+Dès qu'on demande une modification des lieux (tombeau, occupants, adresse, notes, photo, etc.), **ne jamais** éditer uniquement le fichier local ni uploader une copie locale obsolète.
+
+## Workflow obligatoire
+
+1. **Télécharger** la version en ligne (bypass cache) :
+   ```bash
+   npm run pull-places
+   ```
+2. **Éditer** `data/places.json` (ou via un script qui lit ce fichier déjà pullé).
+3. **Uploader** la version éditée :
+   ```bash
+   npm run push-places
+   ```
+4. **Commit** le changement local (`data/places.json`) dans git, avec un message qui décrit la modification. Ce commit est attendu pour toute édition places (pas besoin de re-demander confirmation), sauf si l'utilisateur dit explicitement de ne pas committer.
+
+## Interdits
+
+- ❌ Modifier `data/places.json` sans `pull-places` juste avant
+- ❌ Laisser le Blob et le repo désynchronisés après une édition agent
+
+## Conflit de version
+
+Si `push-places` échoue (places.json modifié ailleurs) : `pull-places` → rejouer l'édition → `push-places`.
+Utiliser `npm run push-places -- --force` seulement si l'utilisateur l'autorise explicitement.

@@ -89,15 +89,20 @@ function nextPlaceId(): string {
 }
 
 function normalizeForm(data: PlaceFormData): Omit<Place, "id"> {
+  const photoUrls = normalizePhotoUrls(data.photoUrls);
   return {
     kind: data.kind,
     name: data.name.trim(),
     ...(data.cemetery.trim() ? { cemetery: data.cemetery.trim() } : {}),
     ...(data.address.trim() ? { address: data.address.trim() } : {}),
     ...(data.notes.trim() ? { notes: data.notes.trim() } : {}),
-    ...(data.photoUrl.trim() ? { photoUrl: data.photoUrl.trim() } : {}),
+    ...(photoUrls.length > 0 ? { photoUrls } : {}),
     buriedPersonIds: [...new Set(data.buriedPersonIds.filter(Boolean))],
   };
+}
+
+function normalizePhotoUrls(urls: string[]): string[] {
+  return [...new Set(urls.map((url) => url.trim()).filter(Boolean))];
 }
 
 export function upsertPlaceInRegistry(
@@ -123,13 +128,21 @@ export function removePlaceFromRegistry(placeId: string): boolean {
 }
 
 export function placeToFormData(place: Place): PlaceFormData {
+  // Prefer people linked via GEDCOM `BURI._PLC`, then merge place-side ids so
+  // the editor matches the tomb panel (which resolves occupants the same way).
+  const buriedPersonIds = [
+    ...new Set([
+      ...getPeopleBuriedAtPlace(place.id).map((person) => person.id),
+      ...place.buriedPersonIds,
+    ]),
+  ];
   return {
     kind: place.kind,
     name: place.name,
     cemetery: place.cemetery ?? "",
     address: place.address ?? "",
     notes: place.notes ?? "",
-    photoUrl: place.photoUrl ?? "",
-    buriedPersonIds: [...place.buriedPersonIds],
+    photoUrls: [...(place.photoUrls ?? [])],
+    buriedPersonIds,
   };
 }

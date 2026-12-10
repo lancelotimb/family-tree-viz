@@ -36,8 +36,20 @@ export function formatGedcomDate(raw: string): string {
     return `${formatGedcomDate(betAnd[1]!)} → ${formatGedcomDate(betAnd[2]!)}`;
   }
 
+  const bef = trimmed.match(/^BEF\s+(.+)$/i);
+  if (bef) return `avant ${formatGedcomDate(bef[1]!)}`;
+
+  const aft = trimmed.match(/^AFT\s+(.+)$/i);
+  if (aft) return `après ${formatGedcomDate(aft[1]!)}`;
+
   const abt = trimmed.match(/^ABT\s+(.+)$/i);
   if (abt) return `vers ${formatGedcomDate(abt[1]!)}`;
+
+  const est = trimmed.match(/^EST\s+(.+)$/i);
+  if (est) return `estim. ${formatGedcomDate(est[1]!)}`;
+
+  const cal = trimmed.match(/^CAL\s+(.+)$/i);
+  if (cal) return `calc. ${formatGedcomDate(cal[1]!)}`;
 
   const dmy = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (dmy) {
@@ -77,11 +89,20 @@ type DateParts = {
   day?: number;
 };
 
-/** Parse a raw GEDCOM-style date string into year/month/day parts when possible. */
+/** Single-date GEDCOM qualifiers stripped before extracting calendar parts. */
+const DATE_QUALIFIER_PREFIX = /^(ABT|BEF|AFT|EST|CAL)\s+/i;
+
+/**
+ * Parse a raw GEDCOM-style date string into year/month/day parts when possible.
+ * Qualifiers (`BEF`, `AFT`, `ABT`, …) are ignored for the numeric parts; the
+ * bound / approximate year is still returned so ages and sorting keep working.
+ * For `BET … AND …` / `FROM … TO …`, the last year in the string is used
+ * (same convention as {@link parseYear} in the GEDCOM parser).
+ */
 export function parseGedcomDateParts(raw: string | null | undefined): DateParts | null {
   if (!raw?.trim()) return null;
 
-  const trimmed = raw.trim().replace(/^ABT\s+/i, "");
+  const trimmed = raw.trim().replace(DATE_QUALIFIER_PREFIX, "");
   const dmy = trimmed.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
   if (dmy) {
     return {
@@ -101,6 +122,52 @@ export function parseGedcomDateParts(raw: string | null | undefined): DateParts 
   if (looseYear) return { year: Number(looseYear[looseYear.length - 1]) };
 
   return null;
+}
+
+/**
+ * Compact year label for cards / subtitles, keeping GEDCOM qualifiers in French
+ * when the raw `DATE` is present (e.g. `BEF 2000` → `avant 2000`).
+ */
+function formatCompactYearLabel(
+  year: number | null | undefined,
+  event?: LifeEvent | null,
+): string {
+  const raw = event?.date?.trim();
+  if (raw) {
+    const bef = raw.match(/^BEF\s+(.+)$/i);
+    if (bef) {
+      const inner = parseGedcomDateParts(bef[1]!);
+      if (inner) return `avant ${inner.year}`;
+    }
+    const aft = raw.match(/^AFT\s+(.+)$/i);
+    if (aft) {
+      const inner = parseGedcomDateParts(aft[1]!);
+      if (inner) return `après ${inner.year}`;
+    }
+    const abt = raw.match(/^ABT\s+(.+)$/i);
+    if (abt) {
+      const inner = parseGedcomDateParts(abt[1]!);
+      if (inner) return `vers ${inner.year}`;
+    }
+    const est = raw.match(/^EST\s+(.+)$/i);
+    if (est) {
+      const inner = parseGedcomDateParts(est[1]!);
+      if (inner) return `estim. ${inner.year}`;
+    }
+    const cal = raw.match(/^CAL\s+(.+)$/i);
+    if (cal) {
+      const inner = parseGedcomDateParts(cal[1]!);
+      if (inner) return `calc. ${inner.year}`;
+    }
+    const betAnd = raw.match(/^BET\s+(.+?)\s+AND\s+(.+)$/i);
+    if (betAnd) {
+      const a = parseGedcomDateParts(betAnd[1]!);
+      const b = parseGedcomDateParts(betAnd[2]!);
+      if (a && b) return `${a.year}–${b.year}`;
+    }
+  }
+  if (year != null) return String(year);
+  return "?";
 }
 
 function parseLifeEventDateParts(event: LifeEvent | null | undefined): DateParts | null {
@@ -251,10 +318,13 @@ export function formatCardLifeSpanYears(
   birth?: LifeEvent | null,
   death?: LifeEvent | null,
 ): string {
-  const birthLabel = birthYear ?? "?";
-  if (deathYear == null) return `${birthLabel} –`;
-  if (isSameExactLifeDate(birth, death)) return String(deathYear);
-  return `${birthLabel} – ${deathYear}`;
+  const birthLabel = formatCompactYearLabel(birthYear, birth);
+  const hasDeath = deathYear != null || Boolean(death?.date?.trim());
+  if (!hasDeath) return `${birthLabel} –`;
+  if (isSameExactLifeDate(birth, death)) {
+    return formatCompactYearLabel(deathYear ?? birthYear, death ?? birth);
+  }
+  return `${birthLabel} – ${formatCompactYearLabel(deathYear, death)}`;
 }
 
 /** Birth–death year range for compact subtitles. */
@@ -262,13 +332,15 @@ export function formatLifeSpanYears(
   birth: LifeEvent,
   death: LifeEvent | null | undefined,
 ): string {
-  const birthYear = birth.year ?? "?";
+  const birthLabel = formatCompactYearLabel(birth.year, birth);
   const deathYear = death?.year ?? null;
-  if (deathYear !== null) {
-    if (isSameExactLifeDate(birth, death)) return String(deathYear);
-    return `${birthYear} – ${deathYear}`;
+  if (deathYear !== null || death?.date?.trim()) {
+    if (isSameExactLifeDate(birth, death)) {
+      return formatCompactYearLabel(deathYear ?? birth.year, death);
+    }
+    return `${birthLabel} – ${formatCompactYearLabel(deathYear, death)}`;
   }
-  return `n. ${birthYear}`;
+  return `n. ${birthLabel}`;
 }
 
 /** Birth–death years with age at death or current age. */

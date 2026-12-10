@@ -1,19 +1,139 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Landmark, MapPin, Pencil, Users, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ChevronLeft, ChevronRight, Landmark, MapPin, Pencil, Users, X } from "lucide-react";
 import { FullscreenImageViewer } from "./FullscreenImageViewer";
 import { ProfileAvatar } from "./ProfileAvatar";
 import { PlaceEditorDialog } from "./PlaceEditorDialog";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { useGraphRevision } from "./useGraphRevision";
+import {
+  formatLifeEventDate,
+  formatLifeSpanYears,
+  formatPersonAge,
+} from "./lifeEventDisplay";
 import { getPeopleBuriedAtPlace, getPlace } from "./placesRegistry";
 import { usePlacesRevision } from "./usePlacesRevision";
-import { PLACE_KIND_LABELS, type Place } from "./placeTypes";
+import {
+  getPlacePhotoUrls,
+  getPlacePrimaryPhotoUrl,
+  PLACE_KIND_LABELS,
+  type Place,
+} from "./placeTypes";
+import type { Individual } from "./types";
 
-function personYears(birthYear: number | null, deathYear: number | null) {
-  const birth = birthYear ?? "?";
-  return deathYear ? `${birth} – ${deathYear}` : `n. ${birth}`;
+const PLACE_CAROUSEL_MAX_HEIGHT_CLASS = "max-h-56";
+
+function buriedPersonMeta(person: Individual) {
+  const years = formatLifeSpanYears(person.birth, person.death);
+  const ageAtDeath = person.death ? formatPersonAge(person.birth, person.death) : null;
+  const lifeSpan = ageAtDeath ? `${years} · ${ageAtDeath}` : years;
+  const burialDate = formatLifeEventDate(person.burial);
+  const burialLabel = burialDate
+    ? `${person.gender === "female" ? "Inhumée" : "Inhumé"} le ${burialDate}`
+    : null;
+  return { lifeSpan, burialLabel };
+}
+
+function placePhotoDownloadName(placeName: string, index: number, total: number) {
+  if (total <= 1) return placeName;
+  return `${placeName} ${index + 1}`;
+}
+
+function PlacePhotoCarousel({
+  placeName,
+  photoUrls,
+  index,
+  onIndexChange,
+  onOpenFullscreen,
+}: {
+  placeName: string;
+  photoUrls: string[];
+  index: number;
+  onIndexChange: (index: number) => void;
+  onOpenFullscreen: (index: number) => void;
+}) {
+  if (photoUrls.length === 0) return null;
+
+  const safeIndex = Math.min(Math.max(index, 0), photoUrls.length - 1);
+  const currentUrl = photoUrls[safeIndex]!;
+  const hasMultiple = photoUrls.length > 1;
+
+  const goTo = (direction: -1 | 1) => {
+    const next = (safeIndex + direction + photoUrls.length) % photoUrls.length;
+    onIndexChange(next);
+  };
+
+  return (
+    <section className="mb-8">
+      <div className="relative overflow-hidden rounded-xl border border-[#e8dfd0] bg-[#faf6ef]">
+        <button
+          type="button"
+          onClick={() => onOpenFullscreen(safeIndex)}
+          className="block w-full cursor-zoom-in text-left"
+          aria-label={`Voir la photo ${safeIndex + 1} de ${placeName} en plein écran`}
+        >
+          <img
+            src={currentUrl}
+            alt=""
+            className={`mx-auto block h-auto w-full ${PLACE_CAROUSEL_MAX_HEIGHT_CLASS} object-contain`}
+          />
+        </button>
+
+        {hasMultiple ? (
+          <>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                goTo(-1);
+              }}
+              className="absolute left-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-[#e8dfd0] bg-white/90 p-1.5 text-[#5c5244] shadow-sm transition-colors hover:bg-white hover:text-[#3d3428]"
+              aria-label="Photo précédente"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                goTo(1);
+              }}
+              className="absolute right-2 top-1/2 z-10 -translate-y-1/2 rounded-full border border-[#e8dfd0] bg-white/90 p-1.5 text-[#5c5244] shadow-sm transition-colors hover:bg-white hover:text-[#3d3428]"
+              aria-label="Photo suivante"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+
+            <div className="absolute inset-x-0 bottom-2 z-10 flex items-center justify-center gap-1.5">
+              {photoUrls.map((_, dotIndex) => (
+                <button
+                  key={dotIndex}
+                  type="button"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    onIndexChange(dotIndex);
+                  }}
+                  className={`h-1.5 rounded-full transition-all ${
+                    dotIndex === safeIndex
+                      ? "w-4 bg-[#5c5244]"
+                      : "w-1.5 bg-[#5c5244]/35 hover:bg-[#5c5244]/55"
+                  }`}
+                  aria-label={`Aller à la photo ${dotIndex + 1}`}
+                  aria-current={dotIndex === safeIndex ? "true" : undefined}
+                />
+              ))}
+            </div>
+          </>
+        ) : null}
+      </div>
+      {hasMultiple ? (
+        <p className="mt-2 text-center text-[10px] text-[#a8957a]">
+          {safeIndex + 1} / {photoUrls.length}
+        </p>
+      ) : null}
+    </section>
+  );
 }
 
 type PlacePanelProps = {
@@ -28,12 +148,34 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
   const graphRevision = useGraphRevision();
   const { adminMode } = useFamilyGraphAdmin();
   const [editing, setEditing] = useState(false);
-  const [fullscreen, setFullscreen] = useState(false);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [fullscreenImage, setFullscreenImage] = useState<{
+    url: string;
+    legend: string;
+    downloadName: string;
+    galleryIndex: number;
+  } | null>(null);
 
   void placesRevision;
   void graphRevision;
 
   const place = placeId ? getPlace(placeId) : null;
+  const photoUrls = useMemo(
+    () => (place ? getPlacePhotoUrls(place) : []),
+    [place, placesRevision],
+  );
+
+  useEffect(() => {
+    setCarouselIndex(0);
+  }, [placeId]);
+
+  useEffect(() => {
+    if (photoUrls.length === 0) {
+      setCarouselIndex(0);
+      return;
+    }
+    setCarouselIndex((current) => Math.min(current, photoUrls.length - 1));
+  }, [photoUrls.length]);
 
   const buriedPeople = useMemo(() => {
     if (!place) return [];
@@ -42,9 +184,45 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
 
   const handleClose = () => {
     setEditing(false);
-    setFullscreen(false);
+    setFullscreenImage(null);
     onClose();
   };
+
+  const openPhotoAt = useCallback(
+    (index: number) => {
+      const url = photoUrls[index];
+      if (!url || !place) return;
+      setCarouselIndex(index);
+      setFullscreenImage({
+        url,
+        legend: place.name,
+        downloadName: placePhotoDownloadName(place.name, index, photoUrls.length),
+        galleryIndex: index,
+      });
+    },
+    [photoUrls, place],
+  );
+
+  const navigateGallery = useCallback(
+    (direction: -1 | 1) => {
+      if (!place || !fullscreenImage || photoUrls.length <= 1) return;
+      const nextIndex =
+        (fullscreenImage.galleryIndex + direction + photoUrls.length) % photoUrls.length;
+      const url = photoUrls[nextIndex];
+      if (!url) return;
+      setCarouselIndex(nextIndex);
+      setFullscreenImage({
+        url,
+        legend: place.name,
+        downloadName: placePhotoDownloadName(place.name, nextIndex, photoUrls.length),
+        galleryIndex: nextIndex,
+      });
+    },
+    [fullscreenImage, photoUrls, place],
+  );
+
+  const galleryNavigationEnabled =
+    fullscreenImage != null && photoUrls.length > 1;
 
   return (
     <>
@@ -98,15 +276,14 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
             </header>
 
             <div className="min-h-0 flex-1 overflow-y-auto px-6 py-5">
-              {place.photoUrl ? (
-                <button
-                  type="button"
-                  onClick={() => setFullscreen(true)}
-                  className="mb-6 block w-full cursor-zoom-in overflow-hidden rounded-xl border border-[#e8dfd0] text-left"
-                  aria-label="Voir la photo en plein écran"
-                >
-                  <img src={place.photoUrl} alt="" className="block h-auto w-full" />
-                </button>
+              {photoUrls.length > 0 ? (
+                <PlacePhotoCarousel
+                  placeName={place.name}
+                  photoUrls={photoUrls}
+                  index={carouselIndex}
+                  onIndexChange={setCarouselIndex}
+                  onOpenFullscreen={openPhotoAt}
+                />
               ) : null}
 
               <section className="mb-8">
@@ -143,8 +320,8 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
               ) : null}
 
               <section>
-                <h3 className="mb-3 flex items-center gap-2 font-serif text-lg text-[#3d3428]">
-                  <Users className="h-4 w-4 text-[#a8957a]" aria-hidden />
+                <h3 className="mb-3 flex items-baseline gap-2 font-serif text-lg text-[#3d3428]">
+                  <Users className="h-4 w-4 shrink-0 self-center text-[#a8957a]" aria-hidden />
                   Personnes inhumées
                   <span className="text-sm font-sans font-normal text-[#8b7d6b]">
                     ({buriedPeople.length})
@@ -156,29 +333,33 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
                   </p>
                 ) : (
                   <ul className="space-y-2">
-                    {buriedPeople.map((person) => (
-                      <li key={person.id}>
-                        <button
-                          type="button"
-                          onClick={() => onSelectPerson(person.id)}
-                          className="flex w-full items-center gap-3 rounded-lg border border-[#e8dfd0] bg-white px-3 py-2.5 text-left transition-colors hover:border-[#d4c4a8] hover:bg-[#faf6ef]"
-                        >
-                          <ProfileAvatar
-                            gender={person.gender}
-                            src={person.avatarUrl || undefined}
-                            className="h-9 w-9 shrink-0 rounded-full text-[#a8957a]"
-                          />
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-medium text-[#3d3428]">
-                              {person.name}
-                            </p>
-                            <p className="text-xs text-[#8b7d6b]">
-                              {personYears(person.birth.year, person.death?.year ?? null)}
-                            </p>
-                          </div>
-                        </button>
-                      </li>
-                    ))}
+                    {buriedPeople.map((person) => {
+                      const { lifeSpan, burialLabel } = buriedPersonMeta(person);
+                      return (
+                        <li key={person.id}>
+                          <button
+                            type="button"
+                            onClick={() => onSelectPerson(person.id)}
+                            className="flex w-full items-center gap-3 rounded-lg border border-[#e8dfd0] bg-white px-3 py-2.5 text-left transition-colors hover:border-[#d4c4a8] hover:bg-[#faf6ef]"
+                          >
+                            <ProfileAvatar
+                              gender={person.gender}
+                              src={person.avatarUrl || undefined}
+                              className="h-9 w-9 shrink-0 rounded-full text-[#a8957a]"
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-sm font-medium text-[#3d3428]">
+                                {person.name}
+                              </p>
+                              <p className="text-xs text-[#8b7d6b]">{lifeSpan}</p>
+                              {burialLabel ? (
+                                <p className="text-xs text-[#a8957a]">{burialLabel}</p>
+                              ) : null}
+                            </div>
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
               </section>
@@ -196,12 +377,14 @@ export function PlacePanel({ placeId, open, onClose, onSelectPerson }: PlacePane
         />
       ) : null}
 
-      {place?.photoUrl && fullscreen ? (
+      {fullscreenImage ? (
         <FullscreenImageViewer
-          url={place.photoUrl}
-          legend={place.name}
-          downloadName={place.name}
-          onClose={() => setFullscreen(false)}
+          url={fullscreenImage.url}
+          legend={fullscreenImage.legend}
+          downloadName={fullscreenImage.downloadName}
+          onClose={() => setFullscreenImage(null)}
+          onPrevious={galleryNavigationEnabled ? () => navigateGallery(-1) : undefined}
+          onNext={galleryNavigationEnabled ? () => navigateGallery(1) : undefined}
         />
       ) : null}
     </>
@@ -219,15 +402,16 @@ export function PlaceBurialCard({
   peopleCount?: number;
 }) {
   const count = peopleCount ?? getPeopleBuriedAtPlace(place.id).length;
+  const primaryPhotoUrl = getPlacePrimaryPhotoUrl(place);
   return (
     <button
       type="button"
       onClick={onOpen}
       className="flex w-full items-center gap-3 rounded-lg border border-[#e8dfd0] bg-[#faf6ef] px-2.5 py-2 text-left transition-colors hover:border-[#d4c4a8] hover:bg-[#f0e8da]"
     >
-      {place.photoUrl ? (
+      {primaryPhotoUrl ? (
         <img
-          src={place.photoUrl}
+          src={primaryPhotoUrl}
           alt=""
           className="h-12 w-12 shrink-0 rounded-md border border-[#e8dfd0] object-cover"
         />

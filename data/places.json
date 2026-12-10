@@ -6,14 +6,19 @@
       "name": "Tombeau familial Girard",
       "cemetery": "Cimetière Saint-Pierre, Marseille",
       "address": "Midi Carré 11, 2e Rangée, Numéro 11",
-      "notes": "Tombeau familial Girard au cimetière Saint-Pierre (Midi, carré 11, 2e rangée, n° 11). Plusieurs générations Girard / Guion / Oddo y sont inhumées.",
+      "notes": "Tombeau familial Girard au cimetière Saint-Pierre (Midi, carré 11, 2e rangée, n° 11), probablement acheté par Charles Girard au moment de la mort de sa fille Victorine. \n\nPlusieurs générations y sont inhumées, dont Ferdinand Mathieu, qui pourtant aurait pu reposer dans la tombe de ses parents. La concession de ceux-ci n'était peut-être plus là au moment de son décès.\n\nLa plaque commémorative qui semblait être affichée à l'extérieur sur le mur de gauche n'est plus là. \n\n10/12/26 - Lancelot\nUn mail a été envoyé au service des concessions du cimetière, sans réponse pour l'instant",
+      "photoUrls": [
+        "/api/media/serve/media/places/P1/1766eb76-341f-4dc7-b5a8-31e5efeaef7e.jpg",
+        "/api/media/serve/media/places/P1/61f02698-f964-4ca0-b978-b8a332331ced.jpg"
+      ],
       "buriedPersonIds": [
         "G_Victorine1",
         "G_Charles2",
         "G_Charles",
         "G_MABeatrix",
         "G_Victor",
-        "G_EOddo"
+        "G_EOddo",
+        "MT_Ferdinand"
       ]
     },
     "P2": {
@@ -34,11 +39,13 @@
       "kind": "tombeau",
       "name": "Tombeau Blanchard",
       "cemetery": "Cimetière Saint-Pierre, Marseille",
-      "address": "Midi Carré 11, Numéro 36",
-      "notes": "Sépulture Blanchard / Girard (Midi, carré 11, n° 36), distincte du tombeau familial Girard (n° 11).",
+      "address": "Midi Carré 4, Numéro 36",
+      "notes": "Sépulture de la famille Blanchard.",
       "buriedPersonIds": [
         "G_GBlanchard",
-        "G_Victorine2"
+        "G_Victorine2",
+        "G_CharlotteBlanchard",
+        "MT_Marie"
       ]
     },
     "P4": {
@@ -46,11 +53,13 @@
       "kind": "tombeau",
       "name": "Tombeau Mathieu",
       "cemetery": "Cimetière Saint-Pierre, Marseille",
-      "address": "Sud carré 14, ouest, 3e rangée, n° 10",
-      "notes": "Sépulture d'Amédée Mathieu et de son épouse Marie Victoire Angéline Girard, distincte du tombeau Girard (Midi carré 11).",
+      "address": "Int. carré 14, ouest, 3e rangée, n° 40",
+      "notes": "Sépulture d'Amédée Mathieu et de son épouse Marie Victoire Angéline Girard, et de leurs deux plus jeunes enfants. \nDistincte du tombeau Girard.",
       "buriedPersonIds": [
         "MT_Amedee",
-        "G_Victoire"
+        "G_Victoire",
+        "MT_Valentine",
+        "MT_Eugenie"
       ]
     }
   }
