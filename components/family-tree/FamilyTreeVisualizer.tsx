@@ -32,12 +32,11 @@ import { ProfilePanel } from "./ProfilePanel";
 import { AddPersonDialog } from "./AddPersonDialog";
 import { AddMarriageDialog } from "./AddMarriageDialog";
 import { MediaManagerDialog } from "./MediaManagerDialog";
-import { PlaceEditorDialog } from "./PlaceEditorDialog";
+import { PlaceManagerDialog } from "./PlaceManagerDialog";
 import { PlacePanel } from "./PlacePanel";
 import { UnionEditDialog } from "./UnionEditDialog";
 import { useFamilyGraphAdmin } from "./FamilyGraphContext";
 import { useGraphRevision } from "./useGraphRevision";
-import type { Place } from "./placeTypes";
 import {
   FamilyTreeActionsContext,
   type NodeContextMenuTarget,
@@ -193,7 +192,7 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
   }, [searchParams, storedViewPrefs]);
   const [addDialogOpen, setAddDialogOpen] = useState(false);
   const [mediaManagerOpen, setMediaManagerOpen] = useState(false);
-  const [createPlaceOpen, setCreatePlaceOpen] = useState(false);
+  const [placeManagerOpen, setPlaceManagerOpen] = useState(false);
   const [selectedPlaceId, setSelectedPlaceId] = useState<string | null>(null);
   const [placePanelOpen, setPlacePanelOpen] = useState(false);
   const [editUnionId, setEditUnionId] = useState<string | null>(null);
@@ -1108,7 +1107,7 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
               onResetView={() => controls3DRef.current?.resetView()}
               onAddPerson={adminMode ? () => setAddDialogOpen(true) : undefined}
               onManageGallery={adminMode ? () => setMediaManagerOpen(true) : undefined}
-              onCreatePlace={adminMode ? () => setCreatePlaceOpen(true) : undefined}
+              onCreatePlace={adminMode ? () => setPlaceManagerOpen(true) : undefined}
               addPersonDisabled={saving}
               onAdminLogout={onAdminLogout}
             />
@@ -1149,13 +1148,11 @@ function FamilyTreeCanvas({ onAdminLogout }: { onAdminLogout?: () => void }) {
       ) : null}
 
       {adminMode ? (
-        <PlaceEditorDialog
-          key={createPlaceOpen ? "create-place" : "create-place-closed"}
-          open={createPlaceOpen}
-          place={null}
-          onClose={() => setCreatePlaceOpen(false)}
-          onSaved={(place: Place) => {
-            setSelectedPlaceId(place.id);
+        <PlaceManagerDialog
+          open={placeManagerOpen}
+          onClose={() => setPlaceManagerOpen(false)}
+          onOpenPlace={(placeId) => {
+            setSelectedPlaceId(placeId);
             setPlacePanelOpen(true);
           }}
         />

@@ -133,6 +133,8 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_02@
+1 OBJE @M_scan2026_03@
 1 FAMS @F_Darodes_A1@
 1 FAMC @F_Darodes_5@
 0 @D_A2@ INDI
@@ -160,6 +162,8 @@
 1 OBJE @M_pdf_a07b87e80cb603_24@
 1 OBJE @M_pdf_a4afda144a58d1_57@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_01@
+1 OBJE @M_scan2026_09@
 1 FAMC @F_Darodes_5@
 0 @D_ACostes@ INDI
 1 NAME Anne /COSTES/
@@ -333,6 +337,7 @@
 1 OBJE @M_pdf_c1041007a020dd_20@
 1 OBJE @M_pdf_eb684924f4ed1e_25@
 1 OBJE @M_pdf_ff167944ca9355_19@
+1 OBJE @M_scan2026_06@
 1 FAMS @F_Darodes_5@
 1 FAMC @F_Darodes_4@
 0 @D_Givois_Bernadette@ INDI
@@ -400,6 +405,8 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
+1 OBJE @M_scan2026_02@
+1 OBJE @M_scan2026_03@
 1 FAMS @F_Darodes_H1@
 1 FAMC @F_Darodes_5@
 0 @D_J_Amelie@ INDI
@@ -634,6 +641,7 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_03@
 1 FAMS @F_Darodes_J2@
 1 FAMC @F_Darodes_5@
 0 @D_JFMLaparade@ INDI
@@ -726,6 +734,7 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_09@
 1 FAMS @F_Darodes_M1@
 1 FAMC @F_Darodes_5@
 0 @D_MA@ INDI
@@ -809,6 +818,7 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_dfbb19a5d1c398_26@
+1 OBJE @M_scan2026_02@
 1 FAMS @F_Darodes_P1@
 1 FAMC @F_Darodes_5@
 0 @D_PDonnet@ INDI
@@ -937,10 +947,9 @@
 1 BIRT
 2 DATE 17/04/1904
 2 PLAC Marseille
-2 ADDR 26 Boulevard Perrier
 2 SOUR AM Marseille, 1 E 3078186, naissances 1904, acte n° 609 (né à midi ; déclaré le 18/04/1904).
 3 WWW https://archives.marseille.fr/ark:/82766/3831741
-2 NOTE Mention marginale : décédé à Fort-Lamy (Tchad) le 26/04/1951.
+2 OBJE @M_act_83@
 1 DEAT
 2 DATE 26/04/1951
 2 PLAC Fort-Lamy, Tchad
@@ -949,11 +958,22 @@
 2 DATE FROM 1936 TO 1951
 2 PLAC Fort-Lamy, Tchad
 1 OCCU Étudiant (1924), sergent d'infanterie coloniale (1928, 1932)
-1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard, mariés ; Hilarion est le prénom de son arrière-grand-père Hilarion Étienne Bruno (père de sa grand-mère paternelle). Cité « MM. Jean et Albert Blanchard » dans les remerciements du 18/02/1926 après le décès de sa mère. Registre matricule (classe 1924, n° 2739) : incorporé le 15/05/1924 (résidant 26 boulevard Perrier), renvoyé dans ses foyers puis affecté aux réserves, rengagé le 22/05/1928 pour trois ans aux troupes coloniales (4e régiment de tirailleurs sénégalais), sergent le 23/05/1928, puis cassé de son grade et remis soldat de 2e classe le 11/12/1929 (décision ministérielle du 22/11/1929) et affecté au 22e régiment d'infanterie coloniale ; nommé 1re classe le 01/04/1930, caporal le 23/09/1930, caporal-chef le 01/01/1931, rengagé en 1930 puis le 26/02/1932, de nouveau sergent le 01/07/1932. Embarqué à Bordeaux le 03/05/1933 pour Pointe-Noire (AEF). Libéré du service actif le 22/05/1936 (6 ans de service) et retiré à Fort-Lamy (Tchad) ; passé dans la subdivision de Brazzaville le 01/12/1936. Le « sous-officier d'infanterie coloniale en 1929 » de l'arbre Geneanet est donc exact pour 1928-1929 jusqu'à sa rétrogradation de décembre 1929.
+1 NOTE Fils de Georges Blanchard, huissier et Marguerite Girard.
+2 CONT Hilarion est le prénom de son arrière-grand-père (Hilarion Étienne Bruno, père de sa grand-mère paternelle).
+2 CONT 
+2 CONT Notes du registre matricule :
+2 CONT - incorporé le 15/05/1924, renvoyé dans ses foyers puis affecté aux réserves
+2 CONT - rengagé le 22/05/1928 pour trois ans aux troupes coloniales (4e régiment de tirailleurs sénégalais)
+2 CONT - sergent le 23/05/1928, puis cassé de son grade et remis soldat de 2e classe le 11/12/1929 (décision ministérielle du 22/11/1929) et affecté au 22e régiment d'infanterie coloniale
+2 CONT - nommé 1re classe le 01/04/1930, caporal le 23/09/1930, caporal-chef le 01/01/1931, rengagé en 1930 puis le 26/02/1932, de nouveau sergent le 01/07/1932.
+2 CONT - Embarqué à Bordeaux le 03/05/1933 pour Pointe-Noire (AEF).
+2 CONT - Libéré du service actif le 22/05/1936 (6 ans de service) et retiré à Fort-Lamy (Tchad) ;
+2 CONT - passé dans la subdivision de Brazzaville le 01/12/1936.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Inhumation à Marseille cherchée dans les tables de Saint-Pierre d'avril 1951 à décembre 1953 (AM Marseille, 2052 W 119 à 124, lettre B) : aucune entrée à son nom repérée ; un rapatriement après 1953 dans la sépulture familiale (Midi, carré 4, n° 36), ou une inhumation à Fort-Lamy, reste possible.
+2 CONT - Inhumation à Marseille cherchée dans les tables de Saint-Pierre d'avril 1951 à décembre 1953 (AM Marseille, 2052 W 119 à 124, lettre B) : aucune entrée à son nom repérée ; un rapatriement après 1953 dans la sépulture familiale (Midi, carré 4, n° 36), ou une inhumation à Fort-Lamy, reste possible.
+2 CONT - [Lancelot] Mail envoye au Service central d'état civil à Nantes : courrier.scec@diplomatie.gouv.fr pour obtenir des infos sur son décès.
 1 _OSRC Registre matricule, classe 1924, Subdivision de Marseille, n° 2739 (AD13, 1 R 1571) : état signalétique et militaire d'Albert Marie Joseph Hilarion Blanchard
 2 WWW https://www.archives13.fr/ark:/40700/vtb53a90d43bac7b267f82cc307d48bb839/daogrp/0/1
 1 FAMC @F_Blanchard_1@
@@ -1268,7 +1288,9 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Aucune mention marginale de mariage sur l'acte de naissance, seulement le décès (Aubagne, 1982). Acte de décès à rechercher (Aubagne, 1982 : non en ligne, à demander à la mairie d'Aubagne). Aucun décès à son nom à Marseille entre 1904 et 1950 dans la base nominative. Reste à voir si elle a exercé une profession et où elle a vécu après 1927.
+2 CONT - Aucune mention marginale de mariage sur l'acte de naissance, seulement le décès (Aubagne, 1982).
+2 CONT - Acte de décès à rechercher (Aubagne, 1982 : non en ligne, à demander à la mairie d'Aubagne). Aucun décès à son nom à Marseille entre 1904 et 1950 dans la base nominative.
+2 CONT - Reste à voir si elle a exercé une profession et où elle a vécu après 1927.
 1 FAMC @F_Blanchard_1@
 0 @G_Dom@ INDI
 1 NAME Dominique /GAYDON/
@@ -1338,7 +1360,7 @@
 2 PLAC Volonne, Alpes-de-Haute-Provence
 2 SOUR AD04, 3E259/1168, Volonne, naissances 1863-1922, vue 338 (page de droite), acte n° 6 (née à 8 h ; déclarée le 19/07/1909).
 3 WWW https://www.archives04.fr/_recherche-images/show/8399/image/9056/338
-2 NOTE Mention marginale : mariée à Marseille le 12/12/1928 avec Auguste Eudoxe Blanchard.
+2 OBJE @M_act_84@
 1 DEAT
 2 DATE 31/12/1987
 2 PLAC Forcalquier, Alpes-de-Haute-Provence
@@ -1349,12 +1371,15 @@
 2 ADDR 196 Rue Paradis
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1931)
-1 NOTE Fille de Joseph Antoine Leccia, brigadier de gendarmerie à Volonne (42 ans en 1909), et de Marthe Thérèse Léocadie (prénoms lus sur l'acte), sans profession (33 ans). Épouse de Jean Louis Auguste Eudoxe Blanchard (mariage le 12/12/1928 à Marseille). Les prénoms « Félicie Thérèse » sont confirmés par l'acte de naissance et par la mention marginale ; l'arbre Geneanet qui la nomme « Hélène Thérèse » semble erroné.
+1 OCCU Sans profession
+1 NOTE Fille de Joseph Antoine Leccia, brigadier de gendarmerie à Volonne (42 ans en 1909), et de Marthe Thérèse Léocadie (prénoms lus sur l'acte), sans profession (33 ans).
+2 CONT Épouse de Jean Louis Auguste Eudoxe Blanchard.
+2 CONT 
+2 CONT Le nom Leccia est d'origine Corse.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Nom de la mère et ses ascendants à relever (relecture de l'acte n° 6 : nom de famille de Marthe Thérèse Léocadie à confirmer ; le mariage des parents n'est pas dans les registres de Volonne 1893-1926 vérifiés, il a pu avoir lieu dans la commune de l'épouse ou en Corse, le nom Leccia étant d'origine corse). Joseph Antoine Leccia, brigadier à la 15e légion bis de gendarmerie, est cité à Volonne dans le Journal militaire officiel (nomination datée du 27/04/1903 ou 1908 selon les listes) : voir son dossier de gendarme (SHD Vincennes, série Gd) pour ses postes et son état civil. Décès du 31/12/1987 à Forcalquier : donnée Geneanet non vérifiée, acte à demander à la mairie de Forcalquier (ou mention marginale sur l'acte de naissance, absente de la mention lue).
+2 CONT Décès du 31/12/1987 à Forcalquier : donnée Geneanet non vérifiée, acte à demander à la mairie de Forcalquier (ou mention marginale sur l'acte de naissance, absente de la mention lue).
 1 _OSRC Recensement de 1931, Marseille, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4 (AD13, 6 M 507, vue 5)
 2 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
 1 FAMS @F_Blanchard_Leccia@
@@ -1453,16 +1478,16 @@
 2 PLAC Belgique
 2 SOUR Geneanet, arbre « pmjolly » (Bruno Jolly), résultat de recherche « Georges Jolly, conjoint Gisèle Blanchard » ; fiche inaccessible, consulté le 10/12/2026.
 3 WWW https://www.geneanet.org/profil/pmjolly
-2 NOTE Naissance potentielle, non confirmée.
 1 DEAT
+2 DATE BEF 2009
 2 SOUR Enaos, avis de décès de Madame Gisèle Blanchard, veuve de Georges Jolly (pompes funèbres Joseph Vanhorenbeke), consulté le 10/12/2026.
 3 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
-2 NOTE Avant le 05/02/2009 : Gisèle Blanchard est dite veuve à son décès.
 1 NOTE Époux de Gisèle Blanchard. Mort avant elle (avant février 2009).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Naissance, décès et mariage à retrouver. Piste non vérifiée : la recherche Geneanet « Georges Jolly, conjoint Gisèle Blanchard » renvoie un Georges Jolly né en 1919 en Belgique dans l'arbre « pmjolly » de Bruno Jolly, qui le compte parmi ses ancêtres directs (fiche devenue inaccessible le 10/12/2026). Contacter Bruno Jolly par Geneanet. Aucun avis à son nom trouvé sur Enaos.
+2 CONT - Naissance, décès et mariage à retrouver.
+2 CONT - Piste non vérifiée : la recherche Geneanet « Georges Jolly, conjoint Gisèle Blanchard » renvoie un Georges Jolly né en 1919 en Belgique dans l'arbre « pmjolly » de Bruno Jolly, qui le compte parmi ses ancêtres directs (fiche devenue inaccessible le 10/12/2026). Contacter Bruno Jolly par Geneanet. Aucun avis à son nom trouvé sur Enaos.
 1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
 2 WWW https://www.enaos.be/P1220.aspx?IdPer=eynJwRZDo
 1 FAMS @F_Jolly_Blanchard@
@@ -1495,11 +1520,17 @@
 3 POST 1190
 3 CTRY Belgique
 1 OCCU Sans profession (1931)
-1 NOTE Fille de Jean Louis Auguste Eudoxe Blanchard, médecin, et de Félicie Thérèse Leccia. Née le 16 janvier 1930 à Marseille, elle vit en 1931 avec ses parents au 196 rue Paradis. Elle épouse Georges Jolly, dont elle est veuve à sa mort. Domiciliée à Forest (Bruxelles), elle y meurt le 5 février 2009, à 79 ans.
+1 NOTE Fille de Jean Blanchard, médecin, et de Félicie Leccia.
+2 CONT Née le 16 janvier 1930 à Marseille, elle vit en 1931 avec ses parents au 196 rue Paradis.
+2 CONT 
+2 CONT Elle épouse Georges Jolly, dont elle est veuve à sa mort. Domiciliée à Forest (Bruxelles), elle y meurt le 5 février 2009, à 79 ans.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance à demander à l'état civil de Marseille (copie intégrale avec mentions marginales, qui devraient donner la date et le lieu du mariage). Acte de décès à demander à la commune de Forest (Belgique). Date et lieu du mariage avec Georges Jolly à trouver ; descendance éventuelle inconnue. Pistes de contact : Bruno Jolly (arbre Geneanet « pmjolly », lien à confirmer) et Pierre Leccia (arbre « leccias »).
+2 CONT - Acte de naissance à demander à l'état civil de Marseille (copie intégrale avec mentions marginales, qui devraient donner la date et le lieu du mariage).
+2 CONT - Acte de décès à demander à la commune de Forest (Belgique).
+2 CONT - Date et lieu du mariage avec Georges Jolly à trouver ; descendance éventuelle inconnue.
+2 CONT - Pistes de contact : Bruno Jolly (arbre Geneanet « pmjolly », lien à confirmer) et Pierre Leccia (arbre « leccias »).
 1 _OSRC Recensement de 1931, Marseille, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4 (AD13, 6 M 507, vue 5)
 2 WWW https://www.archives13.fr/ark:/40700/vta1c30d7f65fc755dd/daogrp/0/5
 1 _OSRC Avis de décès de Gisèle Blanchard, veuve Jolly, 2009 (Enaos)
@@ -1528,10 +1559,8 @@
 1 BIRT
 2 DATE 08/03/1900
 2 PLAC Marseille
-2 ADDR 20 Rue Farges
 2 SOUR AM Marseille, 1 E 2198, naissances 1900, registre 3, vue 89 (page de droite), acte n° 488 (né à 21 h ; déclaré le 09/03/1900).
 3 WWW https://archives.marseille.fr/ark:/82766/505135.3165864/daogrp/0/89
-2 NOTE Trouvé dans la table décennale 3 E 105, vue 252 (section 1900) : https://archives.marseille.fr/ark:/82766/508857.3373596/daogrp/0/252
 2 OBJE @M_act_76@
 1 DEAT
 2 DATE 17/01/1944
@@ -1556,12 +1585,30 @@
 2 ADDR 196 Rue Paradis
 3 CITY Marseille
 3 CTRY France
-1 OCCU Étudiant en médecine (1920), médecin (1928, 1931, 1940)
-1 NOTE Fils de Georges Camille Marius Blanchard, huissier, et de Victorine Joséphine Marie Marguerite Girard. Étudiant en médecine (résidant 26 boulevard Perrier à Marseille) lors de son recensement : incorporé le 16/03/1920 à la 15e section d'infirmiers militaires, caporal le 01/07/1921, sursis pour études de médecine, renvoyé dans ses foyers le 05/09/1921. Médecin auxiliaire en 1927, médecin aide-major de 2e classe de réserve au 01/01/1928, médecin lieutenant de réserve (décret du 06/03/1929, rang du 06/12/1928). Mobilisé le 25/08/1939, médecin-chef de bataillon le 15/06/1940, démobilisé le 17/07/1940 et retiré à Marseille, 196 rue Paradis. Cité « MM. Jean et Albert Blanchard » dans les remerciements après le décès de sa mère (Le Petit Marseillais, 18/02/1926, p. 4). Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia (mention marginale de son acte de naissance, inscrite le 14/12/1928).
+1 OCCU Médecin
+1 NOTE Fils de Georges Blanchard et Marguerite Girard.
+2 CONT Étudiant en médecine lors de son recensement (Faculté de médecine de Marseille).
+2 CONT Marié le 12/12/1928 à Marseille avec Félicie Thérèse Leccia.
+2 CONT Le recensement en 1931 donne le nom de leur fille, Gisèle.
+2 CONT 
+2 CONT Notes du registre matricule :
+2 CONT - incorporé le 16/03/1920 à la 15e section d'infirmiers militaires
+2 CONT - caporal le 01/07/1921, sursis pour études de médecine, renvoyé dans ses foyers le 05/09/1921.
+2 CONT - Médecin auxiliaire en 1927
+2 CONT - médecin aide-major de 2e classe de réserve au 01/01/1928
+2 CONT - médecin lieutenant de réserve (décret du 06/03/1929, rang du 06/12/1928).
+2 CONT - Mobilisé le 25/08/1939, médecin-chef de bataillon le 15/06/1940
+2 CONT - démobilisé le 17/07/1940 et retiré à Marseille.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Nom de l'épouse « Leccia » confirmé par la mention marginale de l'acte de naissance de Félicie Thérèse Leccia (Volonne 1909, acte n° 6). Profession de médecin et domicile 196 rue Paradis confirmés par la fiche matricule (AD13) et par le recensement de 1931 (« docteur », chef du ménage n° 4). Mémoire des Hommes (Victimes de la répression allemande) donne le 17/01/1944 à Berlin pour un Jean Louis Blanchard né le 08/03/1900 à Marseille (identité concordante), SHD Caen AC 21 P 426 354 à consulter (motif d'arrestation, déportation). Les registres de mariages de Marseille de 1928 (1 E 3447 à 3457, dont 1 E 3455 à 3457 pour le 12/12/1928) ne sont pas numérisés en ligne (vérifié en 12/2026) : demander l'acte à la mairie de Marseille ou consulter sur place aux Archives municipales. La fiche matricule (AD13) porte la mention « Décédé le 15 janvier 1944 en Russie » : l'arbre Geneanet cite précisément ce registre matricule (recrutement de Marseille, 1920) comme source de la date et du lieu de décès, ce n'est donc pas une confirmation indépendante ; mais diffèrent de Mémoire des Hommes (17/01/1944, Berlin, victime de la répression allemande) : à trancher avec le dossier SHD Caen AC 21 P 426 354 et les listes de déportés/prisonniers (transcription ou notification officielle ?). Thèse de médecine non retrouvée en ligne (à chercher au catalogue SUDOC, Faculté de médecine de Marseille, vers 1927). Base nominative : aucun décès de Jean Louis Auguste Eudoxe Blanchard à Marseille entre 1904 et 1950 ; la seule Félicie Leccia indexée est une enfant née en 1905 et morte en 1907 (autre personne). Rapatriement du corps cherché dans les tables d'inhumation du cimetière Saint-Pierre de 1946 à 1953 (AM Marseille, 2052 W 109 à 124, lettre B) : aucune entrée à son nom repérée (le « Blanchard Jean » d'avril 1948, 2052 W 113, folio 147, est un homonyme de 28 ans habitant 88 rue du Commandant Rolland). Tables après 1953 et cimetières de banlieue non vérifiés.
+2 CONT - Décès : Mémoire des Hommes (Victimes de la répression allemande) donne le 17/01/1944 à Berlin pour un Jean Louis Blanchard né le 08/03/1900 à Marseille (identité concordante), SHD Caen AC 21 P 426 354 à consulter (motif d'arrestation, déportation).
+2 CONT - La fiche matricule (AD13) porte la mention « Décédé le 15 janvier 1944 en Russie » : mais diffèrent de Mémoire des Hommes (17/01/1944, Berlin, victime de la répression allemande) : à trancher avec le dossier SHD Caen AC 21 P 426 354 et les listes de déportés/prisonniers (transcription ou notification officielle ?). Pour le SHD, il y a un formulaire en ligne pour faire une demande.
+2 CONT - Mariage : Les registres de mariages de Marseille de 1928 (1 E 3447 à 3457, dont 1 E 3455 à 3457 pour le 12/12/1928) ne sont pas numérisés en ligne (vérifié en 12/2026) : demander l'acte à la mairie de Marseille ou consulter sur place aux Archives municipales.
+2 CONT - Thèse de médecine non retrouvée en ligne (à chercher au catalogue SUDOC, Faculté de médecine de Marseille, vers 1927).
+2 CONT - Base nominative : aucun décès de Jean Louis Auguste Eudoxe Blanchard à Marseille entre 1904 et 1950 ; la seule Félicie Leccia indexée est une enfant née en 1905 et morte en 1907 (autre personne).
+2 CONT - Rapatriement du corps cherché dans les tables d'inhumation du cimetière Saint-Pierre de 1946 à 1953 (AM Marseille, 2052 W 109 à 124, lettre B) : aucune entrée à son nom repérée (le « Blanchard Jean » d'avril 1948, 2052 W 113, folio 147, est un homonyme de 28 ans habitant 88 rue du Commandant Rolland). Tables après 1953 et cimetières de banlieue non vérifiés.
+2 CONT - Ont-ils pu avoir d'autres enfants après 1931 ?
 1 _OSRC Registre matricule, classe 1920, Subdivision de Marseille, n° 1798 (AD13, 1 R 1487) : état signalétique et militaire de Jean Louis Auguste Eudoxe Blanchard
 2 WWW https://www.archives13.fr/ark:/40700/vta19a84be263746897/daogrp/0/1
 1 _OSRC Recensement de 1931, Marseille, 11e canton, bureau 96, 196 rue Paradis, ménage n° 4 (AD13, 6 M 507, vue 5)
@@ -1832,7 +1879,6 @@
 0 @G_Victoire@ INDI
 1 NAME Marie Victoire Angéline /GIRARD/
 2 GIVN Marie Victoire Angéline
-2 _RUFNAME Marie
 2 SURN GIRARD
 1 SEX F
 1 BIRT
@@ -1893,9 +1939,12 @@
 2 ADDR 6 Montée de Lodi
 3 CITY Marseille
 3 CTRY France
-1 OCCU Sans profession (1887, 1888, 1890)
+1 OCCU Sans profession
 1 NOTE Épouse Amédée Marius Mathieu en 1884, entrepreneur ; veuve le jour de noel en 1889 avec ses enfants, le même jour que la mort de son père.
-2 CONT Décède le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès. En juin 1890, elle perd à une semaine d'intervalle ses deux plus jeunes filles, Eugénie et Valentine. Ses deux autres enfants, Marie et Ferdinand Mathieu, sont présents dans l'avis de décès de leur tante Elise en 1898 (pas d'autre mention d'enfant sur cet avis).
+2 CONT 
+2 CONT En juin 1890, elle perd à une semaine d'intervalle ses deux plus jeunes filles, Eugénie et Valentine. Elle décède le 17/09/1890, neuf mois après son mari, à 29 ans ; c'est son frère Victor qui déclare le décès.
+2 CONT 
+2 CONT Ses deux autres enfants, Marie et Ferdinand Mathieu, sont présents dans l'avis de décès de leur tante Elise en 1898 (pas d'autre mention d'enfant sur cet avis).
 2 CONT 
 2 CONT Dite aussi « Victorine » (table de 1884, registre matricule de son fils).
 2 CONT 
@@ -2183,6 +2232,7 @@
 1 OBJE @M_pdf_d823a1a08674a9_30@
 1 OBJE @M_pdf_d915113ea97ab8_28@
 1 OBJE @M_pdf_dfbb19a5d1c398_26@
+1 OBJE @M_scan2026_09@
 1 FAMS @F_Imb_6@
 1 FAMC @F_Darodes_5@
 0 @I_CRollet@ INDI
@@ -2276,6 +2326,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Emm_MH@
 1 FAMC @F_Jean_Janine@
 0 @I_EPrioron@ INDI
@@ -2495,6 +2546,8 @@
 1 OBJE @M_pdf_d7cf32df8a6b11_29@
 1 OBJE @M_pdf_d823a1a08674a9_30@
 1 OBJE @M_pdf_d915113ea97ab8_28@
+1 OBJE @M_scan2026_14@
+1 OBJE @M_scan2026_17@
 1 FAMS @F_Jean_Janine@
 1 FAMC @F_Imb_6@
 0 @I_Jeanne@ INDI
@@ -2555,6 +2608,9 @@
 1 OBJE @M_pdf_b0148308c0f0de_41@
 1 OBJE @M_pdf_be1978ed256085_44@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_11@
+1 OBJE @M_scan2026_12@
+1 OBJE @M_scan2026_17@
 1 FAMS @F_Jacq_Claud@
 1 FAMC @F_Imb_6@
 0 @I_JM@ INDI
@@ -2565,6 +2621,7 @@
 1 BIRT
 2 DATE 1966
 1 OBJE @M_pdf_44a573fd21e35e_56@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_JM_MA@
 1 FAMC @F_Jean_Janine@
 0 @I_JRaoux@ INDI
@@ -2666,6 +2723,7 @@
 1 OBJE @M_pdf_d7cf32df8a6b11_29@
 1 OBJE @M_pdf_d823a1a08674a9_30@
 1 OBJE @M_pdf_d915113ea97ab8_28@
+1 OBJE @M_scan2026_17@
 1 FAMS @F_Monique_Joseph@
 1 FAMC @F_Imb_6@
 0 @I_Marceau@ INDI
@@ -2747,6 +2805,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_MC_Pierre@
 1 FAMC @F_Jean_Janine@
 0 @I_MClap@ INDI
@@ -2788,6 +2847,7 @@
 1 OBJE @M_pdf_71f12051e510ca_54@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_12@
 1 FAMS @F_MF_Yuri@
 1 FAMC @F_Jacq_Claud@
 0 @I_MMPrioron@ INDI
@@ -3011,6 +3071,7 @@
 2 DATE 1962
 1 OBJE @M_pdf_44a573fd21e35e_56@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Pas_Pat@
 1 FAMC @F_Jean_Janine@
 0 @I_Pat@ INDI
@@ -3025,6 +3086,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Pat_Odile@
 1 FAMC @F_Jean_Janine@
 0 @I_Paul1@ INDI
@@ -3126,6 +3188,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_c2eadfb1f8cfbd_52@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_05@
 1 FAMS @F_Phi_Ros@
 1 FAMC @F_Jean_Janine@
 0 @I_Philomene@ INDI
@@ -3278,6 +3341,7 @@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_11@
 1 FAMS @F_Jacq_Claud@
 0 @L_Greg@ INDI
 1 NAME Grégoire /LECLERCQ/
@@ -3702,13 +3766,52 @@
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
 2 CONT Dossier d'internement à chercher (AD13 : fonds hospitaliers de l'asile Saint-Pierre ; registres des internés d'office, préfecture) pour la date d'entrée et le motif.
-2 CONT 
-2 CONT Numéro de la sépulture corrigé en « n° 40 » (auparavant lu « n° 10 ») d'après les observations du registre d'inhumation (Amédée, Victoire, Eugénie, Valentine). La visite du 09/12/2026 portait sur le n° 10 : vérifier sur place au n° 40.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 1 _OSRC Liste électorale de Marseille, 1879, n° 40658 (Mathieu Amédée Marius, peintre en bâtiment)
 2 WWW https://www.geneanet.org/registres/view/2126839/125?individu_filter=66148772
 2 OBJE @M_act_40@
 1 FAMS @F_Mathieu_1@
+0 @MT_Eugenie@ INDI
+1 NAME Eugénie Victorine /MATHIEU/
+2 GIVN Eugénie Victorine
+2 SURN MATHIEU
+1 SEX F
+1 BIRT
+2 DATE 02/03/1888
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1798, naissances 1888, registre 2, vue 181 (page de gauche, en haut), acte n° 1051 (déclaré le 05/03/1888).
+3 WWW https://archives.marseille.fr/ark:/82766/504735.3165452/daogrp/0/181
+2 OBJE @M_act_80@
+1 DEAT
+2 DATE 22/06/1890
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1881, décès 1890, registre 5, vue 188 (page de droite, milieu), acte n° 1058 (déclaré le 23/06/1890).
+3 WWW https://archives.marseille.fr/ark:/82766/504818.3165537/daogrp/0/188
+2 OBJE @M_act_81@
+1 BURI
+2 DATE 24/06/1890
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
+2 _PLC @P4@
+2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, juin 1890, vue 152 (page de droite), 24 juin, cercueil n° 5654.
+3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/152
+2 NOTE Même emplacement que son père ; sa sœur Valentine puis sa mère les y rejoignent la même année.
+2 OBJE @M_act_82@
+1 RESI
+2 DATE 1888
+2 PLAC Marseille
+2 ADDR 6 Montée de Lodi
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1890
+2 PLAC Marseille
+2 ADDR 40 Rue de la Madeleine
+3 CITY Marseille
+3 CTRY France
+1 NOTE Quatrième enfant d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 02/03/1888 à Marseille.
+2 CONT Morte à 2 ans, chez sa mère, six mois après son père. C'est son oncle Victor Girard qui déclare le décès. Sa sœur Valentine meurt une semaine plus tard.
+1 FAMC @F_Mathieu_1@
 0 @MT_Ferdinand@ INDI
 1 NAME Ferdinand Antoine /MATHIEU/
 2 GIVN Ferdinand Antoine
@@ -3815,10 +3918,8 @@
 1 BIRT
 2 DATE 10/10/1889
 2 PLAC Marseille
-2 ADDR 51 Rue Saint-Suffren
 2 SOUR AM Marseille, 1 E 1835, naissances 1889, registre 7, vue 147 (page de gauche), acte n° 853 (déclaré le 12/10/1889).
 3 WWW https://archives.marseille.fr/ark:/82766/504772.3165490/daogrp/0/147
-2 NOTE Née à 6 h du soir. Mentions marginales : mariage avec Ferdinand Antoine Mathieu à Marseille le 27/03/1913 ; décès à Digne-les-Bains le 13/03/1983.
 2 OBJE @M_act_72@
 1 DEAT
 2 DATE 13/03/1983
@@ -3846,12 +3947,23 @@
 2 ADDR École primaire de filles
 3 CITY La Goulette
 3 CTRY Tunisie
-1 OCCU Institutrice (1913, 1914, 1915, 1918)
-1 NOTE Née à Marseille le 10/10/1889, 51 rue Saint-Suffren, fille de Théophile Louis Chareyre, employé (32 ans), et de Rose Olympe Olive Besson, modiste (29 ans). Institutrice, domiciliée 53 rue Reynard avec ses parents ; épouse Ferdinand Antoine Mathieu à Marseille le 27/03/1913 (acte n° 164, sans contrat de mariage). Elle poursuit sa carrière d'institutrice en Tunisie : titulaire du brevet supérieur et du certificat d'aptitude pédagogique, ancienne élève-maîtresse d'école normale, elle est nommée au 01/01/1914 à l'école primaire supérieure de filles de Sfax. Elle est promue à la 4e classe au 01/01/1915 (« Mme Mathieu née Chareyre »), elle quitte son poste de Sfax pour La Goulette, nomination publiée fin 1918. De 1919 à 1929, le couple réside en Tunisie, à La Goulette, à l'école primaire de filles (fiche matricule de son mari, AD13, 1 R 1247, n° 1367). Morte à Digne-les-Bains le 13/03/1983, à 93 ans.
+1 OCCU Institutrice
+1 NOTE Née à Marseille en 1889, fille de Théophile Louis Chareyre, employé (32 ans), et de Rose Olympe Olive Besson, modiste (29 ans).
+2 CONT Institutrice ; épouse Ferdinand Antoine Mathieu à Marseille en 1913 (sans contrat de mariage).
+2 CONT Elle poursuit sa carrière d'institutrice en Tunisie : titulaire du brevet supérieur et du certificat d'aptitude pédagogique, ancienne élève-maîtresse d'école normale, elle est nommée au 01/01/1914 à l'école primaire supérieure de filles de Sfax. Elle est promue à la 4e classe au 01/01/1915.
+2 CONT Elle quitte ensuite son poste de Sfax pour La Goulette, nomination publiée fin 1918.
+2 CONT De 1919 à 1929, le couple réside en Tunisie, à La Goulette, à l'école primaire de filles.
+2 CONT Morte à Digne-les-Bains le 13/03/1983, à 93 ans.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?). La date du « 10 décembre » lue dans l'acte de mariage est écartée au profit de l'acte de naissance (10 octobre). Numéro de la rue Saint-Suffren (51) à confirmer. Témoin à la naissance : Joseph Olive Besson, 31 ans, commis (parent de la mère ? lien à confirmer). Témoin au mariage : Louis Chareyre, comptable, 53 rue Reynard (frère ? lien à confirmer). Carrière en Tunisie : le Bulletin officiel de l'enseignement public (volume 1916-1920 sur Gallica) cite « Mathieu J. à Sfax » (p. 55) et « Mme Mathieu à Sfax » (p. 199), non datés ici, et encore p. 647 et 672 (à lire). La nomination de la p. 393 ne donne pas le nom de naissance (une « Mathieu née Ravon » enseigne aussi en Tunisie), mais elle concorde avec la fiche matricule de Ferdinand. Sur Gallica, ce bulletin s'arrête en 1920 ; la suite (autres nominations, congés de maternité éventuels) est à chercher ailleurs. Presse (Gallica, 12/2026) : La Dépêche tunisienne n'y est numérisée que pour 1896-1900 et à partir de 1949 ; quelques recherches par nom n'ont rien donné sur un enfant du couple (le résultat « Rose Mathieu » + « La Goulette » du 09/01/1952, p. 3, vérifié, est un faux positif : deux entrées voisines d'une liste de naissances). Aucun enfant identifié : l'arbre Geneanet d'Alain Liautaud (https://gw.geneanet.org/aliautaud?lang=fr&n=chareyre&p=jeanne+albertine), consulté en 12/2026, n'en indique pas pour le couple. Piste faible, non vérifiée : Rose Marcelle Mathieu, née à Tunis le 09/11/1919, morte à Quetigny le 14/02/1998 (fichier des décès INSEE) ; seuls le nom, le lieu, la date et les prénoms (Rose comme la mère de Jeanne, Marcelle comme sa sœur) la rapprochent du couple. Son acte de naissance (Tunis, 1919) donnerait ses parents : registre des naissances de la municipalité de Tunis, 13/09-31/12/1919, Archives diplomatiques, 447QO/56 (https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/xc5bkwq64mhz), non vu en ligne. À noter : Ferdinand n'est démobilisé du front marocain que le 17/03/1919, huit mois avant cette naissance, ce qui affaiblit la piste sans l'exclure (permission possible). Inhumation à rechercher (Digne ?) : elle ne semble pas figurer dans la table des inhumations de mars 1983 du cimetière Saint-Pierre à Marseille (AM Marseille, 2052 W 180, vues 52-53, lettre M) ; autres cimetières non consultés. Son mari repose dans le tombeau Girard (Midi carré 11).
+2 CONT - Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?).
+2 CONT - Carrière en Tunisie obtenue grâce au Bulletin officiel de l'enseignement public (volume 1916-1920 sur Gallica). La nomination de la p. 393 ne donne pas le nom de naissance (une « Mathieu née Ravon » enseigne aussi en Tunisie), mais elle concorde avec la fiche matricule de Ferdinand. Sur Gallica, ce bulletin s'arrête en 1920 ; la suite (autres nominations, congés de maternité éventuels) est à chercher ailleurs.
+2 CONT - Presse (Gallica, 12/2026) : La Dépêche tunisienne n'y est numérisée que pour 1896-1900 et à partir de 1949 ;
+2 CONT - Aucun enfant identifié pour l'instant. L'arbre Geneanet d'Alain Liautaud  n'en indique pas pour le couple.
+2 CONT - Piste faible, non vérifiée : Rose Marcelle Mathieu, née à Tunis le 09/11/1919, morte à Quetigny le 14/02/1998 (fichier des décès INSEE) ; seuls le nom, le lieu, la date et les prénoms (Rose comme la mère de Jeanne, Marcelle comme sa sœur) la rapprochent du couple. Son acte de naissance (Tunis, 1919) donnerait ses parents : registre des naissances de la municipalité de Tunis, 13/09-31/12/1919, Archives diplomatiques, 447QO/56 (https://archivesdiplomatiques.diplomatie.gouv.fr/ark:/14366/xc5bkwq64mhz), non vu en ligne. On peut aussi demander son acte de décès à la mairie de Quetigny.
+2 CONT - À noter : Ferdinand n'est démobilisé du front marocain que le 17/03/1919, huit mois avant cette naissance, ce qui affaiblit la piste sans l'exclure (permission possible).
+2 CONT - Inhumation à rechercher (Digne ?) : elle ne semble pas figurer dans la table des inhumations de mars 1983 du cimetière Saint-Pierre à Marseille (AM Marseille, 2052 W 180, vues 52-53, lettre M) ; autres cimetières non consultés. Son mari repose dans le tombeau Girard.
 1 _OSRC Bulletin officiel de l'enseignement public (Tunisie), n° 13, novembre-décembre 1918, p. 393 : « La Goulette, Mme Mathieu, institutrice à Sfax » (nomination).
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k5405999r/f405.item
 1 _OSRC Bulletin officiel de l'enseignement public (Tunisie), volume 1913-1915, p. 270, nominations du 01/01/1914 : « Mme Mathieu, née Chareyre » nommée à l'école primaire supérieure de filles de Sfax.
@@ -3859,92 +3971,6 @@
 1 _OSRC Bulletin officiel de l'enseignement public (Tunisie), p. 322-323, avancements au 01/01/1915 : « Mme Mathieu née Chareyre », 4e classe.
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k5405999r/f333.item
 1 FAMS @F_Mathieu_Chareyre@
-0 @MT_Valentine@ INDI
-1 NAME Valentine Henriette Élise /MATHIEU/
-2 GIVN Valentine Henriette Élise
-2 SURN MATHIEU
-1 SEX F
-1 BIRT
-2 DATE 14/02/1887
-2 PLAC Marseille
-2 SOUR AM Marseille, 1 E 1765, naissances 1887, registre 1, vue 142 (page de gauche, en haut), acte n° 796 (déclaré le 16/02/1887).
-3 WWW https://archives.marseille.fr/ark:/82766/504702.3165418/daogrp/0/142
-2 OBJE @M_act_77@
-1 DEAT
-2 DATE 29/06/1890
-2 PLAC Marseille
-2 SOUR AM Marseille, 1 E 1881, décès 1890, registre 5, vue 197 (page de gauche, en bas), acte n° 1110 (déclaré le 30/06/1890).
-3 WWW https://archives.marseille.fr/ark:/82766/504818.3165537/daogrp/0/197
-2 OBJE @M_act_78@
-1 BURI
-2 DATE 01/07/1890
-2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
-2 _PLC @P4@
-2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, juillet 1890, vue 158 (page de droite), 1er juillet, cercueil n° 5894.
-3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/158
-2 NOTE Cercueil d'un mètre. Même emplacement que son père et sa sœur Eugénie ; sa mère les y rejoint en septembre.
-2 OBJE @M_act_79@
-1 RESI
-2 DATE 1887
-2 PLAC Marseille
-2 ADDR 3 Rue Dragon
-3 CITY Marseille
-3 CTRY France
-1 RESI
-2 DATE 1890
-2 PLAC Marseille
-2 ADDR 40 Rue de la Madeleine
-3 CITY Marseille
-3 CTRY France
-1 NOTE Troisième enfant d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 14/02/1887 au 3 rue Dragon à Marseille.
-2 CONT Morte à 3 ans, le 29/06/1890, au 40 rue de la Madeleine, une semaine après sa petite sœur Eugénie, six mois après son père et moins de trois mois avant sa mère.
-2 CONT 
-2 CONT -- NOTES DE RECHERCHE --
-2 CONT 
-2 CONT La table des naissances (3 E 93, image 118) abrège ses prénoms en « Valentine H(enrie)tte Élisa » ; l'acte de naissance porte « Élise ».
-1 FAMC @F_Mathieu_1@
-0 @MT_Eugenie@ INDI
-1 NAME Eugénie Victorine /MATHIEU/
-2 GIVN Eugénie Victorine
-2 SURN MATHIEU
-1 SEX F
-1 BIRT
-2 DATE 02/03/1888
-2 PLAC Marseille
-2 SOUR AM Marseille, 1 E 1798, naissances 1888, registre 2, vue 181 (page de gauche, en haut), acte n° 1051 (déclaré le 05/03/1888).
-3 WWW https://archives.marseille.fr/ark:/82766/504735.3165452/daogrp/0/181
-2 OBJE @M_act_80@
-1 DEAT
-2 DATE 22/06/1890
-2 PLAC Marseille
-2 SOUR AM Marseille, 1 E 1881, décès 1890, registre 5, vue 188 (page de droite, milieu), acte n° 1058 (déclaré le 23/06/1890).
-3 WWW https://archives.marseille.fr/ark:/82766/504818.3165537/daogrp/0/188
-2 OBJE @M_act_81@
-1 BURI
-2 DATE 24/06/1890
-2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
-2 _PLC @P4@
-2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, juin 1890, vue 152 (page de droite), 24 juin, cercueil n° 5654.
-3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/152
-2 NOTE Cercueil d'un mètre. Même emplacement que son père ; sa sœur Valentine puis sa mère les y rejoignent la même année.
-2 OBJE @M_act_82@
-1 RESI
-2 DATE 1888
-2 PLAC Marseille
-2 ADDR 6 Montée de Lodi
-3 CITY Marseille
-3 CTRY France
-1 RESI
-2 DATE 1890
-2 PLAC Marseille
-2 ADDR 40 Rue de la Madeleine
-3 CITY Marseille
-3 CTRY France
-1 NOTE Quatrième enfant d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 02/03/1888 au 6 montée de Lodi à Marseille.
-2 CONT Morte à 2 ans, le 22/06/1890, chez sa mère au 40 rue de la Madeleine, six mois après son père. C'est son oncle Victor Girard qui déclare le décès. Sa sœur Valentine meurt une semaine plus tard.
-1 FAMC @F_Mathieu_1@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
 2 GIVN Marie Thérèse Gabrielle Charlotte
@@ -4005,6 +4031,47 @@
 1 _OSRC Avis de décès et de messe de Marie-Thérèse Anaïs Elisabeth Imberton née Girard, Le Petit Marseillais, 10/03/1898, p. 3
 2 WWW https://gallica.bnf.fr/ark:/12148/bpt6k49056529/f3.item
 1 OBJE @M_pdf_006aa657990734_40@
+1 FAMC @F_Mathieu_1@
+0 @MT_Valentine@ INDI
+1 NAME Valentine Henriette Élise /MATHIEU/
+2 GIVN Valentine Henriette Élise
+2 SURN MATHIEU
+1 SEX F
+1 BIRT
+2 DATE 14/02/1887
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1765, naissances 1887, registre 1, vue 142 (page de gauche, en haut), acte n° 796 (déclaré le 16/02/1887).
+3 WWW https://archives.marseille.fr/ark:/82766/504702.3165418/daogrp/0/142
+2 OBJE @M_act_77@
+1 DEAT
+2 DATE 29/06/1890
+2 PLAC Marseille
+2 SOUR AM Marseille, 1 E 1881, décès 1890, registre 5, vue 197 (page de gauche, en bas), acte n° 1110 (déclaré le 30/06/1890).
+3 WWW https://archives.marseille.fr/ark:/82766/504818.3165537/daogrp/0/197
+2 OBJE @M_act_78@
+1 BURI
+2 DATE 01/07/1890
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
+2 _PLC @P4@
+2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, juillet 1890, vue 158 (page de droite), 1er juillet, cercueil n° 5894.
+3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/158
+2 NOTE Même emplacement que son père et sa sœur Eugénie ; sa mère les y rejoint en septembre.
+2 OBJE @M_act_79@
+1 RESI
+2 DATE 1887
+2 PLAC Marseille
+2 ADDR 3 Rue Dragon
+3 CITY Marseille
+3 CTRY France
+1 RESI
+2 DATE 1890
+2 PLAC Marseille
+2 ADDR 40 Rue de la Madeleine
+3 CITY Marseille
+3 CTRY France
+1 NOTE Troisième enfant d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 14/02/1887 au 3 rue Dragon à Marseille.
+2 CONT Morte à 3 ans, une semaine après sa petite sœur Eugénie, six mois après son père et moins de trois mois avant sa mère.
 1 FAMC @F_Mathieu_1@
 0 @O_Armelle@ INDI
 1 NAME Armelle /ORY-LAVOLLÉE/
@@ -4160,6 +4227,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_cd21f643c5123b_48@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_14@
 1 FAMS @F_Jean_Janine@
 1 FAMC @F_Poir_Base@
 0 @P_Jeanne_MERCIER@ INDI
@@ -5349,10 +5417,50 @@
 2 FORM jpeg
 1 NOTE Acte de naissance
 1 _MEDIA_KIND ACTE
+0 @M_act_77@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_77/9c6c21af-2b10-4212-82ce-0a9d1b113283.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_78@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_78/3d94e2d6-a7ed-4ab7-9607-3187a9f4b27e.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_79@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_79/104ab724-d667-429e-865e-03cd71f16492.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
 0 @M_act_8@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_8/bff49aa2-6b58-40df-ae45-a5b3a00a7189.jpg
 2 FORM jpeg
 1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_80@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_80/808e200a-c242-4cb7-9607-b92a904c81a0.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_81@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_81/4f1e46db-4957-412d-b841-9b229610acad.jpg
+2 FORM jpeg
+1 NOTE Acte de décès
+1 _MEDIA_KIND ACTE
+0 @M_act_82@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_82/ca78b85c-9999-49b1-bd3a-39f15c3a395c.jpg
+2 FORM jpeg
+1 NOTE Registre d'inhumation
+1 _MEDIA_KIND ACTE
+0 @M_act_83@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_83/1839767e-3997-4344-85e1-17a3d9236578.png
+2 FORM png
+1 NOTE Acte de naissance
+1 _MEDIA_KIND ACTE
+0 @M_act_84@ OBJE
+1 FILE /api/media/serve/media/acts/M_act_84/c681cd40-5428-4321-b662-fbce2ec8b156.jpg
+2 FORM jpeg
+1 NOTE Acte de naissance
 1 _MEDIA_KIND ACTE
 0 @M_act_9@ OBJE
 1 FILE /api/media/serve/media/acts/M_act_9/f595586a-b565-44a9-896b-7e7d83c09994.jpg
@@ -5845,34 +5953,75 @@
 1 FILE /api/media/serve/media/gallery/M_photo_1/9fe4e501-5bdd-453c-a46c-11ab71893a9e.jpg
 2 FORM jpeg
 1 _TAG @I_PaulB@
-0 @M_act_77@ OBJE
-1 FILE /api/media/serve/media/acts/M_act_76/a882e2ea-366b-48f8-99b0-17e2474257df.jpg
+0 @M_scan2026_01@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_01/b37d77c7-0acf-4718-9164-f4d743b628bb.jpg
 2 FORM jpeg
-1 NOTE Acte de naissance
-1 _MEDIA_KIND ACTE
-0 @M_act_78@ OBJE
-1 FILE /api/media/serve/media/acts/M_act_77/e5af398b-2422-453c-b89c-aa059609f76f.jpg
+1 NOTE La Tour, 1938.
+1 DATE 1938
+1 _TAG @D_A2@
+0 @M_scan2026_02@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_02/ff8b5fcd-f6b1-4061-afe1-19f45a5535bb.jpg
 2 FORM jpeg
-1 NOTE Acte de décès
-1 _MEDIA_KIND ACTE
-0 @M_act_79@ OBJE
-1 FILE /api/media/serve/media/acts/M_act_78/69bf2455-0efc-4f14-9788-f8cae99af794.jpg
+1 NOTE Pierre, Henri et André DARODES, le 19 août 1917.
+1 DATE 19/08/1917
+1 _TAG @D_P1@
+1 _TAG @D_H1@
+1 _TAG @D_A1@
+0 @M_scan2026_03@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_03/71fa5f89-8c9e-427a-80b9-8e890845897a.jpg
 2 FORM jpeg
-1 NOTE Registre d'inhumation
-1 _MEDIA_KIND ACTE
-0 @M_act_80@ OBJE
-1 FILE /api/media/serve/media/acts/M_act_79/66bacaa3-a83e-4d74-a85f-89675e94e7f0.jpg
+1 NOTE Henri, Jacques et André DARODES revenant de la chasse.
+1 _TAG @D_H1@
+1 _TAG @D_J2@
+1 _TAG @D_A1@
+0 @M_scan2026_05@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_05/b97e4be9-7c09-4f1d-aa9a-ab741b7bccb1.jpg
 2 FORM jpeg
-1 NOTE Acte de naissance
-1 _MEDIA_KIND ACTE
-0 @M_act_81@ OBJE
-1 FILE /api/media/serve/media/acts/M_act_80/5f9c7ace-b5d8-48fb-9447-bb320e06b78d.jpg
+1 NOTE Les cousins IMBERTON et GAYDON.
+1 _TAG @I_MC@
+1 _TAG @I_Pat@
+1 _TAG @I_Phi@
+1 _TAG @I_Emm@
+1 _TAG @I_Pas@
+1 _TAG @I_JM@
+0 @M_scan2026_06@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_06/68c14d9a-132e-4f69-9c86-4a70048324b6.jpg
 2 FORM jpeg
-1 NOTE Acte de décès
-1 _MEDIA_KIND ACTE
-0 @M_act_82@ OBJE
-1 FILE /api/media/serve/media/acts/M_act_81/7a79f3ff-8b20-4989-a5b3-c74de2482f79.jpg
+1 NOTE Georges DARODES en 1889, âgé de 42 ans.
+1 DATE 1889
+1 _TAG @D_G1@
+0 @M_scan2026_09@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_09/0e6ec3b3-6a97-4ae3-be55-dd7254b1f2bd.jpg
 2 FORM jpeg
-1 NOTE Registre d'inhumation
-1 _MEDIA_KIND ACTE
+1 NOTE Guiguite et Alice, les tantes, avec Berthe.
+1 _TAG @D_M1@
+1 _TAG @D_A2@
+1 _TAG @I_BGEDarodes@
+0 @M_scan2026_11@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_11/f4d39034-a146-415f-b043-724ea8b367c6.jpg
+2 FORM jpeg
+1 NOTE Jacques et Claudette le jour de leur mariage.
+1 DATE 30/11/1957
+1 _TAG @I_JGA@
+1 _TAG @L_Claudette@
+0 @M_scan2026_12@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_12/b8ef0775-12da-4782-8bd2-f01c4b94919e.jpg
+2 FORM jpeg
+1 NOTE Jacques et Marie-France.
+1 _TAG @I_JGA@
+1 _TAG @I_MFrance@
+0 @M_scan2026_14@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_14/d2f7cf69-34b3-4d66-9d68-324d663527e5.jpg
+2 FORM jpeg
+1 NOTE Jean et Jeannine le jour de leur mariage.
+1 DATE 01/12/1949
+1 _TAG @I_Jean@
+1 _TAG @P_Janine@
+0 @M_scan2026_17@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_17/4929da3d-f093-4016-b23e-9376d3247a0f.jpg
+2 FORM jpeg
+1 NOTE Jean, Monique et Jacques.
+1 _TAG @I_Jean@
+1 _TAG @I_MAPierrette@
+1 _TAG @I_JGA@
 0 TRLR
