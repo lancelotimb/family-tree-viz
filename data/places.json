@@ -17,7 +17,8 @@
         "G_Charles",
         "G_MABeatrix",
         "G_Victor",
-        "G_EOddo"
+        "G_EOddo",
+        "MT_Ferdinand"
       ]
     },
     "P2": {
@@ -39,11 +40,12 @@
       "name": "Tombeau Blanchard",
       "cemetery": "Cimetière Saint-Pierre, Marseille",
       "address": "Midi Carré 4, Numéro 36",
-      "notes": "Sépulture Blanchard / Girard (Midi, carré 4, n° 36), distincte du tombeau familial Girard (n° 11).",
+      "notes": "Sépulture de la famille Blanchard.",
       "buriedPersonIds": [
         "G_GBlanchard",
         "G_Victorine2",
-        "G_CharlotteBlanchard"
+        "G_CharlotteBlanchard",
+        "MT_Marie"
       ]
     },
     "P4": {
@@ -51,13 +53,13 @@
       "kind": "tombeau",
       "name": "Tombeau Mathieu",
       "cemetery": "Cimetière Saint-Pierre, Marseille",
-      "address": "Carré 14 (Partie Sud), Côté Ouest, 3e rangée, n° 40",
-      "notes": "Sépulture d'Amédée Mathieu et de son épouse Marie Victoire Angéline Girard, distincte du tombeau Girard.\n\nLancelot - 10/12/2026\nLa tombe semble ne plus exister à cet emplacement, après une visite le 09/12/2026. Leurs enfants étants inhumés dans le tombeau Girard et le tombeau Blanchard, la tombe a peut-être été détruite il y a longtemps ? Et pourquoi n'ont-ils pas été inhumés dans le tombeau Girard (le couple ODDO/GIRARD y a eu droit des années plus tard).\n\nNuméro corrigé : le registre d'inhumation porte « n° 40 » et non « n° 10 », où la visite du 09/12/2026 a eu lieu. À vérifier sur place au n° 40.",
+      "address": "Int. carré 14, ouest, 3e rangée, n° 40",
+      "notes": "Sépulture d'Amédée Mathieu et de son épouse Marie Victoire Angéline Girard, et de leurs deux plus jeunes enfants. \nDistincte du tombeau Girard.",
       "buriedPersonIds": [
         "MT_Amedee",
         "G_Victoire",
-        "MT_Eugenie",
-        "MT_Valentine"
+        "MT_Valentine",
+        "MT_Eugenie"
       ]
     }
   }

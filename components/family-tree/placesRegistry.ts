@@ -128,6 +128,14 @@ export function removePlaceFromRegistry(placeId: string): boolean {
 }
 
 export function placeToFormData(place: Place): PlaceFormData {
+  // Prefer people linked via GEDCOM `BURI._PLC`, then merge place-side ids so
+  // the editor matches the tomb panel (which resolves occupants the same way).
+  const buriedPersonIds = [
+    ...new Set([
+      ...getPeopleBuriedAtPlace(place.id).map((person) => person.id),
+      ...place.buriedPersonIds,
+    ]),
+  ];
   return {
     kind: place.kind,
     name: place.name,
@@ -135,6 +143,6 @@ export function placeToFormData(place: Place): PlaceFormData {
     address: place.address ?? "",
     notes: place.notes ?? "",
     photoUrls: [...(place.photoUrls ?? [])],
-    buriedPersonIds: [...place.buriedPersonIds],
+    buriedPersonIds,
   };
 }

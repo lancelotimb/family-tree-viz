@@ -259,7 +259,7 @@ export function PersonSearchInput({
                 width: menuPosition.width,
                 maxHeight: menuPosition.maxHeight,
               }}
-              className="fixed z-[80] overflow-y-auto rounded-xl border border-[#e8dfd0] bg-white/95 py-1 shadow-xl backdrop-blur-md"
+              className="fixed z-[100] overflow-y-auto rounded-xl border border-[#e8dfd0] bg-white/95 py-1 shadow-xl backdrop-blur-md"
             >
               {results.map((person, index) => (
                 <li key={person.id} role="option" aria-selected={index === activeIndex}>
