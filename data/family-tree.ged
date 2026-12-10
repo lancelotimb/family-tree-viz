@@ -3604,6 +3604,14 @@
 2 PLAC Marseille
 2 SOUR Mention marginale de l'acte de naissance (AM Marseille, 1 E 1731, vue 72, acte n° 398), inscrite le 21/11/1958.
 3 WWW https://archives.marseille.fr/ark:/82766/504668.3165383/daogrp/0/72
+1 BURI
+2 DATE 18/11/1958
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Midi Carré 11, 2e Rangée, Numéro 11 (tombeau)
+2 _PLC @P1@
+2 SOUR AM Marseille, 2049 W 162, Saint-Pierre, registre des inhumations 07/1958-12/1958, folio 152, vue 82 (page de gauche), cercueil n° 5846.
+3 WWW https://archives.marseille.fr/ark:/82766/3620421.3626849/daogrp/0/82
+2 NOTE « Mathieu Ferdinand », 163 rue Breteuil ; 72 ans ; cercueil en chêne ; observation « Midi du C 11, 2 Rg. n° 11 » : tombeau familial Girard (famille de sa mère). Table : 2052 W 134, vue 48 (tombeaux, folio 152).
 1 RESI
 2 DATE 1886
 2 PLAC Marseille
@@ -3621,8 +3629,14 @@
 2 PLAC Marseille
 2 ADDR 44 Rue Reynard
 3 CITY Marseille
+1 RESI
+2 DATE 1958
+2 PLAC Marseille
+2 ADDR 163 Rue Breteuil
+3 CITY Marseille
+3 CTRY France
 1 OCCU Chef d'orchestre, Employé (1913)
-1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte n° 164 du 27/03/1913). Employé et domicilié 44 rue Reynard à Marseille lors de son mariage ; ses deux parents étaient déjà décédés. Mort à Marseille le 16/11/1958, à 72 ans, la même année que sa sœur Marie.
+1 NOTE Né à Marseille le 18/01/1886, orphelin de père en 1889 puis de mère en 1890 (acte de naissance n° 398). Mention marginale de son acte de naissance : marié à Marseille avec Jeanne Albertine Chareyre (acte n° 164 du 27/03/1913). Employé et domicilié 44 rue Reynard à Marseille lors de son mariage ; ses deux parents étaient déjà décédés. Mort à Marseille le 16/11/1958, à 72 ans, la même année que sa sœur Marie. Domicilié 163 rue Breteuil, il est inhumé le 18/11/1958 au cimetière Saint-Pierre, dans le tombeau de la famille Girard.
 2 CONT 
 2 CONT Registre matricule (classe 1906, n° 1367) : étudiant en lettres, puis chef d'orchestre. Incorporé le 07/10/1907, soldat de 2e classe, brevet spécial d'aptitude militaire (27/11/1907) ; en disponibilité le 25/09/1909. Rappelé à la mobilisation générale du 01/08/1914, arrivé au corps le 04/08/1914 ; démobilisé le 17/03/1919 par le 4e régiment de zouaves, se retire à La Goulette (Tunisie).
 2 CONT En 1898, « M. Ferdinand Mathieu » figure dans l'avis de décès de sa tante Elise Imberton née Girard.
@@ -3670,7 +3684,7 @@
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?). La date du « 10 décembre » lue dans l'acte de mariage est écartée au profit de l'acte de naissance (10 octobre). Numéro de la rue Saint-Suffren (51) à confirmer. Témoin à la naissance : Joseph Olive Besson, 31 ans, commis (parent de la mère ? lien à confirmer). Témoin au mariage : Louis Chareyre, comptable, 53 rue Reynard (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Aucun enfant identifié : l'arbre Geneanet d'Alain Liautaud (https://gw.geneanet.org/aliautaud?lang=fr&n=chareyre&p=jeanne+albertine), consulté en 12/2026, n'en indique pas pour le couple. Piste faible, non vérifiée : Rose Marcelle Mathieu, née à Tunis le 09/11/1919, morte à Quetigny le 14/02/1998 (fichier des décès INSEE) ; seuls le nom, le lieu, la date et les prénoms (Rose comme la mère de Jeanne, Marcelle comme sa sœur) la rapprochent du couple. Son acte de naissance (Tunis, 1919) donnerait ses parents.
+2 CONT Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?). La date du « 10 décembre » lue dans l'acte de mariage est écartée au profit de l'acte de naissance (10 octobre). Numéro de la rue Saint-Suffren (51) à confirmer. Témoin à la naissance : Joseph Olive Besson, 31 ans, commis (parent de la mère ? lien à confirmer). Témoin au mariage : Louis Chareyre, comptable, 53 rue Reynard (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Aucun enfant identifié : l'arbre Geneanet d'Alain Liautaud (https://gw.geneanet.org/aliautaud?lang=fr&n=chareyre&p=jeanne+albertine), consulté en 12/2026, n'en indique pas pour le couple. Piste faible, non vérifiée : Rose Marcelle Mathieu, née à Tunis le 09/11/1919, morte à Quetigny le 14/02/1998 (fichier des décès INSEE) ; seuls le nom, le lieu, la date et les prénoms (Rose comme la mère de Jeanne, Marcelle comme sa sœur) la rapprochent du couple. Son acte de naissance (Tunis, 1919) donnerait ses parents. Inhumation à rechercher (Digne ?) : elle ne semble pas figurer dans la table des inhumations de mars 1983 du cimetière Saint-Pierre à Marseille (AM Marseille, 2052 W 180, vues 52-53, lettre M) ; autres cimetières non consultés. Son mari repose dans le tombeau Girard (Midi carré 11).
 1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
@@ -3690,6 +3704,14 @@
 2 PLAC Marseille
 2 SOUR Mention marginale de l'acte de naissance (AM Marseille, 1 E 1698, vue 36, acte n° 197), inscrite le 06/06/1958.
 3 WWW https://archives.marseille.fr/ark:/82766/504635.3165349/daogrp/0/36
+1 BURI
+2 DATE 02/06/1958
+2 PLAC Cimetière Saint-Pierre, Marseille
+2 ADDR Midi Carré 4, Numéro 36
+2 _PLC @P3@
+2 SOUR AM Marseille, 2049 W 161, Saint-Pierre, registre des inhumations 01/1958-06/1958, folio 209, vue 109 (page de droite), cercueil n° 3196.
+3 WWW https://archives.marseille.fr/ark:/82766/3620420.3626848/daogrp/0/109
+2 NOTE « Mathieu Marie », 112 boulevard Edmond Rostand ; 73 ans ; cercueil en chêne ; observation « C 4 Midi n° 36 » : sépulture Blanchard, où reposent sa tante Marguerite Girard (1926) et Georges Blanchard (1927). Table : 2052 W 133, vue 48 (tombeaux, folio 209).
 1 RESI
 2 DATE 1885
 2 PLAC Marseille
@@ -3702,7 +3724,13 @@
 2 ADDR 40 Rue de la Madeleine
 3 CITY Marseille
 3 CTRY France
-1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 25/03/1885 à Marseille, premier enfant connu du couple (acte de naissance n° 197). Morte à Marseille le 31/05/1958, à 73 ans. « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme.
+1 RESI
+2 DATE 1958
+2 PLAC Marseille
+2 ADDR 112 Boulevard Edmond Rostand
+3 CITY Marseille
+3 CTRY France
+1 NOTE Fille d'Amédée Marius Mathieu et de Marie Victoire Angéline Girard, née le 25/03/1885 à Marseille, premier enfant connu du couple (acte de naissance n° 197). Morte à Marseille le 31/05/1958, à 73 ans. Domiciliée 112 boulevard Edmond Rostand, elle est inhumée le 02/06/1958 au cimetière Saint-Pierre, dans la sépulture Blanchard. « Mlle Marie Mathieu » figure en 1898 dans l'avis de décès de sa tante Elise Imberton née Girard. Photographiée à La Tour en 1934-1935 avec Hippolyte Imberton, dont elle est la nièce par sa première femme.
 2 CONT Encore « Mlle Marie Mathieu » en février 1926, aux côtés de Mme veuve Victor Girard, dans les remerciements après le décès de sa tante Marguerite Blanchard (Le Petit Marseillais, 18/02/1926, p. 4).
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
