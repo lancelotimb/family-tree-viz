@@ -34,11 +34,12 @@
       "kind": "tombeau",
       "name": "Tombeau Blanchard",
       "cemetery": "Cimetière Saint-Pierre, Marseille",
-      "address": "Midi Carré 11, Numéro 36",
-      "notes": "Sépulture Blanchard / Girard (Midi, carré 11, n° 36), distincte du tombeau familial Girard (n° 11).",
+      "address": "Midi Carré 4, Numéro 36",
+      "notes": "Sépulture Blanchard / Girard (Midi, carré 4, n° 36), distincte du tombeau familial Girard (n° 11).",
       "buriedPersonIds": [
         "G_GBlanchard",
-        "G_Victorine2"
+        "G_Victorine2",
+        "G_CharlotteBlanchard"
       ]
     },
     "P4": {
