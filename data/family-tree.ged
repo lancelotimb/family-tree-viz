@@ -3625,10 +3625,23 @@
 2 SURN CHAREYRE
 1 SEX F
 1 BIRT
-2 DATE 10/12/1889
+2 DATE 10/10/1889
 2 PLAC Marseille
-2 SOUR AM Marseille, mariages 1913, acte n° 164 (date et lieu de naissance indiqués dans l'acte de mariage).
-3 WWW https://archives.marseille.fr/ark:/82766/2892910
+2 ADDR 51 Rue Saint-Suffren
+2 SOUR AM Marseille, 1 E 1835, naissances 1889, registre 7, vue 147 (page de gauche), acte n° 853 (déclaré le 12/10/1889).
+3 WWW https://archives.marseille.fr/ark:/82766/504772.3165490/daogrp/0/147
+2 NOTE Née à 6 h du soir. Mentions marginales : mariage avec Ferdinand Antoine Mathieu à Marseille le 27/03/1913 ; décès à Digne-les-Bains le 13/03/1983.
+1 DEAT
+2 DATE 13/03/1983
+2 PLAC Digne-les-Bains
+2 SOUR Mention marginale de l'acte de naissance (AM Marseille, 1 E 1835, vue 147, acte n° 853), inscrite le 23/03/1983.
+3 WWW https://archives.marseille.fr/ark:/82766/504772.3165490/daogrp/0/147
+1 RESI
+2 DATE 1889
+2 PLAC Marseille
+2 ADDR 51 Rue Saint-Suffren
+3 CITY Marseille
+3 CTRY France
 1 RESI
 2 DATE 1913
 2 PLAC Marseille
@@ -3636,11 +3649,11 @@
 3 CITY Marseille
 3 CTRY France
 1 OCCU Institutrice (1913)
-1 NOTE Née à Marseille le 10/12/1889, fille de Théophile Louis Chareyre, employé, et de Rose Olympe Olive Bessoy, sans profession. Institutrice, domiciliée 53 rue Reynard avec ses parents ; épouse Ferdinand Antoine Mathieu à Marseille le 27/03/1913 (acte n° 164, sans contrat de mariage).
+1 NOTE Née à Marseille le 10/10/1889, 51 rue Saint-Suffren, fille de Théophile Louis Chareyre, employé (32 ans), et de Rose Olympe Olive Besson, modiste (29 ans). Institutrice, domiciliée 53 rue Reynard avec ses parents ; épouse Ferdinand Antoine Mathieu à Marseille le 27/03/1913 (acte n° 164, sans contrat de mariage). Morte à Digne-les-Bains le 13/03/1983, à 93 ans.
 2 CONT 
 2 CONT -- NOTES DE RECHERCHE --
 2 CONT 
-2 CONT Acte de naissance (Marseille, décembre 1889) à retrouver pour confirmer date, orthographe du nom de la mère (« Bessoy » lu, « Besson » possible) et déclarants. Indice : la table décennale des naissances 1883-1892 (AM Marseille, 3 E 91, image 97, page de gauche, dernière ligne) porte « Chareyre, Jne Albertine, Théophile Louis » avec le jour « 14 » (décembre 1889 probable, date de déclaration ou de l'acte ? à comparer avec le « dix décembre » lu dans l'acte de mariage). Registres possibles : 1 E 1837 (naissances, 28 oct.-31 déc. 1889) ou 1 E 1838 (5-30 déc. 1889) ; vues 38 à 43 de 1 E 1838 (actes du 14 décembre) et vues 150 à 156 de 1 E 1837 parcourues sans y lire « Chareyre » (marge peu lisible, à revérifier). Base nominative AM Marseille (après 1903) : aucun décès de Jeanne Albertine Mathieu/Chareyre ni de Ferdinand Antoine Mathieu à Marseille ; pas d'enfant identifié. Un Louis Chareyre, comptable, 53 rue Reynard, figure parmi les témoins du mariage (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Décès à rechercher.
+2 CONT Acte de décès à demander à la mairie de Digne-les-Bains (13/03/1983) : il peut préciser son domicile et son état matrimonial (veuve ?). La date du « 10 décembre » lue dans l'acte de mariage est écartée au profit de l'acte de naissance (10 octobre). Numéro de la rue Saint-Suffren (51) à confirmer. Témoin à la naissance : Joseph Olive Besson, 31 ans, commis (parent de la mère ? lien à confirmer). Témoin au mariage : Louis Chareyre, comptable, 53 rue Reynard (frère ? lien à confirmer). Lieu d'exercice comme institutrice à préciser. Aucun enfant identifié.
 1 FAMS @F_Mathieu_Chareyre@
 0 @MT_Marie@ INDI
 1 NAME Marie Thérèse Gabrielle Charlotte /MATHIEU/
