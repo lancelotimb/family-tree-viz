@@ -1850,7 +1850,7 @@
 1 BURI
 2 DATE 18/09/1890
 2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Sud carré 14, ouest 3e rangée, n° 10, même emplacement que son mari Amédée Mathieu
+2 ADDR Sud carré 14, ouest 3e rangée, n° 40, même emplacement que son mari Amédée Mathieu
 2 _PLC @P4@
 2 SOUR AM Marseille, 2049 W 29, Saint-Pierre, registre des inhumations 01/1890-12/1890, septembre 1890, vue 214 (page de droite, haut), 18 septembre, cercueil n° 8083.
 3 WWW https://archives.marseille.fr/ark:/82766/3598112.3598249/daogrp/0/214
@@ -3642,7 +3642,7 @@
 1 BURI
 2 DATE 27/12/1889
 2 PLAC Cimetière Saint-Pierre, Marseille
-2 ADDR Sud carré 14, ouest, 3e rangée, n° 10
+2 ADDR Sud carré 14, ouest, 3e rangée, n° 40
 2 _PLC @P4@
 2 SOUR AM Marseille, 2049 W 28, Saint-Pierre, registre des inhumations 01/1889-01/1890, décembre 1889, vue 256 (page de gauche), cercueil n° 8999
 3 WWW https://archives.marseille.fr/ark:/82766/3598111.3598248/daogrp/0/256
@@ -3703,7 +3703,7 @@
 2 CONT 
 2 CONT Dossier d'internement à chercher (AD13 : fonds hospitaliers de l'asile Saint-Pierre ; registres des internés d'office, préfecture) pour la date d'entrée et le motif.
 2 CONT 
-2 CONT Numéro de la sépulture : dans les observations du registre d'inhumation, les quatre lignes (Amédée, Victoire, Eugénie, Valentine) semblent porter « n° 40 » et non « n° 10 ». Cela pourrait expliquer que la tombe n'ait pas été trouvée au n° 10.
+2 CONT Numéro de la sépulture corrigé en « n° 40 » (auparavant lu « n° 10 ») d'après les observations du registre d'inhumation (Amédée, Victoire, Eugénie, Valentine). La visite du 09/12/2026 portait sur le n° 10 : vérifier sur place au n° 40.
 1 _OSRC Avis de décès : Le Petit Marseillais, 26/12/1889, p. 3.
 1 _OSRC Liste électorale de Marseille, 1879, n° 40658 (Mathieu Amédée Marius, peintre en bâtiment)
 2 WWW https://www.geneanet.org/registres/view/2126839/125?individu_filter=66148772
