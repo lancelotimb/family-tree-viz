@@ -89,15 +89,20 @@ function nextPlaceId(): string {
 }
 
 function normalizeForm(data: PlaceFormData): Omit<Place, "id"> {
+  const photoUrls = normalizePhotoUrls(data.photoUrls);
   return {
     kind: data.kind,
     name: data.name.trim(),
     ...(data.cemetery.trim() ? { cemetery: data.cemetery.trim() } : {}),
     ...(data.address.trim() ? { address: data.address.trim() } : {}),
     ...(data.notes.trim() ? { notes: data.notes.trim() } : {}),
-    ...(data.photoUrl.trim() ? { photoUrl: data.photoUrl.trim() } : {}),
+    ...(photoUrls.length > 0 ? { photoUrls } : {}),
     buriedPersonIds: [...new Set(data.buriedPersonIds.filter(Boolean))],
   };
+}
+
+function normalizePhotoUrls(urls: string[]): string[] {
+  return [...new Set(urls.map((url) => url.trim()).filter(Boolean))];
 }
 
 export function upsertPlaceInRegistry(
@@ -129,7 +134,7 @@ export function placeToFormData(place: Place): PlaceFormData {
     cemetery: place.cemetery ?? "",
     address: place.address ?? "",
     notes: place.notes ?? "",
-    photoUrl: place.photoUrl ?? "",
+    photoUrls: [...(place.photoUrls ?? [])],
     buriedPersonIds: [...place.buriedPersonIds],
   };
 }

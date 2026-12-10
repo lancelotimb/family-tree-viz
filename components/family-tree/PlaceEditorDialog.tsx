@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { ImagePlus, Loader2, Trash2, X } from "lucide-react";
+import { ArrowUp, ImagePlus, Loader2, Star, Trash2, X } from "lucide-react";
 import { PersonTagPicker } from "./PersonTagPicker";
 import { usePlaces } from "./PlacesContext";
 import { placeToFormData } from "./placesRegistry";
@@ -26,7 +26,7 @@ function emptyForm(): PlaceFormData {
     cemetery: "",
     address: "",
     notes: "",
-    photoUrl: "",
+    photoUrls: [],
     buriedPersonIds: [],
   };
 }
@@ -58,13 +58,34 @@ export function PlaceEditorDialog({ open, place, onClose, onSaved }: PlaceEditor
         mediaId: placeId,
         filename: file.name,
       });
-      updateField("photoUrl", uploadedUrl);
+      setForm((prev) => ({
+        ...prev,
+        photoUrls: [...prev.photoUrls, uploadedUrl],
+      }));
     } catch (err) {
       setError(err instanceof Error ? err.message : "Échec de l'envoi");
     } finally {
       setUploading(false);
       event.target.value = "";
     }
+  };
+
+  const removePhotoAt = (index: number) => {
+    setForm((prev) => ({
+      ...prev,
+      photoUrls: prev.photoUrls.filter((_, i) => i !== index),
+    }));
+  };
+
+  const makePhotoPrimary = (index: number) => {
+    if (index <= 0) return;
+    setForm((prev) => {
+      const next = [...prev.photoUrls];
+      const [selected] = next.splice(index, 1);
+      if (!selected) return prev;
+      next.unshift(selected);
+      return { ...prev, photoUrls: next };
+    });
   };
 
   const handleSave = async () => {
@@ -179,11 +200,53 @@ export function PlaceEditorDialog({ open, place, onClose, onSaved }: PlaceEditor
           </label>
 
           <div>
-            <p className="text-sm text-[#5c5244]">Photo</p>
-            {form.photoUrl ? (
-              <div className="mt-2 overflow-hidden rounded-xl border border-[#e8dfd0]">
-                <img src={form.photoUrl} alt="" className="max-h-48 w-full object-cover" />
-              </div>
+            <p className="text-sm text-[#5c5244]">Photos</p>
+            <p className="mt-0.5 text-xs text-[#a8957a]">
+              La première photo est la principale (vignette et ouverture).
+            </p>
+            {form.photoUrls.length > 0 ? (
+              <ul className="mt-2 space-y-2">
+                {form.photoUrls.map((url, index) => (
+                  <li
+                    key={`${url}-${index}`}
+                    className="overflow-hidden rounded-xl border border-[#e8dfd0] bg-white"
+                  >
+                    <img src={url} alt="" className="max-h-40 w-full object-cover" />
+                    <div className="flex items-center justify-between gap-2 px-3 py-2">
+                      <span className="inline-flex items-center gap-1 text-xs text-[#8b7d6b]">
+                        {index === 0 ? (
+                          <>
+                            <Star className="h-3.5 w-3.5 fill-[#a8957a] text-[#a8957a]" aria-hidden />
+                            Principale
+                          </>
+                        ) : (
+                          `Photo ${index + 1}`
+                        )}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        {index > 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => makePhotoPrimary(index)}
+                            className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs text-[#5c5244] hover:bg-[#f5efe4]"
+                            title="Définir comme principale"
+                          >
+                            <ArrowUp className="h-3.5 w-3.5" aria-hidden />
+                            Principale
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          onClick={() => removePhotoAt(index)}
+                          className="rounded-full px-2 py-1 text-xs text-[#8b7d6b] underline hover:text-[#3d3428]"
+                        >
+                          Retirer
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
             ) : (
               <div className="mt-2 flex h-28 items-center justify-center rounded-xl border border-dashed border-[#e8dfd0] bg-[#faf6ef]">
                 <ImagePlus className="h-8 w-8 text-[#a8957a]" />
@@ -191,7 +254,7 @@ export function PlaceEditorDialog({ open, place, onClose, onSaved }: PlaceEditor
             )}
             <label className="mt-2 inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#e8dfd0] bg-white px-3 py-1.5 text-sm text-[#5c5244] hover:bg-[#f5efe4]">
               {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ImagePlus className="h-4 w-4" />}
-              {form.photoUrl ? "Changer la photo" : "Ajouter une photo"}
+              Ajouter une photo
               <input
                 type="file"
                 accept="image/*"
@@ -200,15 +263,6 @@ export function PlaceEditorDialog({ open, place, onClose, onSaved }: PlaceEditor
                 disabled={uploading || placesSaving}
               />
             </label>
-            {form.photoUrl ? (
-              <button
-                type="button"
-                onClick={() => updateField("photoUrl", "")}
-                className="ml-2 text-sm text-[#8b7d6b] underline hover:text-[#3d3428]"
-              >
-                Retirer
-              </button>
-            ) : null}
           </div>
 
           <div>

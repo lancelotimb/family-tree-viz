@@ -20,8 +20,11 @@ export type Place = {
   address?: string;
   /** Free-form description of the place. */
   notes?: string;
-  /** Optional photo URL (Blob media, not a GEDCOM OBJE). */
-  photoUrl?: string;
+  /**
+   * Photo URLs (Blob media, not GEDCOM OBJE).
+   * The first entry is the primary photo (thumbnails / hero).
+   */
+  photoUrls?: string[];
   /**
    * People listed on this place (editor / fallback).
    * Prefer GEDCOM `BURI._PLC` → placeId on each person as the burial link;
@@ -40,6 +43,16 @@ export type PlaceFormData = {
   cemetery: string;
   address: string;
   notes: string;
-  photoUrl: string;
+  photoUrls: string[];
   buriedPersonIds: string[];
 };
+
+/** Ordered photo URLs for a place (empty when none). */
+export function getPlacePhotoUrls(place: Place): string[] {
+  return (place.photoUrls ?? []).filter((url) => Boolean(url.trim()));
+}
+
+/** Primary (first) photo URL, if any. */
+export function getPlacePrimaryPhotoUrl(place: Place): string | undefined {
+  return getPlacePhotoUrls(place)[0];
+}

@@ -77,6 +77,7 @@ function normalizePlace(raw: unknown, fallbackId: string): Place | null {
   const buriedPersonIds = Array.isArray(record.buriedPersonIds)
     ? record.buriedPersonIds.filter((id): id is string => typeof id === "string" && Boolean(id.trim()))
     : [];
+  const photoUrls = normalizePhotoUrls(record);
   return {
     id,
     kind,
@@ -90,11 +91,23 @@ function normalizePlace(raw: unknown, fallbackId: string): Place | null {
     ...(typeof record.notes === "string" && record.notes.trim()
       ? { notes: record.notes.trim() }
       : {}),
-    ...(typeof record.photoUrl === "string" && record.photoUrl.trim()
-      ? { photoUrl: record.photoUrl.trim() }
-      : {}),
+    ...(photoUrls.length > 0 ? { photoUrls } : {}),
     buriedPersonIds,
   };
+}
+
+/** Prefer `photoUrls`; fall back to legacy singular `photoUrl`. */
+function normalizePhotoUrls(record: Record<string, unknown>): string[] {
+  const fromArray = Array.isArray(record.photoUrls)
+    ? record.photoUrls.filter(
+        (url): url is string => typeof url === "string" && Boolean(url.trim()),
+      ).map((url) => url.trim())
+    : [];
+  if (fromArray.length > 0) return [...new Set(fromArray)];
+  if (typeof record.photoUrl === "string" && record.photoUrl.trim()) {
+    return [record.photoUrl.trim()];
+  }
+  return [];
 }
 
 export function parsePlacesDocument(text: string): PlacesDocument {
