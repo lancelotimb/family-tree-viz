@@ -42,8 +42,9 @@ yarn-error.log*
 # local PDF photo import workspace
 /data/pdf-media-import/
 
-# optimistic-concurrency token from `npm run pull-gedcom`
+# optimistic-concurrency tokens from pull scripts
 /data/.gedcom-blob-version
+/data/.places-blob-version
 
 # typescript
 *.tsbuildinfo

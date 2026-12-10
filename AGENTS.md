@@ -20,6 +20,22 @@ Never edit only the local file, never `seed-gedcom-blob` to publish an edit, and
 
 On version conflict: pull again, re-apply the edit, then push. Use `npm run push-gedcom -- --force` only with explicit user approval.
 
+# Places / tombs edit workflow (required)
+
+The live places catalog (tombs, etc.) lives in **Vercel Blob** at `places/places.json`.
+`data/places.json` is only a local seed/backup copy.
+
+Whenever the user asks to change places (tomb, occupants, address, notes, photo, etc.):
+
+1. `npm run pull-places` — download the online file (cache bypass) into `data/places.json`
+2. Edit `data/places.json` (or a script that operates on that freshly pulled file)
+3. `npm run push-places` — upload the edited file back to Blob
+4. Commit `data/places.json` with a message describing the change (do this without asking again, unless the user says not to commit)
+
+Never edit only the local file, and never leave Blob and the repo out of sync after an agent edit.
+
+On version conflict: pull again, re-apply the edit, then push. Use `npm run push-places -- --force` only with explicit user approval.
+
 # Source citations (acts / links)
 
 When adding or updating a source (`SOUR`) for an act (birth, marriage, death, burial, etc.) or another reference with a link (`WWW`):
