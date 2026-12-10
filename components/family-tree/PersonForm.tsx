@@ -198,7 +198,7 @@ function PersonForm({
             value={form.birthYear}
             onChange={(e) => updateField("birthYear", e.target.value)}
             className={inputClass}
-            placeholder="ex. 1924"
+            placeholder="ex. 1924 ou BEF 1924"
           />
         </Field>
         <Field label="Date de décès">
@@ -206,7 +206,7 @@ function PersonForm({
             value={form.deathYear}
             onChange={(e) => updateField("deathYear", e.target.value)}
             className={inputClass}
-            placeholder="Laisser vide si la personne est vivante"
+            placeholder="vide si vivant, ou BEF 1920"
           />
         </Field>
       </div>
