@@ -133,6 +133,8 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_02@
+1 OBJE @M_scan2026_03@
 1 FAMS @F_Darodes_A1@
 1 FAMC @F_Darodes_5@
 0 @D_A2@ INDI
@@ -160,6 +162,7 @@
 1 OBJE @M_pdf_a07b87e80cb603_24@
 1 OBJE @M_pdf_a4afda144a58d1_57@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_09@
 1 FAMC @F_Darodes_5@
 0 @D_ACostes@ INDI
 1 NAME Anne /COSTES/
@@ -333,6 +336,7 @@
 1 OBJE @M_pdf_c1041007a020dd_20@
 1 OBJE @M_pdf_eb684924f4ed1e_25@
 1 OBJE @M_pdf_ff167944ca9355_19@
+1 OBJE @M_scan2026_06@
 1 FAMS @F_Darodes_5@
 1 FAMC @F_Darodes_4@
 0 @D_Givois_Bernadette@ INDI
@@ -400,6 +404,8 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
+1 OBJE @M_scan2026_02@
+1 OBJE @M_scan2026_03@
 1 FAMS @F_Darodes_H1@
 1 FAMC @F_Darodes_5@
 0 @D_J_Amelie@ INDI
@@ -634,6 +640,7 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_03@
 1 FAMS @F_Darodes_J2@
 1 FAMC @F_Darodes_5@
 0 @D_JFMLaparade@ INDI
@@ -726,6 +733,7 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_b226d933e4c960_59@
+1 OBJE @M_scan2026_09@
 1 FAMS @F_Darodes_M1@
 1 FAMC @F_Darodes_5@
 0 @D_MA@ INDI
@@ -809,6 +817,7 @@
 1 OBJE @M_pdf_8dc0b75ddd2b5d_22@
 1 OBJE @M_pdf_9b3ec75a6395c1_34@
 1 OBJE @M_pdf_dfbb19a5d1c398_26@
+1 OBJE @M_scan2026_02@
 1 FAMS @F_Darodes_P1@
 1 FAMC @F_Darodes_5@
 0 @D_PDonnet@ INDI
@@ -2222,6 +2231,7 @@
 1 OBJE @M_pdf_d823a1a08674a9_30@
 1 OBJE @M_pdf_d915113ea97ab8_28@
 1 OBJE @M_pdf_dfbb19a5d1c398_26@
+1 OBJE @M_scan2026_09@
 1 FAMS @F_Imb_6@
 1 FAMC @F_Darodes_5@
 0 @I_CRollet@ INDI
@@ -2534,6 +2544,8 @@
 1 OBJE @M_pdf_d7cf32df8a6b11_29@
 1 OBJE @M_pdf_d823a1a08674a9_30@
 1 OBJE @M_pdf_d915113ea97ab8_28@
+1 OBJE @M_scan2026_14@
+1 OBJE @M_scan2026_17@
 1 FAMS @F_Jean_Janine@
 1 FAMC @F_Imb_6@
 0 @I_Jeanne@ INDI
@@ -2594,6 +2606,9 @@
 1 OBJE @M_pdf_b0148308c0f0de_41@
 1 OBJE @M_pdf_be1978ed256085_44@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_11@
+1 OBJE @M_scan2026_12@
+1 OBJE @M_scan2026_17@
 1 FAMS @F_Jacq_Claud@
 1 FAMC @F_Imb_6@
 0 @I_JM@ INDI
@@ -2705,6 +2720,7 @@
 1 OBJE @M_pdf_d7cf32df8a6b11_29@
 1 OBJE @M_pdf_d823a1a08674a9_30@
 1 OBJE @M_pdf_d915113ea97ab8_28@
+1 OBJE @M_scan2026_17@
 1 FAMS @F_Monique_Joseph@
 1 FAMC @F_Imb_6@
 0 @I_Marceau@ INDI
@@ -2827,6 +2843,7 @@
 1 OBJE @M_pdf_71f12051e510ca_54@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_12@
 1 FAMS @F_MF_Yuri@
 1 FAMC @F_Jacq_Claud@
 0 @I_MMPrioron@ INDI
@@ -3317,6 +3334,7 @@
 1 OBJE @M_pdf_97f869358088af_58@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_11@
 1 FAMS @F_Jacq_Claud@
 0 @L_Greg@ INDI
 1 NAME Grégoire /LECLERCQ/
@@ -4202,6 +4220,7 @@
 1 OBJE @M_pdf_adcb6e85153c95_50@
 1 OBJE @M_pdf_cd21f643c5123b_48@
 1 OBJE @M_pdf_ce1b27a64a6b8c_51@
+1 OBJE @M_scan2026_14@
 1 FAMS @F_Jean_Janine@
 1 FAMC @F_Poir_Base@
 0 @P_Jeanne_MERCIER@ INDI
@@ -5927,4 +5946,68 @@
 1 FILE /api/media/serve/media/gallery/M_photo_1/9fe4e501-5bdd-453c-a46c-11ab71893a9e.jpg
 2 FORM jpeg
 1 _TAG @I_PaulB@
+0 @M_scan2026_01@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_01/b37d77c7-0acf-4718-9164-f4d743b628bb.jpg
+2 FORM jpeg
+1 NOTE La Tour, 1938.
+1 DATE 1938
+0 @M_scan2026_02@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_02/ff8b5fcd-f6b1-4061-afe1-19f45a5535bb.jpg
+2 FORM jpeg
+1 NOTE Pierre, Henri et André DARODES, le 19 août 1917.
+1 DATE 19/08/1917
+1 _TAG @D_P1@
+1 _TAG @D_H1@
+1 _TAG @D_A1@
+0 @M_scan2026_03@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_03/71fa5f89-8c9e-427a-80b9-8e890845897a.jpg
+2 FORM jpeg
+1 NOTE Henri, Jacques et André DARODES revenant de la chasse.
+1 _TAG @D_H1@
+1 _TAG @D_J2@
+1 _TAG @D_A1@
+0 @M_scan2026_05@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_05/b97e4be9-7c09-4f1d-aa9a-ab741b7bccb1.jpg
+2 FORM jpeg
+1 NOTE Les cousins IMBERTON et GAYDON.
+0 @M_scan2026_06@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_06/68c14d9a-132e-4f69-9c86-4a70048324b6.jpg
+2 FORM jpeg
+1 NOTE Georges DARODES en 1889, âgé de 42 ans.
+1 DATE 1889
+1 _TAG @D_G1@
+0 @M_scan2026_09@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_09/0e6ec3b3-6a97-4ae3-be55-dd7254b1f2bd.jpg
+2 FORM jpeg
+1 NOTE Guiguite et Alice, les tantes, avec Berthe.
+1 _TAG @D_M1@
+1 _TAG @D_A2@
+1 _TAG @I_BGEDarodes@
+0 @M_scan2026_11@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_11/f4d39034-a146-415f-b043-724ea8b367c6.jpg
+2 FORM jpeg
+1 NOTE Jacques et Claudette le jour de leur mariage.
+1 DATE 30/11/1957
+1 _TAG @I_JGA@
+1 _TAG @L_Claudette@
+0 @M_scan2026_12@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_12/b8ef0775-12da-4782-8bd2-f01c4b94919e.jpg
+2 FORM jpeg
+1 NOTE Jacques et Marie-France.
+1 _TAG @I_JGA@
+1 _TAG @I_MFrance@
+0 @M_scan2026_14@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_14/d2f7cf69-34b3-4d66-9d68-324d663527e5.jpg
+2 FORM jpeg
+1 NOTE Jean et Jeannine le jour de leur mariage.
+1 DATE 01/12/1949
+1 _TAG @I_Jean@
+1 _TAG @P_Janine@
+0 @M_scan2026_17@ OBJE
+1 FILE /api/media/serve/media/gallery/M_scan2026_17/4929da3d-f093-4016-b23e-9376d3247a0f.jpg
+2 FORM jpeg
+1 NOTE Jean, Monique et Jacques.
+1 _TAG @I_Jean@
+1 _TAG @I_MAPierrette@
+1 _TAG @I_JGA@
 0 TRLR
